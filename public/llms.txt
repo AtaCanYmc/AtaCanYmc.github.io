@@ -1,0 +1,13 @@
+# Ata Can Yaymacı — Engineering Portfolio
+
+> Open-source software, autonomous AI agents, serverless full-stack PWAs, and hardware/ESP32/BLE bridges by Ata Can Yaymacı.
+
+- Website: https://atacanymc.com.tr/
+- GitHub: https://github.com/AtaCanYmc
+
+## Focus Areas
+
+1. **Autonomous AI & Agents**: Multi-agent orchestration, CLI tools, and developer workflows.
+2. **Serverless & Full-Stack PWAs**: Edge-ready web applications and static/hybrid architectures.
+3. **Hardware, ESP32 & BLE Bridges**: Embedded firmware and browser/host hardware bridges.
+4. **CLI, SDK & MCP Ecosystem**: Developer tooling, Model Context Protocol servers, and published packages (npm, PyPI, Homebrew).

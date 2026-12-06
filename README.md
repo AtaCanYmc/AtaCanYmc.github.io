@@ -1,6 +1,8 @@
 # AtaCanYmc portfolio
 
 [![CI](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/ci.yml)
+[![Sync and Deploy](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/sync-and-deploy.yml)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.23.4-171816?style=flat-square&logo=node.js&logoColor=c8ff2e)](package.json)
 
 A static Astro portfolio that builds project metadata from GitHub, npm, PyPI, and a curated Homebrew list. The deployed site does not call registry APIs at runtime.
 
