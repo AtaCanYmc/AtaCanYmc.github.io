@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const {
+  title = 'Ata Can Yılmaz | Engineering Portfolio',
+  description = 'Open-source software, autonomous agents, serverless products, and hardware bridges by Ata Can Yılmaz.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f2ed" />
+    <link rel="canonical" href="https://atacanymc.com.tr/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/motion';
+
+      const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const themeLabel = document.querySelector<HTMLElement>('[data-theme-label]');
+
+      themeButton?.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem('portfolio-theme', nextTheme);
+        themeButton.setAttribute('aria-pressed', String(nextTheme === 'dark'));
+        if (themeLabel) themeLabel.textContent = nextTheme === 'dark' ? 'Dark' : 'Light';
+      });
+
+      if (themeButton) {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-command]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const command = button.dataset.copyCommand;
+          if (!command) return;
+          try {
+            await navigator.clipboard.writeText(command);
+            button.textContent = 'Copied';
+            window.setTimeout(() => {
+              button.textContent = 'Copy';
+            }, 1600);
+          } catch (error) {
+            button.textContent = 'Copy unavailable';
+            console.error('Could not copy the install command.', error);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

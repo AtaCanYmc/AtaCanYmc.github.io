@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible problem with the site or data sync.
+title: "fix: "
+body:
+  - type: markdown
+    attributes:
+      value: For security issues, follow the private reporting instructions in SECURITY.md. Do not include credentials or private data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the commands or page interactions needed to reproduce the issue.
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the browser or operating system and Node.js version when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Remove tokens and other private data before pasting logs.
+      render: shell

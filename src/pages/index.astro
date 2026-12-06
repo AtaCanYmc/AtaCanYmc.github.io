@@ -1,16 +1,249 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommandPalette from '../components/CommandPalette';
+import portfolio from '../data/portfolio.json';
+import type { ClusterId, RegistryPackage, Repository } from '../types/portfolio';
+
+const clusters: { id: ClusterId; number: string; label: string }[] = [
+  { id: 'agents', number: '01', label: 'Autonomous AI & Agents' },
+  { id: 'serverless', number: '02', label: 'Serverless & Full-Stack PWAs' },
+  { id: 'hardware', number: '03', label: 'Hardware, ESP32 & BLE Bridges' },
+  { id: 'ecosystem', number: '04', label: 'CLI, SDK & MCP Ecosystem' },
+];
+
+const repositories = portfolio.repositories as Repository[];
+const packages = [...portfolio.packages, ...portfolio.homebrew] as RegistryPackage[];
+const hasSnapshot = Boolean(portfolio.generatedAt);
+const visibleRepositories = repositories.filter((repository) => !repository.hidden);
+const uncategorizedRepositories = visibleRepositories.filter((repository) => !repository.category);
+const npmCount = packages.filter((item) => item.registry === 'npm').length;
+const pypiCount = packages.filter((item) => item.registry === 'pypi').length;
+const homebrewCount = packages.filter((item) => item.registry === 'homebrew').length;
+const syncedAt = portfolio.generatedAt
+  ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
+      .format(new Date(portfolio.generatedAt))
+  : null;
+
+function clusterEntries(id: ClusterId) {
+  return [
+    ...visibleRepositories
+      .filter((repository) => repository.category === id)
+      .map((repository) => ({ kind: 'repository' as const, item: repository })),
+    ...packages
+      .filter((item) => item.category === id)
+      .map((item) => ({ kind: 'package' as const, item })),
+  ];
+}
+
+function formatDownloads(downloads: number | null) {
+  return downloads === null ? 'Downloads unavailable' : `${downloads.toLocaleString('en')} / month`;
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Ata Can Yılmaz, home">ATA CAN YILMAZ</a>
+      <div class="header-actions">
+        <CommandPalette client:load repositories={visibleRepositories} packages={packages} />
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <span data-theme-label>Light</span>
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Builds that<br /><em>cross boundaries.</em></h1>
+        <p class="hero-note">
+          <strong>Full-stack software, autonomous agents, and hardware bridges.</strong>
+          A working index of open-source projects and the packages behind them.
+        </p>
+      </section>
+
+      <section class="telemetry" aria-label="Synchronized project totals">
+        <div class="metric">
+          <span class="metric-value">{hasSnapshot ? visibleRepositories.length : 'Pending'}</span>
+          <span class="metric-label">public repositories</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">{hasSnapshot ? pypiCount : 'Pending'}</span>
+          <span class="metric-label">PyPI packages</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">{hasSnapshot ? npmCount : 'Pending'}</span>
+          <span class="metric-label">npm packages</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">{hasSnapshot ? homebrewCount : 'Pending'}</span>
+          <span class="metric-label">Homebrew formulas</span>
+        </div>
+      </section>
+      <p class="micro-label" style="margin: 12px 0 0">
+        {syncedAt ? `Registry snapshot · ${syncedAt} UTC` : 'Registry snapshot · awaiting first sync'}
+      </p>
+
+      <section id="projects" aria-labelledby="projects-title" style="padding-top: clamp(90px, 13vw, 170px)">
+        <div class="section-intro" data-reveal>
+          <h2 id="projects-title">The project<br />index.</h2>
+          <p>Four connected practices, from software agents to physical interfaces.</p>
+        </div>
+
+        <nav class="cluster-nav" aria-label="Project clusters">
+          {clusters.map((cluster) => (
+            <a href={`#${cluster.id}`}>
+              <span>{cluster.number}&nbsp; / &nbsp;{cluster.label}</span>
+            </a>
+          ))}
+        </nav>
+
+        {clusters.map((cluster) => {
+          const entries = clusterEntries(cluster.id);
+          return (
+            <section id={cluster.id} class="cluster" aria-labelledby={`${cluster.id}-title`}>
+              <div class="cluster-heading">
+                <span class="cluster-number">{cluster.number} / FIELD</span>
+                <h3 id={`${cluster.id}-title`}>{cluster.label}</h3>
+                <span class="cluster-count">{hasSnapshot ? `${entries.length} indexed` : 'Awaiting sync'}</span>
+              </div>
+              <div class="project-list">
+                {entries.length ? entries.map(({ kind, item }) => kind === 'repository' ? (
+                  <article class="project-row" data-reveal>
+                    <a class="project-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
+                    <span class="project-meta">
+                      {item.language && <span>{item.language}</span>}
+                      <span>{item.stars.toLocaleString('en')} stars</span>
+                      {item.latestRelease && <span>{item.latestRelease}</span>}
+                    </span>
+                    <span class="project-description">
+                      {item.description || 'Open-source project.'}
+                      {item.homepage && (
+                        <a class="project-preview-link" href={item.homepage} target="_blank" rel="noreferrer">
+                          Visit live project
+                        </a>
+                      )}
+                      {item.cover && (
+                        <img
+                          class="project-cover"
+                          src={item.cover}
+                          alt={`${item.name} project preview`}
+                          width="640"
+                          height="360"
+                          loading="lazy"
+                        />
+                      )}
+                      {item.video && (
+                        <video
+                          class="project-video"
+                          src={item.video}
+                          width="640"
+                          height="360"
+                          controls
+                          preload="none"
+                          aria-label={`${item.name} project video`}
+                        >
+                          Your browser does not support embedded video.
+                        </video>
+                      )}
+                    </span>
+                  </article>
+                ) : (
+                  <a
+                    class="project-row"
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-reveal
+                  >
+                    <span class="project-name">{item.name}</span>
+                    <span class="project-description">{item.summary || 'Package registry entry.'}</span>
+                    <span class="project-meta">
+                      <span>{item.registry}</span>
+                      {item.version && <span>{item.version}</span>}
+                    </span>
+                  </a>
+                )) : (
+                  <p class="project-empty">Projects in this cluster will appear after the first successful sync.</p>
+                )}
+              </div>
+            </section>
+          );
+        })}
+
+        {uncategorizedRepositories.length > 0 && (
+          <details class="other-projects">
+            <summary>
+              <span>Other public repositories</span>
+              <span class="micro-label">{uncategorizedRepositories.length} not yet assigned to a cluster</span>
+            </summary>
+            <div class="project-list">
+              {uncategorizedRepositories.map((repository) => (
+                <article class="project-row">
+                  <a class="project-name" href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a>
+                  <span class="project-meta">
+                    {repository.language && <span>{repository.language}</span>}
+                    <span>{repository.stars.toLocaleString('en')} stars</span>
+                  </span>
+                  <span class="project-description">{repository.description || 'Open-source project.'}</span>
+                </article>
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+
+      <section class="package-section" id="packages" aria-labelledby="packages-title">
+        <div class="section-intro" data-reveal>
+          <h2 id="packages-title">Registry<br /><em style="font-family: var(--serif); font-weight: 400">dispatches.</em></h2>
+          <p>Version and download data are collected at build time. Install commands stay one keystroke away in the command palette.</p>
+        </div>
+
+        {packages.length ? (
+          <table class="package-table">
+            <thead>
+              <tr>
+                <th scope="col">PACKAGE</th>
+                <th scope="col">REGISTRY</th>
+                <th scope="col">MONTHLY DOWNLOADS</th>
+                <th scope="col">INSTALL</th>
+              </tr>
+            </thead>
+            <tbody>
+              {packages.map((item) => (
+                <tr>
+                  <td>
+                    <a class="package-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
+                    <span class="package-command">{item.installCommand}</span>
+                  </td>
+                  <td class="package-version">{item.registry}{item.version ? ` · ${item.version}` : ''}</td>
+                  <td class="package-downloads">{formatDownloads(item.monthlyDownloads)}</td>
+                  <td>
+                    {item.installCommand && (
+                      <button type="button" data-copy-command={item.installCommand} aria-label={`Copy ${item.installCommand}`}>
+                        Copy
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p class="package-empty">Registry packages will appear after the first successful sync.</p>
+        )}
+
+        {portfolio.sourceErrors.length > 0 && (
+          <div class="source-warning" role="status">
+            Some optional download totals were unavailable in the latest snapshot. Package version and summary data are still shown.
+          </div>
+        )}
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Built from source data. Served as static files.</span>
+      <a href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">GitHub profile</a>
+    </footer>
+  </div>
+</BaseLayout>
