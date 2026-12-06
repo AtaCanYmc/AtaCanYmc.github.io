@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:54:15.055Z",
+  "generatedAt": "2026-12-06T23:06:43.538Z",
   "repositories": [
     {
       "id": 678679747,
@@ -117,11 +117,14 @@
       "url": "https://github.com/AtaCanYmc/AtaCanYmc.github.io",
       "description": "A static Astro portfolio that builds project metadata from GitHub, npm, PyPI, and a curated Homebrew list. The deployed site does not call registry APIs at runtime.",
       "homepage": "https://www.atacanymc.com.tr",
-      "language": "Astro",
+      "language": "CSS",
       "stars": 0,
-      "topics": [],
+      "topics": [
+        "github-io-page",
+        "potrfolio"
+      ],
       "latestRelease": null,
-      "updatedAt": "2026-12-06T22:46:28Z",
+      "updatedAt": "2026-12-06T23:03:57Z",
       "isFork": false,
       "category": null,
       "featured": false,
