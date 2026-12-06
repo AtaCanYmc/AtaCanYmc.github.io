@@ -1,22 +1,36 @@
-## Development
+# AGENTS.md
 
-When starting the dev server, use background mode:
+Single-page Astro portfolio, statically built and deployed to GitHub Pages. Project data is a committed snapshot in `src/data/portfolio.json`, generated from registries by `scripts/sync-portfolio.mjs`. The deployed site must never call GitHub/npm/PyPI at runtime.
 
-```
-astro dev --background
-```
+## Commands
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Node `>=22.23.4` (`package.json`); CI uses Node 22. Use `npm ci` (lockfile is committed).
 
-## Documentation
+- `npm run dev` — dev server on port 4321. For background use: `npm run dev -- --background`, then `npx astro dev stop|status|logs`.
+- `npm run check` — Astro template + TypeScript diagnostics (`astro check`, strict tsconfig).
+- `npm run sync -- --validate` — offline check of the committed snapshot. Needs no network or token.
+- `npm run build` — static build into `dist/`.
 
-Full documentation: https://docs.astro.build
+There is no lint or test suite. CI (`.github/workflows/ci.yml`) runs `check` → `sync -- --validate` → `build`; run the same order before finishing.
 
-Consult these guides before working on related tasks:
+## Data pipeline
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Edit `src/data/featured.json` (project categories, hidden repos, npm/PyPI seeds, Homebrew entries, media). Never hand-edit `src/data/portfolio.json`; the sync script owns it and validation rejects malformed output.
+- The checked-in snapshot is currently an empty placeholder (`generatedAt: null`); the page renders "pending" states. Do not fabricate entries to make it look populated.
+- Full sync needs a token and hits live registries: `GITHUB_TOKEN="$(gh auth token)" npm run sync`. Missing download stats are recorded in `sourceErrors`, not guessed; the snapshot is only rewritten when content changes (ignoring `generatedAt`).
+- `.github/workflows/sync-and-deploy.yml` syncs daily at 03:17 UTC, on release, and on manual dispatch, commits a changed snapshot, then deploys. Pushes to `main` do not deploy.
+
+## Code map
+
+- `src/pages/index.astro` — the entire page; imports the JSON snapshot directly at build time and hardcodes the cluster list and copy.
+- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, theme toggle, copy-command handlers; imports `src/scripts/motion.ts`.
+- `src/components/CommandPalette.tsx` — the only hydrated React component (`client:load`); ⌘K palette and install-command copy.
+- `src/types/portfolio.ts` — snapshot types; `ClusterId` must stay in sync with the sync script and `index.astro`.
+- `src/styles/global.css` — `@import "tailwindcss"` (Tailwind v4) plus most styling as hand-written CSS. There is no `tailwind.config.*`; the Vite plugin is configured in `astro.config.mjs`.
+
+## Conventions
+
+- Adding a category touches three places: `clusterIds` in `scripts/sync-portfolio.mjs`, `ClusterId` in `src/types/portfolio.ts`, and `clusters` in `src/pages/index.astro`.
+- Motion must stay gated on `prefers-reduced-motion`, and Lenis smooth scrolling only on fine pointers (see `src/scripts/motion.ts`). Follow the palette, typography, and motion limits in `DESIGN.md`.
+- Project cover/video assets must come from the owner; omit missing media instead of inventing screenshots.
+- Use Conventional Commits (`feat:`, `fix:`, `chore:`). Never commit tokens or paste them into issues/PRs.
