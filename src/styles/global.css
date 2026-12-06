@@ -247,6 +247,20 @@ input:focus-visible {
   line-height: 1.6;
 }
 
+.hero-note p {
+  margin: 0;
+}
+
+.hero-avatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
 .hero-note strong {
   color: var(--ink);
   font-weight: 600;
