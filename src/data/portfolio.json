@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:31:03.922Z",
+  "generatedAt": "2026-12-06T22:34:48.831Z",
   "repositories": [
     {
       "id": 678679747,
@@ -1204,7 +1204,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": null,
+      "cover": "/og/reactive-resume-api-client-js.png",
       "video": null
     },
     {
@@ -1562,7 +1562,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": null,
+      "cover": "/og/rubberorca.png",
       "video": null
     },
     {
@@ -2442,6 +2442,6 @@
     }
   ],
   "sourceErrors": [
-    "npm downloads unavailable for onewrap-cli: 404  for https://api.npmjs.org/downloads/point/last-month/onewrap-cli"
+    "npm downloads unavailable for onewrap-cli: 404 Not Found for https://api.npmjs.org/downloads/point/last-month/onewrap-cli"
   ]
 }
