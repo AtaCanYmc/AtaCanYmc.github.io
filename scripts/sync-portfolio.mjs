@@ -1,4 +1,4 @@
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -224,6 +224,31 @@ function mergeRepositories(repositories, config) {
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// Owner media in featured.json wins; otherwise use the repo's own GitHub social preview,
+// downloaded once into public/og so the deployed site never calls GitHub at runtime.
+async function attachPreviewImages(repositories) {
+  const directory = resolve(root, 'public/og');
+  await mkdir(directory, { recursive: true });
+  await mapLimit(repositories.filter((r) => r.category && !r.hidden && !r.cover), 4, async (repository) => {
+    const file = `${slug(repository.name)}.png`;
+    const path = resolve(directory, file);
+    try {
+      await access(path);
+    } catch {
+      const response = await fetchResponse(
+        `https://opengraph.githubassets.com/1/${repository.fullName}`,
+        { headers: { accept: 'image/png' } },
+      );
+      if (!response.ok) {
+        console.warn(`No preview image for ${repository.name}: ${response.status}`);
+        return;
+      }
+      await writeFile(path, Buffer.from(await response.arrayBuffer()));
+    }
+    repository.cover = `/og/${file}`;
+  });
+}
+
 async function main() {
   if (process.argv.includes('--validate')) {
     const data = JSON.parse(await readFile(portfolioPath, 'utf8'));
@@ -254,6 +279,7 @@ async function main() {
     homebrew,
     sourceErrors: sourceErrors.sort(),
   };
+  await attachPreviewImages(data.repositories);
   validateData(data);
 
   const previous = JSON.parse(await readFile(portfolioPath, 'utf8'));
