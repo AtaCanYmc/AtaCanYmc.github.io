@@ -19,11 +19,11 @@ A static Astro portfolio that builds project metadata from GitHub, npm, PyPI, an
 The project requires Node.js `>=22.23.4`.
 
 ```sh
-npm ci
-npm run dev
+make install
+make dev
 ```
 
-Astro prints the local development URL after the server starts.
+Or run with `npm` directly (`npm ci && npm run dev`). Astro prints the local development URL after the server starts.
 
 ## Data Pipeline
 
@@ -47,15 +47,15 @@ GitHub API access requires `GITHUB_TOKEN` for a full sync. GitHub Actions provid
 ## Development and Verification
 
 ```sh
-npm run check
-npm run sync -- --validate
-npm run build
+make ci
 ```
 
-The validation command checks the checked-in snapshot without network access. To run a full sync locally, authenticate with GitHub CLI and pass its token to the script:
+This runs `npm run check`, `npm run sync -- --validate`, and `npm run build` in sequence. Run `make help` to list all targets (`dev-bg`, `preview`, `clean`, and `sync`).
+
+The validation command checks the checked-in snapshot without network access. To run a full sync locally, authenticate with GitHub CLI (or export `GITHUB_TOKEN`) and run:
 
 ```sh
-GITHUB_TOKEN="$(gh auth token)" npm run sync
+make sync
 ```
 
 Do not commit access tokens. The sync script writes the snapshot only after required registry data has been fetched and validated.
