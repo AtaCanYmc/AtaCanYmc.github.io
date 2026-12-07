@@ -262,6 +262,14 @@ function formatDownloads(downloads: number | null) {
         </div>
 
         {packages.length ? (
+          <>
+          <div class="registry-tabs" role="group" aria-label="Filter by registry">
+            {['all', 'npm', 'pypi', 'homebrew'].map((registry) => (
+              <button type="button" data-registry-filter={registry} aria-pressed={String(registry === 'all')}>
+                {{ all: 'All', npm: 'npm', pypi: 'PyPI', homebrew: 'Homebrew' }[registry]}
+              </button>
+            ))}
+          </div>
           <table class="package-table">
             <thead>
               <tr>
@@ -272,8 +280,8 @@ function formatDownloads(downloads: number | null) {
               </tr>
             </thead>
             <tbody>
-              {packages.map((item) => (
-                <tr>
+              {packages.map((item, index) => (
+                <tr class={index >= visibleLimit ? 'is-extra' : undefined} data-registry={item.registry}>
                   <td>
                     <a class="package-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
                     <span class="package-command">{item.installCommand}</span>
@@ -291,6 +299,12 @@ function formatDownloads(downloads: number | null) {
               ))}
             </tbody>
           </table>
+          {packages.length > visibleLimit && (
+            <button class="show-all" type="button" data-show-all aria-expanded="false">
+              Show all {packages.length}
+            </button>
+          )}
+          </>
         ) : (
           <p class="package-empty">Registry packages will appear after the first successful sync.</p>
         )}

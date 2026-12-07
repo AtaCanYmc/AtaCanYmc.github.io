@@ -95,10 +95,23 @@ const {
       document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((button) => {
         const label = button.textContent?.trim() ?? 'Show all';
         button.addEventListener('click', () => {
-          const expanded = button.closest('.cluster')?.classList.toggle('is-expanded') ?? false;
+          const expanded = button.closest('.cluster, .package-section')?.classList.toggle('is-expanded') ?? false;
           button.setAttribute('aria-expanded', String(expanded));
           button.textContent = expanded ? 'Show less' : label;
           window.dispatchEvent(new Event('resize'));
+        });
+      });
+
+      const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-registry-filter]');
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.registryFilter;
+          const section = button.closest<HTMLElement>('.package-section');
+          section?.classList.toggle('is-filtered', filter !== 'all');
+          filterButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+          section?.querySelectorAll<HTMLElement>('tr[data-registry]').forEach((row) => {
+            row.hidden = filter !== 'all' && row.dataset.registry !== filter;
+          });
         });
       });
 
