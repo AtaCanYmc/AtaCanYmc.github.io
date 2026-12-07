@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommandPalette from '../components/CommandPalette';
 import portfolio from '../data/portfolio.json';
+import resumeSnapshot from '../data/resume.json';
 import type { ClusterId, RegistryPackage, Repository } from '../types/portfolio';
+import type { ResumeDataSnapshot } from '../types/resume';
 
 const clusters: { id: ClusterId; number: string; label: string }[] = [
   { id: 'agents', number: '01', label: 'Autonomous AI & Agents' },
@@ -22,6 +24,12 @@ const homebrewCount = packages.filter((item) => item.registry === 'homebrew').le
 const syncedAt = portfolio.generatedAt
   ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
       .format(new Date(portfolio.generatedAt))
+  : null;
+const resume = resumeSnapshot as ResumeDataSnapshot;
+const hasResumeSnapshot = Boolean(resume.generatedAt);
+const resumeSyncedAt = resume.generatedAt
+  ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
+      .format(new Date(resume.generatedAt))
   : null;
 
 const visibleLimit = 8;
@@ -139,6 +147,92 @@ function formatDownloads(downloads: number | null) {
       <p class="micro-label" style="margin: 12px 0 0">
         {syncedAt ? `Registry snapshot · ${syncedAt} UTC` : 'Registry snapshot · awaiting first sync'}
       </p>
+
+      <section id="background" class="resume-section" aria-labelledby="background-title">
+        <div class="section-intro" data-reveal>
+          <h2 id="background-title">Experience &amp;<br /><em style="font-family: var(--serif); font-weight: 400">education.</em></h2>
+          <p>
+            Synchronized weekly from{' '}
+            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">Reactive Resume ↗</a>
+            {resumeSyncedAt ? ` · ${resumeSyncedAt} UTC` : ''}.
+          </p>
+        </div>
+
+        {hasResumeSnapshot && (resume.experience.length > 0 || resume.education.length > 0) ? (
+          <div class="resume-columns">
+            {resume.experience.length > 0 && (
+              <div class="resume-group">
+                <div class="resume-group-head"><span class="cluster-number">01 / TRACK</span><h3>Experience</h3><span class="cluster-count">{resume.experience.length} roles</span></div>
+                <div class="resume-list">
+                  {resume.experience.map((item, index) => (
+                    <article class="resume-row" data-reveal>
+                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div class="resume-row-head">
+                        <span class="resume-role">{item.position}</span>
+                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
+                      </div>
+                      <div class="resume-org">
+                        {item.url ? (
+                          <a href={item.url} target="_blank" rel="noreferrer">{item.company}</a>
+                        ) : (
+                          <span>{item.company}</span>
+                        )}
+                        {item.location && <span class="resume-location"> · {item.location}</span>}
+                      </div>
+                      {item.summary.length > 0 && (
+                        <ul class="resume-bullets">
+                          {item.summary.map((line) => (
+                            <li>{line}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {resume.education.length > 0 && (
+              <div class="resume-group">
+                <div class="resume-group-head"><span class="cluster-number">02 / TRACK</span><h3>Education</h3><span class="cluster-count">{resume.education.length} entries</span></div>
+                <div class="resume-list">
+                  {resume.education.map((item, index) => (
+                    <article class="resume-row" data-reveal>
+                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div class="resume-row-head">
+                        <span class="resume-role">
+                          {[item.studyType, item.area].filter(Boolean).join(' · ') || item.institution}
+                        </span>
+                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
+                      </div>
+                      <div class="resume-org">
+                        {item.url ? (
+                          <a href={item.url} target="_blank" rel="noreferrer">{item.institution}</a>
+                        ) : (
+                          <span>{item.institution}</span>
+                        )}
+                        {item.score && <span class="resume-location"> · {item.score}</span>}
+                      </div>
+                      {item.summary.length > 0 && (
+                        <ul class="resume-bullets">
+                          {item.summary.map((line) => (
+                            <li>{line}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p class="project-empty">
+            Resume snapshot · awaiting first sync. View full CV on{' '}
+            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">rx.cv ↗</a>.
+          </p>
+        )}
+      </section>
 
       <section id="projects" aria-labelledby="projects-title" style="padding-top: clamp(48px, 7vw, 88px)">
         <div class="section-intro" data-reveal>

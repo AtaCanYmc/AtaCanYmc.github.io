@@ -31,7 +31,9 @@ jobs:
         run: npm run check
 
       - name: Validate generated data
-        run: npm run sync -- --validate
+        run: |
+          npm run sync -- --validate
+          npm run sync:resume -- --validate
 
       - name: Build static site
         run: npm run build

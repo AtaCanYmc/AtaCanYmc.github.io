@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-07T17:48:51.513Z",
+  "sourceUrl": "https://rx.cv/atacanymc/001-ata-can-yaymaci-cv",
+  "experience": [
+    {
+      "id": "af33dff2-2f16-463c-b41b-03a7b40159ca",
+      "company": "Kartezya Technology",
+      "position": "Full Stack Software Engineer",
+      "location": "Remote",
+      "date": "October 2026 – Present",
+      "url": null,
+      "summary": [
+        "Full Stack Software Engineer assigned to the Yapı Kredi International Credits team (Azerbaijan region), delivering digital banking solutions."
+      ]
+    },
+    {
+      "id": "2f351fa2-e1d4-462a-94b9-86a7893bbd80",
+      "company": "Yapı Kredi Teknoloji",
+      "position": "Full Stack Software Engineer (Outsource)",
+      "location": "Remote",
+      "date": "October 2026 – Present",
+      "url": null,
+      "summary": [
+        "Developing scalable full-stack applications and distributed microservices for the International Credits team (Azerbaijan region).",
+        "Designing resilient backend services and modern frontend interfaces to modernize banking, loan, and credit workflows."
+      ]
+    },
+    {
+      "id": "019e2339-8e20-77e7-a30e-1315e4d9d5e0",
+      "company": "TEB Arf",
+      "position": "Full Stack Software Development Specialist",
+      "location": "İzmir, Turkey",
+      "date": "January 2024 – October 2026",
+      "url": null,
+      "summary": [
+        "Leading setup and infrastructure for the Pusula branch modernization, migrating Struts MVC to a React frontend and Java 16 / Spring Boot BFF architecture.",
+        "Redesigned layered architecture, implemented Rate Limiting, security configurations, Hazelcast distributed caching, unit tests, and code optimization.",
+        "Migrated legacy Apache Struts Corporate Internet Banking app to React and Java EE 8 / Jakarta EE.",
+        "Built and modernized core modules: Loans, Cash Management, Automatic Payments, Cash Flow Summary, and homepage widgets."
+      ]
+    },
+    {
+      "id": "019e2339-8e20-77e7-a30e-15a6022471b0",
+      "company": "CEOMED Yazılım Ve Danışmanlık",
+      "position": "Full-Stack Software Developer",
+      "location": "Izmir, Turkey",
+      "date": "August 2022 – January 2024",
+      "url": null,
+      "summary": [
+        "Built enterprise web apps with Oracle APEX, JavaScript, and RESTful APIs, including a Factory Product Sample Management System (RBAC) and an automated Teacher Survey System.",
+        "Designed and optimized Oracle Database PL/SQL procedures, triggers, views, and queries using GitHub Copilot and peer code reviews."
+      ]
+    },
+    {
+      "id": "019e2339-8e21-76ec-8911-a0a6b0be1d23",
+      "company": "Borda Technology",
+      "position": "Data & Algorithm Developer Intern",
+      "location": "İzmir, Turkey",
+      "date": "May 2023 – September 2023",
+      "url": null,
+      "summary": [
+        "Built Python pipelines consuming real-time BLE telemetry via RabbitMQ for indoor location tracking.",
+        "Implemented trilateration algorithms and Machine Learning (ML) noise-smoothing models to reduce RSSI positioning errors."
+      ]
+    },
+    {
+      "id": "019e233c-f3ef-7670-a8d1-a356fe40604f",
+      "company": "Dokuz Eylul University Research and Application Hospital",
+      "position": "Computer Engineering Intern",
+      "location": "İzmir, Turkey",
+      "date": "June 2022 – July 2022",
+      "url": null,
+      "summary": [
+        "Built a Multiple Sclerosis medical image-processing tool using OpenCV (oligoclonal band detection) and Keras ML classification models."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "019e2339-8e21-76ec-8911-a6286bc916a5",
+      "institution": "Dokuz Eylul University",
+      "studyType": "BSc in Computer Engineering",
+      "area": "Computer Engineering (English)",
+      "score": "3.58 (3rd rank in my class)",
+      "date": "September 2019 – July 2023",
+      "url": null,
+      "summary": [
+        "Final thesis: Key-Performance-Indicator(KPI) Forecasting with Tensorflow",
+        "Field(s) of study: Information and Communication Technologies: Software and applications development and analysis, Machine Learning, Data Science, Backend Development, Image Processing."
+      ]
+    }
+  ],
+  "sourceErrors": []
+}

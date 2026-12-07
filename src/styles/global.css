@@ -1199,3 +1199,148 @@ input:focus-visible {
 .package-table tr[hidden] { display: none !important; }
 .package-section.is-filtered .show-all { display: none; }
 .package-section .show-all { margin-top: 18px; }
+
+.resume-section {
+  padding-top: clamp(48px, 7vw, 88px);
+}
+
+.resume-group {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr);
+  gap: clamp(22px, 6vw, 96px);
+  padding-block: 38px 56px;
+  border-top: 1px solid var(--line);
+}
+
+.resume-group-head {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.resume-group-head h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+}
+
+.resume-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 22px 24px 24px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-row > :not(.resume-index) { grid-column: 2; }
+
+.resume-row::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background-color 300ms ease, transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+.resume-row:hover::before {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+
+.resume-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 520ms cubic-bezier(.7,0,.2,1);
+}
+
+.resume-row:hover::after { clip-path: inset(0); }
+
+.resume-index {
+  grid-row: 1 / span 3;
+  color: var(--muted);
+  font: 500 clamp(1.4rem, 2.2vw, 2rem) var(--sans);
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+
+.resume-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.resume-role {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.resume-date {
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  color: var(--muted);
+  font: 0.7rem var(--mono);
+}
+
+.resume-org {
+  margin-top: 6px;
+  color: var(--muted);
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.resume-org a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .resume-group { grid-template-columns: 1fr; gap: 18px; padding-block: 28px 42px; }
+  .resume-group-head { position: static; }
+  .resume-row { grid-template-columns: 1fr; padding: 18px 8px 20px 22px; }
+  .resume-row > :not(.resume-index) { grid-column: 1; }
+  .resume-index { grid-row: auto; margin-bottom: 6px; font: 0.75rem var(--mono); }
+  .resume-row::before { top: 22px; }
+}
+
+.resume-bullets {
+  max-width: 68ch;
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-date.is-current {
+  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+}

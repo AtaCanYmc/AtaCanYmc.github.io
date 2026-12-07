@@ -92,5 +92,10 @@
     { "name": "rxresume", "url": "https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/rxresume.rb", "summary": null, "installCommand": "brew install atacanymc/tap/rxresume", "category": "ecosystem", "featured": true },
     { "name": "stock-fetcher", "url": "https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/stock-fetcher.rb", "summary": null, "installCommand": "brew install atacanymc/tap/stock-fetcher", "category": "ecosystem", "featured": true },
     { "name": "yargitay-karar-scraper", "url": "https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/yargitay-karar-scraper.rb", "summary": null, "installCommand": "brew install atacanymc/tap/yargitay-karar-scraper", "category": "ecosystem", "featured": true }
-  ]
+  ],
+  "resume": {
+    "baseUrl": "https://rxresu.me",
+    "username": "atacanymc",
+    "slug": "001-ata-can-yaymaci-cv"
+  }
 }
