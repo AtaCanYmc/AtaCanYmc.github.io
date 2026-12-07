@@ -265,7 +265,7 @@ function formatDownloads(downloads: number | null) {
           <>
           <div class="registry-tabs" role="group" aria-label="Filter by registry">
             {['all', 'npm', 'pypi', 'homebrew'].map((registry) => (
-              <button type="button" data-registry-filter={registry} aria-pressed={String(registry === 'all')}>
+              <button type="button" data-registry-filter={registry} aria-pressed={registry === 'all'}>
                 {{ all: 'All', npm: 'npm', pypi: 'PyPI', homebrew: 'Homebrew' }[registry]}
               </button>
             ))}
