@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T13:45:01.495Z",
+  "generatedAt": "2026-12-07T15:05:25.524Z",
   "repositories": [
     {
       "id": 678679747,
@@ -100,9 +100,11 @@
       "homepage": null,
       "language": null,
       "stars": 0,
-      "topics": [],
+      "topics": [
+        "readme-profile"
+      ],
       "latestRelease": null,
-      "updatedAt": "2026-11-10T06:27:30Z",
+      "updatedAt": "2026-12-07T14:18:07Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -596,7 +598,7 @@
       "fullName": "AtaCanYmc/izbb-acikveri-haritalari",
       "url": "https://github.com/AtaCanYmc/izbb-acikveri-haritalari",
       "description": "İzmir Açık Veri Haritaları, İzmir Büyükşehir Belediyesi'nin açık veri API'lerini kullanarak, şehrin çeşitli kategorilerindeki önemli yerlerini etkileşimli haritalar üzerinde sunmaktadır.",
-      "homepage": "https://izmirharitalari.atacanymc.com.tr",
+      "homepage": "http://atacanymc.com.tr/izbb-acikveri-haritalari/",
       "language": "TypeScript",
       "stars": 0,
       "topics": [
@@ -609,7 +611,7 @@
         "progressive-web-app"
       ],
       "latestRelease": "izmir-nobetci-eczane-haritasi-v1.1.0",
-      "updatedAt": "2026-11-22T12:57:06Z",
+      "updatedAt": "2026-12-07T14:32:17Z",
       "isFork": false,
       "category": null,
       "featured": false,
