@@ -24,7 +24,10 @@ const syncedAt = portfolio.generatedAt
       .format(new Date(portfolio.generatedAt))
   : null;
 
+const visibleLimit = 8;
+
 function clusterEntries(id: ClusterId) {
+  // Featured first so the collapsed view shows the strongest work.
   return [
     ...visibleRepositories
       .filter((repository) => repository.category === id)
@@ -32,7 +35,7 @@ function clusterEntries(id: ClusterId) {
     ...packages
       .filter((item) => item.category === id)
       .map((item) => ({ kind: 'package' as const, item })),
-  ];
+  ].sort((a, b) => Number(b.item.featured) - Number(a.item.featured));
 }
 
 // Abstract per-cluster artwork (drawn, not screenshots).
@@ -91,7 +94,7 @@ function formatDownloads(downloads: number | null) {
             decoding="async"
           />
           <p>
-            <strong>Full-stack software, autonomous agents, and hardware bridges.</strong>
+            <strong>Full-stack software, autonomous agents, and hardware bridges.</strong>{' '}
             A working index of open-source projects and the packages behind them.
           </p>
           <a
@@ -162,8 +165,8 @@ function formatDownloads(downloads: number | null) {
                 <span class="cluster-count">{hasSnapshot ? `${entries.length} indexed` : 'Awaiting sync'}</span>
               </div>
               <div class="project-list">
-                {entries.length ? entries.map(({ kind, item }) => kind === 'repository' ? (
-                  <article class="project-row" data-reveal data-preview={item.cover ?? undefined}>
+                {entries.length ? entries.map(({ kind, item }, index) => kind === 'repository' ? (
+                  <article class={`project-row${index >= visibleLimit ? ' is-extra' : ''}`} data-reveal data-preview={item.cover ?? undefined}>
                     <a class="project-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
                     <span class="project-meta">
                       {item.language && <span>{item.language}</span>}
@@ -204,7 +207,7 @@ function formatDownloads(downloads: number | null) {
                   </article>
                 ) : (
                   <a
-                    class="project-row"
+                    class={`project-row${index >= visibleLimit ? ' is-extra' : ''}`}
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
@@ -221,6 +224,11 @@ function formatDownloads(downloads: number | null) {
                   <p class="project-empty">Projects in this cluster will appear after the first successful sync.</p>
                 )}
               </div>
+              {entries.length > visibleLimit && (
+                <button class="show-all" type="button" data-show-all aria-expanded="false">
+                  Show all {entries.length}
+                </button>
+              )}
             </section>
           );
         })}
@@ -302,7 +310,13 @@ function formatDownloads(downloads: number | null) {
     <img class="hover-preview" alt="" aria-hidden="true" width="640" height="320" />
     <footer class="site-footer">
       <span>Built from source data. Served as static files.</span>
-      <a href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">GitHub profile</a>
+      <nav aria-label="Profile links" style="display: flex; flex-wrap: wrap; gap: 16px;">
+        <a href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ata-can-yaymac%C4%B1/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@atcan_ymc" target="_blank" rel="noreferrer">YouTube</a>
+        <a href="https://www.npmjs.com/~atacanymc" target="_blank" rel="noreferrer">npm</a>
+        <a href="https://pypi.org/user/atacanymc" target="_blank" rel="noreferrer">PyPI</a>
+      </nav>
     </footer>
   </div>
 </BaseLayout>

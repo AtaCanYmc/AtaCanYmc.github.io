@@ -38,7 +38,13 @@ const {
           '@type': 'Person',
           name: 'Ata Can Yaymacı',
           url: 'https://atacanymc.com.tr/',
-          sameAs: ['https://github.com/AtaCanYmc'],
+          sameAs: [
+            'https://github.com/AtaCanYmc',
+            'https://www.linkedin.com/in/ata-can-yaymac%C4%B1/',
+            'https://www.youtube.com/@atcan_ymc',
+            'https://www.npmjs.com/~atacanymc',
+            'https://pypi.org/user/atacanymc',
+          ],
           jobTitle: 'Software Engineer',
         },
         {
@@ -85,6 +91,16 @@ const {
         themeButton.setAttribute('aria-pressed', String(isDark));
         if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
       }
+
+      document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((button) => {
+        const label = button.textContent?.trim() ?? 'Show all';
+        button.addEventListener('click', () => {
+          const expanded = button.closest('.cluster')?.classList.toggle('is-expanded') ?? false;
+          button.setAttribute('aria-expanded', String(expanded));
+          button.textContent = expanded ? 'Show less' : label;
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
 
       document.querySelectorAll<HTMLButtonElement>('[data-copy-command]').forEach((button) => {
         button.addEventListener('click', async () => {

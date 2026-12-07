@@ -15,15 +15,6 @@ if (!reduceMotion) {
     gsap.ticker.lagSmoothing(0);
   }
 
-  gsap.from('[data-hero-line]', {
-    yPercent: 110,
-    autoAlpha: 0,
-    duration: 1.1,
-    stagger: 0.12,
-    ease: 'expo.out',
-    delay: 0.1,
-  });
-
   const cursor = document.querySelector<HTMLElement>('.cursor');
   if (finePointer && cursor) {
     document.documentElement.classList.add('has-cursor');

@@ -92,8 +92,9 @@ export default function CommandPalette({ repositories, packages }: Props) {
         aria-haspopup="dialog"
         onClick={() => document.dispatchEvent(new CustomEvent('open-portfolio-palette'))}
       >
-        <span>Find a project</span>
-        <kbd>⌘ K</kbd>
+        <span className="trigger-long">Find a project</span>
+        <span className="trigger-short">Find</span>
+        <kbd>⌘K</kbd>
       </button>
       <dialog
         className="command-dialog"
