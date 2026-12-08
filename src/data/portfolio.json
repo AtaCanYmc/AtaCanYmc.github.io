@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:05:25.524Z",
+  "generatedAt": "2026-12-08T14:37:57.596Z",
   "repositories": [
     {
       "id": 678679747,
@@ -119,14 +119,14 @@
       "url": "https://github.com/AtaCanYmc/AtaCanYmc.github.io",
       "description": "A static Astro portfolio that builds project metadata from GitHub, npm, PyPI, and a curated Homebrew list. The deployed site does not call registry APIs at runtime.",
       "homepage": "https://www.atacanymc.com.tr",
-      "language": "CSS",
+      "language": "Astro",
       "stars": 0,
       "topics": [
         "github-io-page",
         "potrfolio"
       ],
       "latestRelease": null,
-      "updatedAt": "2026-12-06T23:03:57Z",
+      "updatedAt": "2026-12-07T18:52:07Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -1194,8 +1194,8 @@
       "name": "reactive-resume-api-client-js",
       "fullName": "AtaCanYmc/reactive-resume-api-client-js",
       "url": "https://github.com/AtaCanYmc/reactive-resume-api-client-js",
-      "description": "TypeScript and JavaScript SDK for the Reactive Resume v4 API.",
-      "homepage": "https://atacanymc.github.io/reactive-resume-api-client-js/",
+      "description": "TypeScript and JavaScript SDK, CLI (rxresume), and MCP server for Reactive Resume v6.1.1.",
+      "homepage": "https://atacanymc.com.tr/reactive-resume-api-client-js/",
       "language": "TypeScript",
       "stars": 0,
       "topics": [
@@ -1203,8 +1203,8 @@
         "reactive-resume",
         "typescript"
       ],
-      "latestRelease": "v1.0.1",
-      "updatedAt": "2026-09-10T16:09:07Z",
+      "latestRelease": "reactive-resume-api-client-js-v1.4.0",
+      "updatedAt": "2026-12-07T17:58:59Z",
       "isFork": false,
       "category": "ecosystem",
       "featured": true,
@@ -1217,8 +1217,8 @@
       "name": "reactive-resume-api-client-py",
       "fullName": "AtaCanYmc/reactive-resume-api-client-py",
       "url": "https://github.com/AtaCanYmc/reactive-resume-api-client-py",
-      "description": "An unofficial, type-safe Python SDK client and CLI for Reactive Resume v4.",
-      "homepage": "https://atacanymc.github.io/reactive-resume-api-client-py/",
+      "description": "An unofficial, type-safe Python API client and command-line interface (CLI) for Reactive Resume v6.1.1.",
+      "homepage": "https://atacanymc.com.tr/reactive-resume-api-client-py/",
       "language": "Python",
       "stars": 1,
       "topics": [
@@ -1229,8 +1229,8 @@
         "reactive-resume",
         "rxresume"
       ],
-      "latestRelease": "v0.8.0",
-      "updatedAt": "2026-11-18T17:07:17Z",
+      "latestRelease": "v0.9.0",
+      "updatedAt": "2026-12-07T17:21:05Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -1486,8 +1486,8 @@
       "name": "rtfs",
       "fullName": "AtaCanYmc/rtfs",
       "url": "https://github.com/AtaCanYmc/rtfs",
-      "description": "rtfs is an asynchronous Python CLI, SDK, FastMCP server, and optional HTTP API that queries multiple screenplay archives, parses PDF, FDX, Fountain, and HTML layouts into a typed Pydantic v2 Abstract Syntax Tree, and exports to JSON, streaming JSONL, Fountain, Final Draft, or character-normalized dialogue analytics.",
-      "homepage": "https://atacanymc.github.io/rtfs/",
+      "description": "Read The F***ing Script: Multi-Source Screenplay CLI, Python SDK & FastMCP Server",
+      "homepage": "https://atacanymc.com.tr/rtfs/",
       "language": "Python",
       "stars": 1,
       "topics": [
@@ -1504,8 +1504,8 @@
         "python-sdk",
         "screenplay"
       ],
-      "latestRelease": "v0.1.5",
-      "updatedAt": "2026-12-06T17:27:31Z",
+      "latestRelease": "v0.1.11",
+      "updatedAt": "2026-12-07T23:05:46Z",
       "isFork": false,
       "category": "ecosystem",
       "featured": true,
@@ -2057,7 +2057,7 @@
       "url": "https://pypi.org/project/forex-pytory/",
       "version": "0.1.0",
       "summary": "A scraper for economic calendars (ForexFactory, CryptoCraft, EnergyExch, MetalsMine).",
-      "monthlyDownloads": 70,
+      "monthlyDownloads": 67,
       "installCommand": "pip install forex-pytory",
       "category": "ecosystem",
       "featured": true
@@ -2068,7 +2068,7 @@
       "url": "https://pypi.org/project/gitradar/",
       "version": "0.1.5",
       "summary": "CLI tool for GitHub market & gap analysis using LLM and GitHub REST API",
-      "monthlyDownloads": 26,
+      "monthlyDownloads": 25,
       "installCommand": "pip install gitradar",
       "category": "agents",
       "featured": true
@@ -2090,7 +2090,7 @@
       "url": "https://www.npmjs.com/package/izmir-open-data-js",
       "version": "2.3.0",
       "summary": "Izmir Open Data API wrapper - İzmir Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
-      "monthlyDownloads": 837,
+      "monthlyDownloads": 843,
       "installCommand": "npm i izmir-open-data-js",
       "category": "ecosystem",
       "featured": true
@@ -2112,7 +2112,7 @@
       "url": "https://pypi.org/project/lumina-tools/",
       "version": "1.3.0",
       "summary": "Lithophane & Spiral Betty Generator",
-      "monthlyDownloads": 425,
+      "monthlyDownloads": 430,
       "installCommand": "pip install lumina-tools",
       "category": "ecosystem",
       "featured": true
@@ -2134,7 +2134,7 @@
       "url": "https://www.npmjs.com/package/okey-solver-ts",
       "version": "0.3.0",
       "summary": "A TypeScript library for evaluating and finding the best arrangement of tiles for games like Rummikub and Okey 101.",
-      "monthlyDownloads": 51,
+      "monthlyDownloads": 53,
       "installCommand": "npm i okey-solver-ts",
       "category": "ecosystem",
       "featured": true
@@ -2145,7 +2145,7 @@
       "url": "https://www.npmjs.com/package/onewrap-cli",
       "version": "0.2.0",
       "summary": "Scan local Claude Code and Codex session logs offline and open a 9:16 OneWrap story in your browser.",
-      "monthlyDownloads": 456,
+      "monthlyDownloads": 480,
       "installCommand": "npm i onewrap-cli",
       "category": "ecosystem",
       "featured": true
@@ -2154,9 +2154,9 @@
       "name": "pyrtfs",
       "registry": "pypi",
       "url": "https://pypi.org/project/pyrtfs/",
-      "version": "0.1.5",
+      "version": "0.1.11",
       "summary": "Multi-Source Movie & TV Script CLI + Python SDK",
-      "monthlyDownloads": 593,
+      "monthlyDownloads": 916,
       "installCommand": "pip install pyrtfs",
       "category": "ecosystem",
       "featured": true
@@ -2165,9 +2165,9 @@
       "name": "reactive-resume-api-client-js",
       "registry": "npm",
       "url": "https://www.npmjs.com/package/reactive-resume-api-client-js",
-      "version": "1.0.1",
-      "summary": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v4",
-      "monthlyDownloads": 14,
+      "version": "1.4.0",
+      "summary": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v6.1.1",
+      "monthlyDownloads": 648,
       "installCommand": "npm i reactive-resume-api-client-js",
       "category": "ecosystem",
       "featured": true
@@ -2178,7 +2178,7 @@
       "url": "https://pypi.org/project/reels-wiki/",
       "version": "0.1.5",
       "summary": "Local-first pipeline: saved Instagram Reels -> atomic notes in an Obsidian LLM Wiki vault.",
-      "monthlyDownloads": 453,
+      "monthlyDownloads": 466,
       "installCommand": "pip install reels-wiki",
       "category": "agents",
       "featured": true
@@ -2189,7 +2189,7 @@
       "url": "https://pypi.org/project/resmi-gazete-cli/",
       "version": "0.1.3",
       "summary": "T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 296,
+      "monthlyDownloads": 302,
       "installCommand": "pip install resmi-gazete-cli",
       "category": "ecosystem",
       "featured": true
@@ -2200,7 +2200,7 @@
       "url": "https://pypi.org/project/resumesh-llm/",
       "version": "0.6.0",
       "summary": "LLM capabilities library for the ResuMesh portfolio and CV builder",
-      "monthlyDownloads": 123,
+      "monthlyDownloads": 117,
       "installCommand": "pip install resumesh-llm",
       "category": "agents",
       "featured": true
@@ -2222,10 +2222,21 @@
       "url": "https://pypi.org/project/robo-market-search/",
       "version": "1.13.0",
       "summary": "A unified Python library and AI Agent system to search Robolink, Robotistan, Robo90, and Direncnet.",
-      "monthlyDownloads": 652,
+      "monthlyDownloads": 687,
       "installCommand": "pip install robo-market-search",
       "category": "ecosystem",
       "featured": true
+    },
+    {
+      "name": "rtfs-parser-wasm",
+      "registry": "npm",
+      "url": "https://www.npmjs.com/package/rtfs-parser-wasm",
+      "version": "0.1.11",
+      "summary": "Zero-backend WebAssembly (Pyodide) screenplay parser for Fountain, Final Draft (.fdx), and transcripts.",
+      "monthlyDownloads": 428,
+      "installCommand": "npm i rtfs-parser-wasm",
+      "category": null,
+      "featured": false
     },
     {
       "name": "rubberorca",
@@ -2233,7 +2244,7 @@
       "url": "https://pypi.org/project/rubberorca/",
       "version": "0.1.4",
       "summary": "Python SDK, CLI, and stdio MCP server for RubberOrca ESP32-S3 USB HID over BLE 5.0 GATT and USB CDC Serial.",
-      "monthlyDownloads": 261,
+      "monthlyDownloads": 265,
       "installCommand": "pip install rubberorca",
       "category": "hardware",
       "featured": true
@@ -2244,7 +2255,7 @@
       "url": "https://pypi.org/project/rubberotter/",
       "version": "1.4.0",
       "summary": "Comprehensive Python SDK, CLI, and Web App to discover, control, and manage Rubber Otter ATmega32U4 microcontrollers over USB CDC Serial and Bluetooth LE (BLE).",
-      "monthlyDownloads": 152,
+      "monthlyDownloads": 155,
       "installCommand": "pip install rubberotter",
       "category": "hardware",
       "featured": true
@@ -2253,9 +2264,9 @@
       "name": "rxresume-python",
       "registry": "pypi",
       "url": "https://pypi.org/project/rxresume-python/",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "summary": "Unofficial Python API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 286,
+      "monthlyDownloads": 349,
       "installCommand": "pip install rxresume-python",
       "category": "ecosystem",
       "featured": true
@@ -2266,7 +2277,7 @@
       "url": "https://pypi.org/project/stock-fetcher/",
       "version": "0.4.0",
       "summary": "A Python library for fetching copyright-free images from various sources like Pexels, Pixabay, Unsplash, and Flickr.",
-      "monthlyDownloads": 280,
+      "monthlyDownloads": 281,
       "installCommand": "pip install stock-fetcher",
       "category": "ecosystem",
       "featured": true
@@ -2277,7 +2288,7 @@
       "url": "https://www.npmjs.com/package/well-document",
       "version": "1.0.0",
       "summary": "Anti-AI-slop repository governance and documentation skill for AI coding assistants.",
-      "monthlyDownloads": 32,
+      "monthlyDownloads": 33,
       "installCommand": "npm i well-document",
       "category": "agents",
       "featured": true
