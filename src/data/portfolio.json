@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:37:57.596Z",
+  "generatedAt": "2026-12-09T16:57:21.823Z",
   "repositories": [
     {
       "id": 678679747,
@@ -355,7 +355,7 @@
       "fullName": "AtaCanYmc/forex-pytory",
       "url": "https://github.com/AtaCanYmc/forex-pytory",
       "description": "A Python library, CLI, and MCP server for extracting structured economic calendar events across Forex, Cryptocurrency, Energy, and Precious Metals markets.",
-      "homepage": "https://atacanymc.github.io/forex-pytory/",
+      "homepage": "https://atacanymc.com.tr/forex-pytory/",
       "language": "Python",
       "stars": 1,
       "topics": [
@@ -369,8 +369,8 @@
         "metalsmine",
         "python-package"
       ],
-      "latestRelease": "v0.2.0",
-      "updatedAt": "2026-11-18T05:04:42Z",
+      "latestRelease": "v0.5.0",
+      "updatedAt": "2026-12-08T18:28:21Z",
       "isFork": false,
       "category": "ecosystem",
       "featured": true,
@@ -1504,7 +1504,7 @@
         "python-sdk",
         "screenplay"
       ],
-      "latestRelease": "v0.1.11",
+      "latestRelease": "v0.1.13",
       "updatedAt": "2026-12-07T23:05:46Z",
       "isFork": false,
       "category": "ecosystem",
@@ -2046,7 +2046,7 @@
       "url": "https://pypi.org/project/apex-restpy/",
       "version": "0.1.0",
       "summary": "A Python library for connecting to Oracle APEX RESTful APIs — Python adaptation of ApexBridge.",
-      "monthlyDownloads": 48,
+      "monthlyDownloads": 47,
       "installCommand": "pip install apex-restpy",
       "category": "ecosystem",
       "featured": true
@@ -2055,9 +2055,9 @@
       "name": "forex-pytory",
       "registry": "pypi",
       "url": "https://pypi.org/project/forex-pytory/",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "summary": "A scraper for economic calendars (ForexFactory, CryptoCraft, EnergyExch, MetalsMine).",
-      "monthlyDownloads": 67,
+      "monthlyDownloads": 198,
       "installCommand": "pip install forex-pytory",
       "category": "ecosystem",
       "featured": true
@@ -2079,7 +2079,7 @@
       "url": "https://pypi.org/project/izko-gold-price-api/",
       "version": "0.2.0",
       "summary": "Flask REST API and Playwright scraper for live gold and currency rates from Izmir Jewelers Chamber (IZKO).",
-      "monthlyDownloads": 155,
+      "monthlyDownloads": 156,
       "installCommand": "pip install izko-gold-price-api",
       "category": "ecosystem",
       "featured": true
@@ -2090,7 +2090,7 @@
       "url": "https://www.npmjs.com/package/izmir-open-data-js",
       "version": "2.3.0",
       "summary": "Izmir Open Data API wrapper - İzmir Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
-      "monthlyDownloads": 843,
+      "monthlyDownloads": 842,
       "installCommand": "npm i izmir-open-data-js",
       "category": "ecosystem",
       "featured": true
@@ -2101,7 +2101,7 @@
       "url": "https://pypi.org/project/izmir-open-data-py/",
       "version": "0.3.1",
       "summary": "Izmir Open Data API Client and MCP Server",
-      "monthlyDownloads": 229,
+      "monthlyDownloads": 228,
       "installCommand": "pip install izmir-open-data-py",
       "category": "ecosystem",
       "featured": true
@@ -2112,7 +2112,7 @@
       "url": "https://pypi.org/project/lumina-tools/",
       "version": "1.3.0",
       "summary": "Lithophane & Spiral Betty Generator",
-      "monthlyDownloads": 430,
+      "monthlyDownloads": 429,
       "installCommand": "pip install lumina-tools",
       "category": "ecosystem",
       "featured": true
@@ -2123,7 +2123,7 @@
       "url": "https://pypi.org/project/okey-solver-py/",
       "version": "0.6.0",
       "summary": "Python port of okey-solver-ts and okey-vision-ts",
-      "monthlyDownloads": 54,
+      "monthlyDownloads": 53,
       "installCommand": "pip install okey-solver-py",
       "category": "ecosystem",
       "featured": true
@@ -2145,7 +2145,7 @@
       "url": "https://www.npmjs.com/package/onewrap-cli",
       "version": "0.2.0",
       "summary": "Scan local Claude Code and Codex session logs offline and open a 9:16 OneWrap story in your browser.",
-      "monthlyDownloads": 480,
+      "monthlyDownloads": 510,
       "installCommand": "npm i onewrap-cli",
       "category": "ecosystem",
       "featured": true
@@ -2154,9 +2154,9 @@
       "name": "pyrtfs",
       "registry": "pypi",
       "url": "https://pypi.org/project/pyrtfs/",
-      "version": "0.1.11",
+      "version": "0.1.13",
       "summary": "Multi-Source Movie & TV Script CLI + Python SDK",
-      "monthlyDownloads": 916,
+      "monthlyDownloads": 980,
       "installCommand": "pip install pyrtfs",
       "category": "ecosystem",
       "featured": true
@@ -2167,7 +2167,7 @@
       "url": "https://www.npmjs.com/package/reactive-resume-api-client-js",
       "version": "1.4.0",
       "summary": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 648,
+      "monthlyDownloads": 684,
       "installCommand": "npm i reactive-resume-api-client-js",
       "category": "ecosystem",
       "featured": true
@@ -2211,7 +2211,7 @@
       "url": "https://pypi.org/project/resumesh-scrapers/",
       "version": "0.9.0",
       "summary": "Standalone, reusable web scraping services for GitHub, Dev.to, and Medium — extracted from the ResuMesh project.",
-      "monthlyDownloads": 54,
+      "monthlyDownloads": 55,
       "installCommand": "pip install resumesh-scrapers",
       "category": "agents",
       "featured": true
@@ -2222,7 +2222,7 @@
       "url": "https://pypi.org/project/robo-market-search/",
       "version": "1.13.0",
       "summary": "A unified Python library and AI Agent system to search Robolink, Robotistan, Robo90, and Direncnet.",
-      "monthlyDownloads": 687,
+      "monthlyDownloads": 711,
       "installCommand": "pip install robo-market-search",
       "category": "ecosystem",
       "featured": true
@@ -2231,9 +2231,9 @@
       "name": "rtfs-parser-wasm",
       "registry": "npm",
       "url": "https://www.npmjs.com/package/rtfs-parser-wasm",
-      "version": "0.1.11",
+      "version": "0.1.13",
       "summary": "Zero-backend WebAssembly (Pyodide) screenplay parser for Fountain, Final Draft (.fdx), and transcripts.",
-      "monthlyDownloads": 428,
+      "monthlyDownloads": 605,
       "installCommand": "npm i rtfs-parser-wasm",
       "category": null,
       "featured": false
@@ -2244,7 +2244,7 @@
       "url": "https://pypi.org/project/rubberorca/",
       "version": "0.1.4",
       "summary": "Python SDK, CLI, and stdio MCP server for RubberOrca ESP32-S3 USB HID over BLE 5.0 GATT and USB CDC Serial.",
-      "monthlyDownloads": 265,
+      "monthlyDownloads": 266,
       "installCommand": "pip install rubberorca",
       "category": "hardware",
       "featured": true
@@ -2266,7 +2266,7 @@
       "url": "https://pypi.org/project/rxresume-python/",
       "version": "0.9.0",
       "summary": "Unofficial Python API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 349,
+      "monthlyDownloads": 357,
       "installCommand": "pip install rxresume-python",
       "category": "ecosystem",
       "featured": true
@@ -2288,7 +2288,7 @@
       "url": "https://www.npmjs.com/package/well-document",
       "version": "1.0.0",
       "summary": "Anti-AI-slop repository governance and documentation skill for AI coding assistants.",
-      "monthlyDownloads": 33,
+      "monthlyDownloads": 35,
       "installCommand": "npm i well-document",
       "category": "agents",
       "featured": true
@@ -2299,7 +2299,7 @@
       "url": "https://pypi.org/project/yargitay-karar-scraper/",
       "version": "0.1.4",
       "summary": "Yargıtay Karar Arama Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 144,
+      "monthlyDownloads": 143,
       "installCommand": "pip install yargitay-karar-scraper",
       "category": "ecosystem",
       "featured": true
