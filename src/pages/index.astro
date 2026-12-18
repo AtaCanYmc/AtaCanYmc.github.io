@@ -15,6 +15,10 @@ const clusters: { id: ClusterId; number: string; label: string }[] = [
 
 const repositories = portfolio.repositories as Repository[];
 const packages = [...portfolio.packages, ...portfolio.homebrew] as RegistryPackage[];
+// Most-used packages first; entries without download data keep their order at the end.
+const packagesByDownloads = [...packages].sort(
+  (a, b) => (b.monthlyDownloads ?? -1) - (a.monthlyDownloads ?? -1),
+);
 const hasSnapshot = Boolean(portfolio.generatedAt);
 const visibleRepositories = repositories.filter((repository) => !repository.hidden);
 const uncategorizedRepositories = visibleRepositories.filter((repository) => !repository.category);
@@ -33,6 +37,24 @@ const resumeSyncedAt = resume.generatedAt
   : null;
 
 const visibleLimit = 8;
+
+const registryLabels: Record<string, string> = { all: 'All', npm: 'npm', pypi: 'PyPI', homebrew: 'Homebrew' };
+const registryCounts: Record<string, number> = {
+  all: packages.length,
+  npm: npmCount,
+  pypi: pypiCount,
+  homebrew: homebrewCount,
+};
+
+function plural(count: number, one: string, many: string) {
+  return `${count} ${count === 1 ? one : many}`;
+}
+
+const sectionLinks = [
+  { href: '#projects', label: 'Work' },
+  { href: '#packages', label: 'Packages' },
+  { href: '#background', label: 'Background' },
+];
 
 function clusterEntries(id: ClusterId) {
   // Featured first so the collapsed view shows the strongest work.
@@ -62,15 +84,20 @@ function formatDownloads(downloads: number | null) {
 <BaseLayout>
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="site-shell">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Ata Can Yaymacı, home">ATA CAN YAYMACI</a>
+      <nav class="section-nav" aria-label="Sections">
+        {sectionLinks.map((link) => (
+          <a href={link.href} data-section-link>{link.label}</a>
+        ))}
+      </nav>
       <div class="header-actions">
         <a
-          class="theme-toggle"
+          class="theme-toggle header-cv"
           href="https://rx.cv/atacanymc/001-ata-can-yaymaci-cv"
           target="_blank"
           rel="noreferrer"
-          style="text-decoration: none;"
         >
           CV ↗
         </a>
@@ -82,7 +109,7 @@ function formatDownloads(downloads: number | null) {
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <p class="hero-kicker micro-label" data-hero-line>
           <span class="status-dot" aria-hidden="true"></span> Software · Agents · Hardware — Izmir, TR
@@ -144,97 +171,12 @@ function formatDownloads(downloads: number | null) {
           <span class="metric-label">Homebrew formulas</span>
         </div>
       </section>
-      <p class="micro-label" style="margin: 12px 0 0">
+      <p class="micro-label snapshot-note">
         {syncedAt ? `Registry snapshot · ${syncedAt} UTC` : 'Registry snapshot · awaiting first sync'}
       </p>
 
-      <section id="background" class="resume-section" aria-labelledby="background-title">
-        <div class="section-intro" data-reveal>
-          <h2 id="background-title">Experience &amp;<br /><em style="font-family: var(--serif); font-weight: 400">education.</em></h2>
-          <p>
-            Synchronized weekly from{' '}
-            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">Reactive Resume ↗</a>
-            {resumeSyncedAt ? ` · ${resumeSyncedAt} UTC` : ''}.
-          </p>
-        </div>
 
-        {hasResumeSnapshot && (resume.experience.length > 0 || resume.education.length > 0) ? (
-          <div class="resume-columns">
-            {resume.experience.length > 0 && (
-              <div class="resume-group">
-                <div class="resume-group-head"><span class="cluster-number">01 / TRACK</span><h3>Experience</h3><span class="cluster-count">{resume.experience.length} roles</span></div>
-                <div class="resume-list">
-                  {resume.experience.map((item, index) => (
-                    <article class="resume-row" data-reveal>
-                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                      <div class="resume-row-head">
-                        <span class="resume-role">{item.position}</span>
-                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
-                      </div>
-                      <div class="resume-org">
-                        {item.url ? (
-                          <a href={item.url} target="_blank" rel="noreferrer">{item.company}</a>
-                        ) : (
-                          <span>{item.company}</span>
-                        )}
-                        {item.location && <span class="resume-location"> · {item.location}</span>}
-                      </div>
-                      {item.summary.length > 0 && (
-                        <ul class="resume-bullets">
-                          {item.summary.map((line) => (
-                            <li>{line}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {resume.education.length > 0 && (
-              <div class="resume-group">
-                <div class="resume-group-head"><span class="cluster-number">02 / TRACK</span><h3>Education</h3><span class="cluster-count">{resume.education.length} entries</span></div>
-                <div class="resume-list">
-                  {resume.education.map((item, index) => (
-                    <article class="resume-row" data-reveal>
-                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                      <div class="resume-row-head">
-                        <span class="resume-role">
-                          {[item.studyType, item.area].filter(Boolean).join(' · ') || item.institution}
-                        </span>
-                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
-                      </div>
-                      <div class="resume-org">
-                        {item.url ? (
-                          <a href={item.url} target="_blank" rel="noreferrer">{item.institution}</a>
-                        ) : (
-                          <span>{item.institution}</span>
-                        )}
-                        {item.score && <span class="resume-location"> · {item.score}</span>}
-                      </div>
-                      {item.summary.length > 0 && (
-                        <ul class="resume-bullets">
-                          {item.summary.map((line) => (
-                            <li>{line}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <p class="project-empty">
-            Resume snapshot · awaiting first sync. View full CV on{' '}
-            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">rx.cv ↗</a>.
-          </p>
-        )}
-      </section>
-
-      <section id="projects" aria-labelledby="projects-title" style="padding-top: clamp(48px, 7vw, 88px)">
+      <section id="projects" class="projects-section" aria-labelledby="projects-title">
         <div class="section-intro" data-reveal>
           <h2 id="projects-title">The project<br />index.</h2>
           <p>Four connected practices, from software agents to physical interfaces.</p>
@@ -264,11 +206,12 @@ function formatDownloads(downloads: number | null) {
                     <a class="project-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
                     <span class="project-meta">
                       {item.language && <span>{item.language}</span>}
-                      <span>{item.stars.toLocaleString('en')} stars</span>
+                      {item.stars > 0 && <span>★ {item.stars.toLocaleString('en')}</span>}
                       {item.latestRelease && <span>{item.latestRelease}</span>}
                     </span>
-                    <span class="project-description">
-                      {item.description || 'Open-source project.'}
+                    <span class="project-description">{item.description || 'Open-source project.'}</span>
+                    {(item.homepage || item.cover || item.video) && (
+                    <span class="project-extras">
                       {item.homepage && (
                         <a class="project-preview-link" href={item.homepage} target="_blank" rel="noreferrer">
                           Visit live project
@@ -298,6 +241,7 @@ function formatDownloads(downloads: number | null) {
                         </video>
                       )}
                     </span>
+                    )}
                   </article>
                 ) : (
                   <a
@@ -339,7 +283,7 @@ function formatDownloads(downloads: number | null) {
                   <a class="project-name" href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a>
                   <span class="project-meta">
                     {repository.language && <span>{repository.language}</span>}
-                    <span>{repository.stars.toLocaleString('en')} stars</span>
+                    {repository.stars > 0 && <span>★ {repository.stars.toLocaleString('en')}</span>}
                   </span>
                   <span class="project-description">{repository.description || 'Open-source project.'}</span>
                 </article>
@@ -351,19 +295,26 @@ function formatDownloads(downloads: number | null) {
 
       <section class="package-section" id="packages" aria-labelledby="packages-title">
         <div class="section-intro" data-reveal>
-          <h2 id="packages-title">Registry<br /><em style="font-family: var(--serif); font-weight: 400">dispatches.</em></h2>
+          <h2 id="packages-title">Registry<br /><em>dispatches.</em></h2>
           <p>Version and download data are collected at build time. Install commands stay one keystroke away in the command palette.</p>
         </div>
 
         {packages.length ? (
           <>
           <div class="registry-tabs" role="group" aria-label="Filter by registry">
-            {['all', 'npm', 'pypi', 'homebrew'].map((registry) => (
-              <button type="button" data-registry-filter={registry} aria-pressed={registry === 'all'}>
-                {{ all: 'All', npm: 'npm', pypi: 'PyPI', homebrew: 'Homebrew' }[registry]}
+            {['all', 'npm', 'pypi', 'homebrew'].filter((registry) => registryCounts[registry] > 0).map((registry) => (
+              <button
+                type="button"
+                data-registry-filter={registry}
+                data-registry-label={registryLabels[registry]}
+                data-registry-count={registryCounts[registry]}
+                aria-pressed={registry === 'all' ? 'true' : 'false'}
+              >
+                {registryLabels[registry]} <span class="filter-count">{registryCounts[registry]}</span>
               </button>
             ))}
           </div>
+          <p class="visually-hidden" aria-live="polite" data-filter-status></p>
           <table class="package-table">
             <thead>
               <tr>
@@ -374,7 +325,7 @@ function formatDownloads(downloads: number | null) {
               </tr>
             </thead>
             <tbody>
-              {packages.map((item, index) => (
+              {packagesByDownloads.map((item, index) => (
                 <tr class={index >= visibleLimit ? 'is-extra' : undefined} data-registry={item.registry}>
                   <td>
                     <a class="package-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
@@ -407,6 +358,91 @@ function formatDownloads(downloads: number | null) {
           <div class="source-warning" role="status">
             Some optional download totals were unavailable in the latest snapshot. Package version and summary data are still shown.
           </div>
+        )}
+      </section>
+      <section id="background" class="resume-section" aria-labelledby="background-title">
+        <div class="section-intro" data-reveal>
+          <h2 id="background-title">Experience &amp;<br /><em>education.</em></h2>
+          <p>
+            Synchronized weekly from{' '}
+            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">Reactive Resume ↗</a>
+            {resumeSyncedAt ? ` · ${resumeSyncedAt} UTC` : ''}.
+          </p>
+        </div>
+
+        {hasResumeSnapshot && (resume.experience.length > 0 || resume.education.length > 0) ? (
+          <div class="resume-columns">
+            {resume.experience.length > 0 && (
+              <div class="resume-group">
+                <div class="resume-group-head"><span class="cluster-number">01 / TRACK</span><h3>Experience</h3><span class="cluster-count">{plural(resume.experience.length, 'role', 'roles')}</span></div>
+                <div class="resume-list">
+                  {resume.experience.map((item, index) => (
+                    <article class="resume-row" data-reveal>
+                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div class="resume-row-head">
+                        <span class="resume-role">{item.position}</span>
+                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
+                      </div>
+                      <div class="resume-org">
+                        {item.url ? (
+                          <a href={item.url} target="_blank" rel="noreferrer">{item.company}</a>
+                        ) : (
+                          <span>{item.company}</span>
+                        )}
+                        {item.location && <span class="resume-location"> · {item.location}</span>}
+                      </div>
+                      {item.summary.length > 0 && (
+                        <ul class="resume-bullets">
+                          {item.summary.map((line) => (
+                            <li>{line}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {resume.education.length > 0 && (
+              <div class="resume-group">
+                <div class="resume-group-head"><span class="cluster-number">02 / TRACK</span><h3>Education</h3><span class="cluster-count">{plural(resume.education.length, 'entry', 'entries')}</span></div>
+                <div class="resume-list">
+                  {resume.education.map((item, index) => (
+                    <article class="resume-row" data-reveal>
+                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div class="resume-row-head">
+                        <span class="resume-role">
+                          {[item.studyType, item.area].filter(Boolean).join(' · ') || item.institution}
+                        </span>
+                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
+                      </div>
+                      <div class="resume-org">
+                        {item.url ? (
+                          <a href={item.url} target="_blank" rel="noreferrer">{item.institution}</a>
+                        ) : (
+                          <span>{item.institution}</span>
+                        )}
+                        {item.score && <span class="resume-location"> · {item.score}</span>}
+                      </div>
+                      {item.summary.length > 0 && (
+                        <ul class="resume-bullets">
+                          {item.summary.map((line) => (
+                            <li>{line}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <p class="project-empty">
+            Resume snapshot · awaiting first sync. View full CV on{' '}
+            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">rx.cv ↗</a>.
+          </p>
         )}
       </section>
     </main>

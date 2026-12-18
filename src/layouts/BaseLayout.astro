@@ -78,18 +78,47 @@ const {
       const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const themeLabel = document.querySelector<HTMLElement>('[data-theme-label]');
 
+      const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+      function syncThemeControls() {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        themeButton?.setAttribute('aria-pressed', String(isDark));
+        themeButton?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
+        themeColor?.setAttribute('content', isDark ? '#171816' : '#f4f2ed');
+      }
+
       themeButton?.addEventListener('click', () => {
         const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = nextTheme;
         localStorage.setItem('portfolio-theme', nextTheme);
-        themeButton.setAttribute('aria-pressed', String(nextTheme === 'dark'));
-        if (themeLabel) themeLabel.textContent = nextTheme === 'dark' ? 'Dark' : 'Light';
+        syncThemeControls();
       });
 
-      if (themeButton) {
-        const isDark = document.documentElement.dataset.theme === 'dark';
-        themeButton.setAttribute('aria-pressed', String(isDark));
-        if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
+      syncThemeControls();
+
+      // Mark the header link for the section currently in view.
+      const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('[data-section-link]');
+      const sectionTargets = [...sectionLinks]
+        .map((link) => document.querySelector<HTMLElement>(link.hash))
+        .filter((section): section is HTMLElement => Boolean(section));
+      if (sectionTargets.length && 'IntersectionObserver' in window) {
+        const visible = new Set<string>();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) visible.add(entry.target.id);
+              else visible.delete(entry.target.id);
+            });
+            const current = sectionTargets.find((section) => visible.has(section.id))?.id;
+            sectionLinks.forEach((link) => {
+              if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          },
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+        sectionTargets.forEach((section) => observer.observe(section));
       }
 
       document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((button) => {
@@ -112,6 +141,13 @@ const {
           section?.querySelectorAll<HTMLElement>('tr[data-registry]').forEach((row) => {
             row.hidden = filter !== 'all' && row.dataset.registry !== filter;
           });
+          const status = section?.querySelector<HTMLElement>('[data-filter-status]');
+          if (status) {
+            const count = button.dataset.registryCount ?? '';
+            status.textContent = filter === 'all'
+              ? `Showing all ${count} packages`
+              : `Showing ${count} ${button.dataset.registryLabel} packages`;
+          }
         });
       });
 
