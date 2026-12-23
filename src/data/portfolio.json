@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:26:05.554Z",
+  "generatedAt": "2026-12-23T10:21:32.798Z",
   "repositories": [
     {
       "id": 678679747,
@@ -2088,7 +2088,7 @@
       "url": "https://www.npmjs.com/package/%40robo-market-search%2Fsdk",
       "version": "0.1.2",
       "summary": "OpenAPI-generated TypeScript types and HTTP client for Robo Market Search",
-      "monthlyDownloads": 723,
+      "monthlyDownloads": 729,
       "installCommand": "npm i @robo-market-search/sdk",
       "category": null,
       "featured": false
@@ -2099,7 +2099,7 @@
       "url": "https://pypi.org/project/apex-restpy/",
       "version": "0.1.0",
       "summary": "A Python library for connecting to Oracle APEX RESTful APIs — Python adaptation of ApexBridge.",
-      "monthlyDownloads": 56,
+      "monthlyDownloads": 60,
       "installCommand": "pip install apex-restpy",
       "category": "ecosystem",
       "featured": true
@@ -2110,7 +2110,7 @@
       "url": "https://pypi.org/project/forex-pytory/",
       "version": "0.5.0",
       "summary": "A scraper for economic calendars (ForexFactory, CryptoCraft, EnergyExch, MetalsMine).",
-      "monthlyDownloads": 278,
+      "monthlyDownloads": 285,
       "installCommand": "pip install forex-pytory",
       "category": "ecosystem",
       "featured": true
@@ -2121,7 +2121,7 @@
       "url": "https://pypi.org/project/gitradar/",
       "version": "0.1.5",
       "summary": "CLI tool for GitHub market & gap analysis using LLM and GitHub REST API",
-      "monthlyDownloads": 30,
+      "monthlyDownloads": 31,
       "installCommand": "pip install gitradar",
       "category": "agents",
       "featured": true
@@ -2132,7 +2132,7 @@
       "url": "https://pypi.org/project/izko-gold-price-api/",
       "version": "0.2.0",
       "summary": "Flask REST API and Playwright scraper for live gold and currency rates from Izmir Jewelers Chamber (IZKO).",
-      "monthlyDownloads": 83,
+      "monthlyDownloads": 72,
       "installCommand": "pip install izko-gold-price-api",
       "category": "ecosystem",
       "featured": true
@@ -2143,7 +2143,7 @@
       "url": "https://www.npmjs.com/package/izmir-open-data-js",
       "version": "2.6.0",
       "summary": "Izmir Open Data API wrapper - İzmir Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
-      "monthlyDownloads": 1134,
+      "monthlyDownloads": 1292,
       "installCommand": "npm i izmir-open-data-js",
       "category": "ecosystem",
       "featured": true
@@ -2154,7 +2154,7 @@
       "url": "https://pypi.org/project/izmir-open-data-py/",
       "version": "0.5.0",
       "summary": "Izmir Open Data API Client and MCP Server",
-      "monthlyDownloads": 283,
+      "monthlyDownloads": 286,
       "installCommand": "pip install izmir-open-data-py",
       "category": "ecosystem",
       "featured": true
@@ -2165,7 +2165,7 @@
       "url": "https://pypi.org/project/lumina-tools/",
       "version": "1.3.0",
       "summary": "Lithophane & Spiral Betty Generator",
-      "monthlyDownloads": 134,
+      "monthlyDownloads": 129,
       "installCommand": "pip install lumina-tools",
       "category": "ecosystem",
       "featured": true
@@ -2176,7 +2176,7 @@
       "url": "https://pypi.org/project/okey-solver-py/",
       "version": "0.6.0",
       "summary": "Python port of okey-solver-ts and okey-vision-ts",
-      "monthlyDownloads": 71,
+      "monthlyDownloads": 70,
       "installCommand": "pip install okey-solver-py",
       "category": "ecosystem",
       "featured": true
@@ -2198,7 +2198,7 @@
       "url": "https://www.npmjs.com/package/onewrap-cli",
       "version": "0.2.0",
       "summary": "Scan local Claude Code and Codex session logs offline and open a 9:16 OneWrap story in your browser.",
-      "monthlyDownloads": 595,
+      "monthlyDownloads": 597,
       "installCommand": "npm i onewrap-cli",
       "category": "ecosystem",
       "featured": true
@@ -2209,7 +2209,7 @@
       "url": "https://pypi.org/project/pyrtfs/",
       "version": "0.1.15",
       "summary": "Parse, convert, and compare screenplays with a typed AST, Python SDK, CLI, and MCP server",
-      "monthlyDownloads": 1557,
+      "monthlyDownloads": 1558,
       "installCommand": "pip install pyrtfs",
       "category": "ecosystem",
       "featured": true
@@ -2220,7 +2220,7 @@
       "url": "https://www.npmjs.com/package/reactive-resume-api-client-js",
       "version": "1.4.0",
       "summary": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 838,
+      "monthlyDownloads": 839,
       "installCommand": "npm i reactive-resume-api-client-js",
       "category": "ecosystem",
       "featured": true
@@ -2231,7 +2231,7 @@
       "url": "https://pypi.org/project/reels-wiki/",
       "version": "0.1.5",
       "summary": "Local-first pipeline: saved Instagram Reels -> atomic notes in an Obsidian LLM Wiki vault.",
-      "monthlyDownloads": 496,
+      "monthlyDownloads": 497,
       "installCommand": "pip install reels-wiki",
       "category": "agents",
       "featured": true
@@ -2242,7 +2242,7 @@
       "url": "https://pypi.org/project/resmi-gazete-cli/",
       "version": "0.1.5",
       "summary": "T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 172,
+      "monthlyDownloads": 176,
       "installCommand": "pip install resmi-gazete-cli",
       "category": "ecosystem",
       "featured": true
@@ -2253,7 +2253,7 @@
       "url": "https://pypi.org/project/resumesh-llm/",
       "version": "0.6.0",
       "summary": "LLM capabilities library for the ResuMesh portfolio and CV builder",
-      "monthlyDownloads": 119,
+      "monthlyDownloads": 123,
       "installCommand": "pip install resumesh-llm",
       "category": "agents",
       "featured": true
@@ -2275,7 +2275,7 @@
       "url": "https://pypi.org/project/robo-market-search/",
       "version": "1.16.0",
       "summary": "A unified Python library and AI Agent system to search Robolink, Robotistan, Robo90, Direncnet, Ozdisan, and Motorobit.",
-      "monthlyDownloads": 663,
+      "monthlyDownloads": 664,
       "installCommand": "pip install robo-market-search",
       "category": "ecosystem",
       "featured": true
@@ -2286,7 +2286,7 @@
       "url": "https://www.npmjs.com/package/rtfs-parser-wasm",
       "version": "0.1.15",
       "summary": "Zero-backend WebAssembly (Pyodide) screenplay parser for Fountain, Final Draft (.fdx), and transcripts.",
-      "monthlyDownloads": 1556,
+      "monthlyDownloads": 1564,
       "installCommand": "npm i rtfs-parser-wasm",
       "category": null,
       "featured": false
@@ -2297,7 +2297,7 @@
       "url": "https://pypi.org/project/rubberorca/",
       "version": "0.1.4",
       "summary": "Python SDK, CLI, and stdio MCP server for RubberOrca ESP32-S3 USB HID over BLE 5.0 GATT and USB CDC Serial.",
-      "monthlyDownloads": 139,
+      "monthlyDownloads": 93,
       "installCommand": "pip install rubberorca",
       "category": "hardware",
       "featured": true
@@ -2308,7 +2308,7 @@
       "url": "https://pypi.org/project/rubberotter/",
       "version": "1.8.0",
       "summary": "Comprehensive Python SDK, CLI, and Web App to discover, control, and manage Rubber Otter ATmega32U4 microcontrollers over USB CDC Serial and Bluetooth LE (BLE).",
-      "monthlyDownloads": 511,
+      "monthlyDownloads": 413,
       "installCommand": "pip install rubberotter",
       "category": "hardware",
       "featured": true
@@ -2319,7 +2319,7 @@
       "url": "https://pypi.org/project/rxresume-python/",
       "version": "0.9.0",
       "summary": "Unofficial Python API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 260,
+      "monthlyDownloads": 259,
       "installCommand": "pip install rxresume-python",
       "category": "ecosystem",
       "featured": true
@@ -2330,7 +2330,7 @@
       "url": "https://pypi.org/project/stock-fetcher/",
       "version": "0.5.0",
       "summary": "A Python library for fetching stock and openly licensed images from Pexels, Pixabay, Unsplash, Flickr, Wikimedia Commons, and Openverse.",
-      "monthlyDownloads": 209,
+      "monthlyDownloads": 206,
       "installCommand": "pip install stock-fetcher",
       "category": "ecosystem",
       "featured": true
@@ -2341,7 +2341,7 @@
       "url": "https://www.npmjs.com/package/well-document",
       "version": "1.0.0",
       "summary": "Anti-AI-slop repository governance and documentation skill for AI coding assistants.",
-      "monthlyDownloads": 42,
+      "monthlyDownloads": 39,
       "installCommand": "npm i well-document",
       "category": "agents",
       "featured": true
@@ -2352,7 +2352,7 @@
       "url": "https://pypi.org/project/yargitay-karar-scraper/",
       "version": "0.1.4",
       "summary": "Yargıtay Karar Arama Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 61,
+      "monthlyDownloads": 62,
       "installCommand": "pip install yargitay-karar-scraper",
       "category": "ecosystem",
       "featured": true
