@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found | Ata Can Yaymacı" noindex>
+  <div class="site-shell not-found">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Ata Can Yaymacı, home">ATA CAN YAYMACI</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <span data-theme-label>Light</span>
+        <span aria-hidden="true">◐</span>
+      </button>
+    </header>
+    <main id="main">
+      <h1>Page not <em>found.</em></h1>
+      <p>Nothing is published at this address. Everything on this site lives on one page.</p>
+      <nav class="cluster-nav" aria-label="Sections">
+        <a href="/#projects">Projects</a>
+        <a href="/#packages">Packages</a>
+        <a href="/#background">Background</a>
+      </nav>
+    </main>
+  </div>
+</BaseLayout>

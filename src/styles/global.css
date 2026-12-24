@@ -383,7 +383,6 @@ input:focus-visible {
   gap: clamp(22px, 6vw, 96px);
   padding-block: 38px 56px;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 96px;
 }
 
 .cluster-heading {
@@ -609,6 +608,7 @@ input:focus-visible {
   width: min(640px, calc(100% - 28px));
   max-width: none;
   max-height: min(76vh, 680px);
+  margin: auto; /* Tailwind's reset removes the native dialog centering. */
   padding: 0;
   border: 1px solid var(--line);
   background: var(--paper);
@@ -658,6 +658,10 @@ input:focus-visible {
 .command-result:hover,
 .command-result:focus-visible {
   background: var(--surface);
+}
+
+.command-result:focus-visible {
+  outline-offset: -3px;
 }
 
 .command-result strong,
@@ -1109,8 +1113,6 @@ input:focus-visible {
 .hover-preview { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-row[data-preview] .project-cover { display: none; }
-
   .hover-preview {
     display: block;
     position: fixed;
@@ -1369,8 +1371,13 @@ main:focus {
   outline: none;
 }
 
+/* Match the sticky header height so a section's top rule meets the header rule. */
 main section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 76px;
+}
+
+@media (max-width: 900px) {
+  main section[id] { scroll-margin-top: 101px; }
 }
 
 .section-nav {
@@ -1407,8 +1414,21 @@ main section[id] {
   text-decoration: none;
 }
 
+/* Narrow screens keep the section links on their own row of the sticky header. */
 @media (max-width: 900px) {
-  .section-nav { display: none; }
+  .site-header {
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+
+  .section-nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  .command-trigger kbd { display: none; }
 }
 
 @media (max-width: 600px) {
@@ -1473,4 +1493,38 @@ main section[id] {
     display: block;
     -webkit-line-clamp: unset;
   }
+}
+
+.project-row { align-content: start; }
+
+.cluster { row-gap: 18px; }
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.not-found main {
+  padding-block: clamp(64px, 11vw, 160px);
+}
+
+.not-found h1 {
+  margin: 0 0 28px;
+  font-size: clamp(3.2rem, 11vw, 9rem);
+  font-weight: 600;
+  letter-spacing: -0.085em;
+  line-height: 0.9;
+}
+
+.not-found h1 em {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.not-found p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { RegistryPackage, Repository } from '../types/portfolio';
 
 type Props = {
@@ -68,6 +68,19 @@ export default function CommandPalette({ repositories, packages }: Props) {
     };
   }, []);
 
+  // Arrow keys walk the search field and the results as one list.
+  const moveFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const stops = [
+      inputRef.current,
+      ...event.currentTarget.querySelectorAll<HTMLButtonElement>('.command-result'),
+    ];
+    const current = stops.indexOf(document.activeElement as HTMLInputElement | HTMLButtonElement);
+    const next = current + (event.key === 'ArrowDown' ? 1 : -1);
+    stops[Math.max(0, Math.min(next, stops.length - 1))]?.focus();
+  };
+
   const runItem = async (item: CommandItem) => {
     if (item.action === 'open') {
       window.open(item.value, '_blank', 'noopener,noreferrer');
@@ -102,7 +115,7 @@ export default function CommandPalette({ repositories, packages }: Props) {
         aria-label="Project and package command palette"
         onClose={() => setStatus('')}
       >
-        <div className="command-panel">
+        <div className="command-panel" onKeyDown={moveFocus}>
           <label className="visually-hidden" htmlFor="command-search">Search projects and packages</label>
           <input
             id="command-search"
@@ -144,7 +157,7 @@ export default function CommandPalette({ repositories, packages }: Props) {
             )}
           </div>
           <div className="command-footer">
-            <p aria-live="polite">{status || 'Enter to select · Esc to close'}</p>
+            <p aria-live="polite">{status || '↑↓ to move · Enter to select · Esc to close'}</p>
             <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
           </div>
         </div>

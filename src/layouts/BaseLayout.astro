@@ -4,12 +4,18 @@ import '../styles/global.css';
 type Props = {
   title?: string;
   description?: string;
+  noindex?: boolean;
 };
 
 const {
   title = 'Ata Can Yaymacı | Engineering Portfolio',
   description = 'Open-source software, autonomous agents, serverless products, and hardware bridges by Ata Can Yaymacı.',
+  noindex = false,
 } = Astro.props;
+
+const siteUrl = Astro.site!.href;
+const shareImage = new URL('/social-card.png', Astro.site).href;
+const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software, agents, and hardware.';
 ---
 
 <!doctype html>
@@ -19,18 +25,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="author" content="Ata Can Yaymacı" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
     <meta name="theme-color" content="#f4f2ed" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://atacanymc.com.tr/" />
+    {!noindex && <link rel="canonical" href={siteUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://atacanymc.com.tr/" />
+    <meta property="og:url" content={siteUrl} />
     <meta property="og:site_name" content="Ata Can Yaymacı" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
