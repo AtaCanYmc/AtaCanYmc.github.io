@@ -1,17 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommandPalette from '../components/CommandPalette';
+import { clusters } from '../clusters';
 import portfolio from '../data/portfolio.json';
 import resumeSnapshot from '../data/resume.json';
 import type { ClusterId, RegistryPackage, Repository } from '../types/portfolio';
 import type { ResumeDataSnapshot } from '../types/resume';
-
-const clusters: { id: ClusterId; number: string; label: string }[] = [
-  { id: 'agents', number: '01', label: 'Autonomous AI & Agents' },
-  { id: 'serverless', number: '02', label: 'Serverless & Full-Stack PWAs' },
-  { id: 'hardware', number: '03', label: 'Hardware, ESP32 & BLE Bridges' },
-  { id: 'ecosystem', number: '04', label: 'CLI, SDK & MCP Ecosystem' },
-];
 
 const repositories = portfolio.repositories as Repository[];
 const packages = [...portfolio.packages, ...portfolio.homebrew] as RegistryPackage[];
@@ -66,6 +60,16 @@ function clusterEntries(id: ClusterId) {
       .filter((item) => item.category === id)
       .map((item) => ({ kind: 'package' as const, item })),
   ].sort((a, b) => Number(b.item.featured) - Number(a.item.featured));
+}
+
+// Monorepo tags such as "tr-app-hukuk-bot-v1.0.0" repeat the project name; show only the version.
+function releaseLabel(tag: string) {
+  return tag.match(/v?\d+(?:\.\d+)+.*$/)?.[0] ?? tag;
+}
+
+// Generated GitHub cards repeat the row text, so they appear only as the hover preview.
+function ownerCover(cover: string | null) {
+  return cover?.startsWith('/og/') ? null : cover;
 }
 
 // Abstract per-cluster artwork (drawn, not screenshots).
@@ -207,20 +211,20 @@ function formatDownloads(downloads: number | null) {
                     <span class="project-meta">
                       {item.language && <span>{item.language}</span>}
                       {item.stars > 0 && <span>★ {item.stars.toLocaleString('en')}</span>}
-                      {item.latestRelease && <span>{item.latestRelease}</span>}
+                      {item.latestRelease && <span>{releaseLabel(item.latestRelease)}</span>}
                     </span>
                     <span class="project-description">{item.description || 'Open-source project.'}</span>
-                    {(item.homepage || item.cover || item.video) && (
+                    {(item.homepage || ownerCover(item.cover) || item.video) && (
                     <span class="project-extras">
                       {item.homepage && (
                         <a class="project-preview-link" href={item.homepage} target="_blank" rel="noreferrer">
                           Visit live project
                         </a>
                       )}
-                      {item.cover && (
+                      {ownerCover(item.cover) && (
                         <img
                           class="project-cover"
-                          src={item.cover}
+                          src={ownerCover(item.cover)}
                           alt={`${item.name} project preview`}
                           width="640"
                           height="360"
@@ -454,7 +458,7 @@ function formatDownloads(downloads: number | null) {
     <img class="hover-preview" alt="" aria-hidden="true" width="640" height="320" />
     <footer class="site-footer">
       <span>Built from source data. Served as static files.</span>
-      <nav aria-label="Profile links" style="display: flex; flex-wrap: wrap; gap: 16px;">
+      <nav aria-label="Profile links">
         <a href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/ata-can-yaymac%C4%B1/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://www.youtube.com/@atcan_ymc" target="_blank" rel="noreferrer">YouTube</a>

@@ -1,27 +1,36 @@
-# Astro Setup
+# Astro setup
 
-The site uses Astro 7 (`output: 'static'`) with React 19 islands and Tailwind CSS v4.
+[Back to README](../README.md)
+
+The site uses Astro 7 with static output, React 19 for one component, and Tailwind CSS v4.
 
 ## Configuration
 
-[astro.config.mjs](../astro.config.mjs) defines:
+[astro.config.mjs](../astro.config.mjs) sets:
 
-- `site`: `https://atacanymc.com.tr`
-- `integrations`: `@astrojs/react`
-- `output`: `static`
-- `vite.plugins`: `@tailwindcss/vite`
+| Option | Value |
+| :--- | :--- |
+| `site` | `https://atacanymc.com.tr`, used for canonical, share, and sitemap URLs |
+| `integrations` | `@astrojs/react` |
+| `output` | `static` |
+| `vite.plugins` | `@tailwindcss/vite` |
 
-## Islands and Styling
+There is no `tailwind.config.*` file. `src/styles/global.css` imports Tailwind and holds the design tokens.
 
-- **Static-first:** All pages and project sections render at build time in `src/pages/index.astro` and `src/layouts/BaseLayout.astro`.
-- **Single React island:** `src/components/CommandPalette.tsx` is hydrated with `client:load` for the `⌘K` search palette and install-command copy.
-- **Tailwind CSS v4:** Imported via `@import "tailwindcss";` in `src/styles/global.css` without a `tailwind.config.*` file.
+## Share card
 
-## Commands
+`public/social-card.png` is the 1200 by 630 image shown when the site is shared. Its source is [docs/assets/social-card.html](assets/social-card.html). After editing the source, render it with Chrome. On macOS:
 
 ```sh
-make dev     # Start local dev server on port 4321
-make check   # Run astro check (TypeScript + template diagnostics)
-make build   # Build static output into dist/
-make preview # Preview dist/ locally
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+  --window-size=1200,630 --virtual-time-budget=5000 \
+  --screenshot=public/social-card.png "file://$PWD/docs/assets/social-card.html"
+```
+
+## Check the production build
+
+The 404 page, `sitemap.xml`, and `llms.txt` are part of the build output. Preview them with:
+
+```sh
+make preview
 ```

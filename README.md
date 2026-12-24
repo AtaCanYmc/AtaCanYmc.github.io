@@ -1,89 +1,127 @@
-# AtaCanYmc portfolio
+# atacanymc.com.tr
 
 [![CI](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/ci.yml)
 [![Sync and Deploy](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/sync-and-deploy.yml/badge.svg)](https://github.com/AtaCanYmc/AtaCanYmc.github.io/actions/workflows/sync-and-deploy.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.23.4-171816?style=flat-square&logo=node.js&logoColor=c8ff2e)](package.json)
 
-A static Astro portfolio that builds project metadata from GitHub, npm, PyPI, and a curated Homebrew list. The deployed site does not call registry APIs at runtime.
+The portfolio of Ata Can Yaymacı: a static Astro site whose project, package, and resume data is collected ahead of time and committed as JSON. Visitors never wait on a registry API.
 
-## Table of Contents
+**[Visit the site](https://atacanymc.com.tr/)**
 
-- [Quick Start](#quick-start)
-- [Data Pipeline](#data-pipeline)
-- [Development and Verification](#development-and-verification)
-- [Automated Publishing](#automated-publishing)
-- [Design](#design)
+<a href="https://atacanymc.com.tr/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/site-dark.jpg">
+    <img src="docs/assets/site-light.jpg" alt="Portfolio home page with the headline Builds that cross boundaries and totals for repositories and packages" width="100%">
+  </picture>
+</a>
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Quick start](#quick-start)
+- [How data reaches the page](#how-data-reaches-the-page)
+- [Commands](#commands)
+- [Project layout](#project-layout)
+- [Deployment](#deployment)
+- [Documentation](#documentation)
 - [License](#license)
-- [Frequently Asked Questions](#frequently-asked-questions)
 
-## Quick Start
+## What it does
 
-The project requires Node.js `>=22.23.4`.
+- Indexes public GitHub repositories in four fields: agents, serverless, hardware, and developer tooling.
+- Lists npm, PyPI, and Homebrew packages with versions, install commands, and monthly downloads where the registry reports them.
+- Shows experience and education synchronized from [Reactive Resume](https://rxresu.me).
+- Opens a command palette with `⌘K` or `Ctrl K` to find a project or copy an install command.
+- Generates [`sitemap.xml`](https://atacanymc.com.tr/sitemap.xml) and [`llms.txt`](https://atacanymc.com.tr/llms.txt) from the same data on every build.
+
+## Quick start
+
+Requires Node.js `>=22.23.4`. No token or network access to the registries is needed, because the data snapshots are committed.
 
 ```sh
-make install
-make dev
+git clone https://github.com/AtaCanYmc/AtaCanYmc.github.io.git
+cd AtaCanYmc.github.io
+npm ci
+npm run dev
 ```
 
-Or run with `npm` directly (`npm ci && npm run dev`). Astro prints the local development URL after the server starts.
+The site is served at `http://localhost:4321`.
 
-## Data Pipeline
-
-The sync script reads public metadata from GitHub, npm, and PyPI. It also reads monthly download statistics where available and merges curated Homebrew entries and editorial settings from `src/data/featured.json`.
+## How data reaches the page
 
 ```mermaid
 flowchart LR
-    GitHub["GitHub REST API"] -->|"Fetch repository metadata"| Sync["scripts/sync-portfolio.mjs"]
-    npm["npm registry"] -->|"Search packages and versions"| Sync
-    PyPI["PyPI and download statistics"] -->|"Fetch package metadata"| Sync
-    Curated["src/data/featured.json"] -->|"Apply editorial settings"| Sync
-    Sync -->|"Validate and write"| Snapshot["src/data/portfolio.json"]
-    Snapshot -->|"Build static pages"| Astro["Astro site"]
-    Astro -->|"Deploy dist/"| Pages["GitHub Pages"]
+    GitHub["GitHub API"] --> Portfolio["sync-portfolio.mjs"]
+    Registries["npm and PyPI"] --> Portfolio
+    Editorial["featured.json"] --> Portfolio
+    Resume["Reactive Resume"] --> ResumeSync["sync-resume.mjs"]
+    Portfolio -->|"validate, then write"| PortfolioData["portfolio.json"]
+    ResumeSync -->|"validate, then write"| ResumeData["resume.json"]
+    PortfolioData --> Build["astro build"]
+    ResumeData --> Build
+    Build --> Pages["GitHub Pages"]
 ```
 
-Edit `src/data/featured.json` to change featured projects, project categories, hidden repositories, package seeds, Homebrew formulas, or media paths. `src/data/portfolio.json` is generated and should not be edited by hand. Missing registry metadata is not replaced with guessed values.
+To change what the site shows, edit [`src/data/featured.json`](src/data/featured.json). It holds project fields, hidden repositories, package seeds, Homebrew formulas, and media paths. Do not edit `portfolio.json` or `resume.json` by hand. The sync scripts own both files.
 
-GitHub API access requires `GITHUB_TOKEN` for a full sync. GitHub Actions provides a workflow token. npm and PyPI changes are discovered by the scheduled sync or a manual run. Publishing a GitHub release also starts a sync.
+Missing download counts are recorded as unavailable. They are never estimated.
 
-## Development and Verification
+## Commands
+
+Run `make help` for the full list.
+
+| Command | Result |
+| :--- | :--- |
+| `make dev` | Starts the development server on port 4321. |
+| `make check` | Runs Astro and TypeScript diagnostics. |
+| `make validate` | Checks the committed project snapshot offline. |
+| `make build` | Writes the static site to `dist/`. |
+| `make ci` | Runs `check`, `validate`, and `build` in order. |
+| `make sync` | Refreshes project data. Uses `GITHUB_TOKEN`, or the GitHub CLI login. |
+| `npm run sync:resume` | Refreshes resume data. Reads the `RXRESUME_*` variables in the [data pipeline guide](docs/data-pipeline.md#resume-snapshot). |
+
+## Project layout
+
+```text
+scripts/            Sync and validation scripts, one per snapshot
+src/data/           Editorial settings and generated snapshots
+src/pages/          Home page, 404 page, sitemap.xml, and llms.txt
+src/layouts/        Document head, theme, and page behavior
+src/components/     Command palette, the only hydrated component
+src/styles/         Design tokens and layout rules
+public/             Static files, including the social share card
+docs/               Architecture, Astro, and data pipeline guides
+```
+
+## Deployment
+
+Pushing to `main` runs CI but does not deploy. Two workflows publish the site:
+
+| Workflow | Runs | Deploys |
+| :--- | :--- | :--- |
+| [`sync-and-deploy.yml`](.github/workflows/sync-and-deploy.yml) | Daily at 03:17 UTC, on a published release, or manually | Always |
+| [`sync-resume.yml`](.github/workflows/sync-resume.yml) | Mondays at 04:00 UTC, or manually | When resume data changed, or when run manually |
+
+To publish a merged change immediately:
 
 ```sh
-make ci
+gh workflow run sync-and-deploy.yml
 ```
 
-This runs `npm run check`, `npm run sync -- --validate`, and `npm run build` in sequence. Run `make help` to list all targets (`dev-bg`, `preview`, `clean`, and `sync`).
+Repository and domain settings are covered in the [data pipeline guide](docs/data-pipeline.md#repository-settings).
 
-The validation command checks the checked-in snapshot without network access. To run a full sync locally, authenticate with GitHub CLI (or export `GITHUB_TOKEN`) and run:
+## Documentation
 
-```sh
-make sync
-```
-
-Do not commit access tokens. The sync script writes the snapshot only after required registry data has been fetched and validated.
-
-## Automated Publishing
-
-`.github/workflows/sync-and-deploy.yml` runs daily at 03:17 UTC, on manual dispatch, and when a GitHub release is published. It commits `src/data/portfolio.json` only when the generated data changes, then builds and deploys the site.
-
-In repository settings, choose **Settings → Pages → Build and deployment → GitHub Actions**. The workflow requires `contents: write` to commit generated data and the Pages deployment permissions declared in the workflow.
-
-`public/CNAME` configures `atacanymc.com.tr` for GitHub Pages. DNS records must separately point the domain to GitHub Pages, and the repository's Pages settings must include the custom domain. Enable GitHub private vulnerability reporting in repository settings before using the reporting link in [SECURITY.md](SECURITY.md).
-
-## Design
-
-The visual direction and motion constraints are documented in [DESIGN.md](DESIGN.md).
+| Document | Covers |
+| :--- | :--- |
+| [Architecture](docs/architecture.md) | File responsibilities, build outputs, and runtime requests |
+| [Data pipeline](docs/data-pipeline.md) | Snapshots, sync configuration, and publishing |
+| [Astro setup](docs/astro.md) | Configuration, styling, and the share card |
+| [Design](DESIGN.md) | Palette, typography, layout, and motion limits |
+| [Contributing](CONTRIBUTING.md) | Local checks, commits, and pull requests |
+| [Security](SECURITY.md) | Reporting a vulnerability |
+| [Roadmap](ROADMAP.md) | Shipped and planned work |
 
 ## License
 
-No reuse license is granted for this repository. Assume the default copyright protections apply unless the owner publishes a license.
-
-## Frequently Asked Questions
-
-### Why is registry data generated during the build?
-
-The deployed site serves a static snapshot and makes no runtime calls to GitHub, npm, or PyPI. This avoids browser-side CORS requirements and makes page rendering independent of registry availability.
-
-### Which package changes trigger a deploy?
-
-GitHub releases trigger an immediate workflow run. npm and PyPI changes are picked up by the daily schedule or a manual run because those registries do not trigger this repository's workflow.
+No reuse license is granted. Default copyright protections apply to the code, text, and media in this repository.
