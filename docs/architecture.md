@@ -1,23 +1,41 @@
 # Architecture
 
-This site is a statically built single-page Astro application deployed to GitHub Pages. No registry or API requests are made in the browser at runtime.
+[Back to README](../README.md)
 
-## Directory Map
+The site is one statically built Astro page on GitHub Pages. Every project, package, and resume entry is in the HTML at build time.
+
+## File responsibilities
 
 | Path | Responsibility |
-| --- | --- |
-| `src/pages/index.astro` | Main page; reads `src/data/portfolio.json` at build time and renders project clusters. |
-| `src/layouts/BaseLayout.astro` | Document shell, font loading, inline theme initialization, theme toggle, and copy handlers. |
-| `src/components/CommandPalette.tsx` | Only hydrated React component (`client:load`); `⌘K` search palette and install-command copy. |
-| `src/scripts/motion.ts` | Lenis smooth scrolling (fine pointers only) and GSAP reveals, gated on `prefers-reduced-motion`. |
-| `src/styles/global.css` | Tailwind CSS v4 entry (`@import "tailwindcss"`) and custom design tokens/layout rules. |
-| `src/types/portfolio.ts` | TypeScript types for repositories, packages, and `ClusterId`. |
-| `scripts/sync-portfolio.mjs` | Build-time registry fetcher and validator for `src/data/portfolio.json`. |
+| :--- | :--- |
+| `src/pages/index.astro` | Home page. Reads both snapshots at build time. |
+| `src/pages/404.astro` | Page served by GitHub Pages for unknown addresses. |
+| `src/pages/sitemap.xml.ts` | Builds `sitemap.xml`, dated by the newest snapshot. |
+| `src/pages/llms.txt.ts` | Builds `llms.txt` from categorized repositories and all packages. |
+| `src/clusters.ts` | Order, number, and label of the four project fields. |
+| `src/layouts/BaseLayout.astro` | Document head, share metadata, theme, filters, and copy handlers. |
+| `src/components/CommandPalette.tsx` | Command palette. The only hydrated React component. |
+| `src/scripts/motion.ts` | Lenis scrolling and GSAP reveals, disabled for `prefers-reduced-motion`. |
+| `src/styles/global.css` | Tailwind CSS v4 entry, design tokens, and layout rules. |
+| `src/types/` | TypeScript types for both snapshots. |
+| `scripts/sync-portfolio.mjs` | Fetches and validates `src/data/portfolio.json`. |
+| `scripts/sync-resume.mjs` | Fetches and validates `src/data/resume.json`. |
 
-## Adding a Project Category
+## Requests made by the browser
 
-`ClusterId` must stay synchronized across three files:
+The browser never calls the GitHub API, npm, PyPI, or Reactive Resume. It makes two kinds of third-party request:
+
+- Font files from Google Fonts.
+- The profile photo from `github.com/AtaCanYmc.png`.
+
+The project data stays readable if either request fails.
+
+## Add a project field
+
+Three files must agree on the field identifier:
 
 1. `clusterIds` in `scripts/sync-portfolio.mjs`
 2. `ClusterId` in `src/types/portfolio.ts`
-3. `clusters` in `src/pages/index.astro`
+3. `clusters` in `src/clusters.ts`
+
+`src/pages/index.astro` also needs a drawing for the field in `clusterArt`. `npm run check` fails until it exists.

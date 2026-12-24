@@ -16,14 +16,15 @@ Before opening a pull request, run:
 ```sh
 npm run check
 npm run sync -- --validate
+npm run sync:resume -- --validate
 npm run build
 ```
 
-The validation command checks the current portfolio snapshot offline. A full registry sync requires `GITHUB_TOKEN`; do not commit or paste tokens into issues or pull requests.
+The validation commands check both snapshots offline. A full registry sync requires `GITHUB_TOKEN`; do not commit or paste tokens into issues or pull requests.
 
 ## Data changes
 
-Edit `src/data/featured.json` for editorial settings, curated packages, and Homebrew formulas. The sync script generates `src/data/portfolio.json`; do not edit the generated file manually. Add project media only when the owner has provided the asset.
+Edit `src/data/featured.json` for editorial settings, curated packages, and Homebrew formulas. The sync scripts generate `src/data/portfolio.json` and `src/data/resume.json`. Do not edit either file by hand. Add project media only when the owner has provided the asset.
 
 ## Commits and pull requests
 

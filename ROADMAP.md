@@ -15,7 +15,7 @@ Milestones for the portfolio site and its registry and resume synchronization pi
 - Open Graph and Twitter Card tags, `Person` + `WebSite` JSON-LD, `robots.txt`, and `llms.txt`.
 - `Makefile` task runner and `docs/` guides for architecture, Astro, and the data pipeline.
 
-## v1.2 — Resume, Navigation, and Previews (Current)
+## v1.2 — Resume, Navigation, and Previews (Shipped, Dec 2026)
 
 - Experience and education synced weekly from Reactive Resume (`scripts/sync-resume.mjs`, `sync-resume.yml`), plus a CV call to action in the hero and header.
 - Repository preview images: GitHub's generated Open Graph cards are downloaded once during sync into `public/og/` and shown inline on touch screens or as a hover preview on desktop.
@@ -24,15 +24,18 @@ Milestones for the portfolio site and its registry and resume synchronization pi
 - Package table sorted by monthly downloads, with per-registry filters, counts, a live status for screen readers, and "Show all" toggles.
 - Agent guidance in `CLAUDE.md` and `AGENTS.md`.
 
-## v1.3 — Search and Sharing (Next)
+## v1.3 — Search and Sharing (Current)
 
-- Generate `sitemap.xml` during `astro build`, and reference it from `robots.txt`.
-- Add a site-wide `og:image` and `twitter:image` so shared links render a preview card; today the page has no share image.
-- Generate `llms.txt` from the snapshots at build time so its project and package lists stay current instead of being hand-maintained.
-- Full keyboard and screen-reader pass across the command palette, filters, and "Show all" toggles.
+- `sitemap.xml` and `llms.txt` generated from the snapshots during `astro build`; `robots.txt` references the sitemap.
+- Site-wide share card (`public/social-card.png`) for Open Graph and Twitter.
+- A 404 page that links back to the main sections.
+- Section navigation on narrow screens, and arrow-key movement in the command palette.
+- Project rows no longer repeat their text in an inline GitHub card on touch screens.
 
-## v1.4 — Curation and Owner Media (Planned)
+## v1.4 — Curation and Owner Media (Next)
 
+- Serve the profile photo and fonts from the site itself, so the page makes no third-party requests.
+- Screen-reader pass across the command palette, filters, and "Show all" toggles.
 - Assign the repositories still listed under "Other public repositories" to a cluster in `src/data/featured.json`, or hide them.
 - Owner-provided covers and short demo videos through the `media` key in `featured.json`, replacing the generated GitHub cards where available. `media` is empty today and no project has a video.
 - Rank projects within a cluster by a signal beyond `featured` (for example stars, downloads, or recent activity), since nearly every curated project is marked featured.
