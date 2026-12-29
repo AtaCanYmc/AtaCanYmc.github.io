@@ -67,6 +67,11 @@ function releaseLabel(tag: string) {
   return tag.match(/v?\d+(?:\.\d+)+.*$/)?.[0] ?? tag;
 }
 
+function repoOrg(fullName: string) {
+  const owner = fullName.split('/')[0];
+  return owner && owner.toLowerCase() !== 'atacanymc' ? owner : null;
+}
+
 // Generated GitHub cards repeat the row text, so they appear only as the hover preview.
 function ownerCover(cover: string | null) {
   return cover?.startsWith('/og/') ? null : cover;
@@ -209,6 +214,7 @@ function formatDownloads(downloads: number | null) {
                   <article class={`project-row${index >= visibleLimit ? ' is-extra' : ''}`} data-reveal data-preview={item.cover ?? undefined}>
                     <a class="project-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
                     <span class="project-meta">
+                      {repoOrg(item.fullName) && <span class="project-org">{repoOrg(item.fullName)}</span>}
                       {item.language && <span>{item.language}</span>}
                       {item.stars > 0 && <span>★ {item.stars.toLocaleString('en')}</span>}
                       {item.latestRelease && <span>{releaseLabel(item.latestRelease)}</span>}
@@ -286,6 +292,7 @@ function formatDownloads(downloads: number | null) {
                 <article class="project-row">
                   <a class="project-name" href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a>
                   <span class="project-meta">
+                    {repoOrg(repository.fullName) && <span class="project-org">{repoOrg(repository.fullName)}</span>}
                     {repository.language && <span>{repository.language}</span>}
                     {repository.stars > 0 && <span>★ {repository.stars.toLocaleString('en')}</span>}
                   </span>

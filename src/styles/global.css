@@ -491,6 +491,12 @@ input:focus-visible {
   text-align: right;
 }
 
+.project-org {
+  border: 1px solid var(--line);
+  padding: 0 6px;
+  color: var(--ink);
+}
+
 .project-cover,
 .project-video {
   display: block;

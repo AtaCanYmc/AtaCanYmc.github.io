@@ -81,15 +81,16 @@ async function fetchResponse(url, options = {}) {
   throw new Error(`Request failed after retries: ${url}`);
 }
 
-async function fetchGithubRepositories(token) {
+async function fetchGithubRepositories(token, configuredOrgs = []) {
   if (!token) {
     throw new Error('GITHUB_TOKEN is required to fetch repository releases within the API quota.');
   }
+  const authHeaders = { headers: { authorization: `Bearer ${token}` } };
   const rawRepositories = [];
   for (let page = 1; ; page += 1) {
     const batch = await fetchJson(
       `https://api.github.com/users/${githubLogin}/repos?type=owner&sort=updated&per_page=100&page=${page}`,
-      { headers: { authorization: `Bearer ${token}` } },
+      authHeaders,
     );
     rawRepositories.push(...batch.filter((repository) =>
       !repository.private && repository.owner.login.toLowerCase() === githubLogin.toLowerCase(),
@@ -97,7 +98,35 @@ async function fetchGithubRepositories(token) {
     if (batch.length < 100) break;
   }
 
-  return mapLimit(rawRepositories, 8, async (repository) => {
+  const publicOrgs = await fetchJson(
+    `https://api.github.com/users/${githubLogin}/orgs?per_page=100`,
+    authHeaders,
+  ).then((orgs) => orgs.map((org) => org.login)).catch(() => []);
+
+  const orgs = [...new Map(
+    [...configuredOrgs, ...publicOrgs]
+      .filter((org) => typeof org === 'string' && org.trim().length > 0)
+      .map((org) => [org.trim().toLowerCase(), org.trim()]),
+  ).values()];
+
+  for (const org of orgs) {
+    for (let page = 1; ; page += 1) {
+      const batch = await fetchJson(
+        `https://api.github.com/orgs/${encodeURIComponent(org)}/repos?type=public&sort=updated&per_page=100&page=${page}`,
+        authHeaders,
+      );
+      rawRepositories.push(...batch.filter((repository) =>
+        !repository.private && repository.name !== '.github',
+      ));
+      if (batch.length < 100) break;
+    }
+  }
+
+  const uniqueRepositories = [...new Map(
+    rawRepositories.map((repository) => [repository.id, repository]),
+  ).values()];
+
+  return mapLimit(uniqueRepositories, 8, async (repository) => {
     let latestRelease = null;
     const releaseResponse = await fetchResponse(
       `https://api.github.com/repos/${repository.full_name}/releases/latest`,
@@ -210,8 +239,10 @@ async function fetchPypiPackages(config, sourceErrors) {
 
 function mergeRepositories(repositories, config) {
   return repositories.map((repository) => {
-    const curation = config.projects[slug(repository.name)] ?? {};
-    const hidden = config.hiddenRepositories.includes(slug(repository.name)) ||
+    const curation = config.projects[repository.fullName.toLowerCase()] ??
+      config.projects[slug(repository.name)] ?? {};
+    const hidden = config.hiddenRepositories.includes(repository.fullName.toLowerCase()) ||
+      config.hiddenRepositories.includes(slug(repository.name)) ||
       (repository.isFork && curation.featured !== true);
     return {
       ...repository,
@@ -260,7 +291,7 @@ async function main() {
   const config = JSON.parse(await readFile(featuredPath, 'utf8'));
   const token = process.env.GITHUB_TOKEN;
   const sourceErrors = [];
-  const repositories = await fetchGithubRepositories(token);
+  const repositories = await fetchGithubRepositories(token, config.organizations ?? []);
   const [npm, pypi] = await Promise.all([
     fetchNpmPackages(config, sourceErrors),
     fetchPypiPackages(config, sourceErrors),
