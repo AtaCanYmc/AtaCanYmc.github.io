@@ -1,4 +1,7 @@
 {
+  "organizations": [
+    "izmir-open-data"
+  ],
   "pypiPackages": [
     "pyrtfs",
     "reels-wiki",

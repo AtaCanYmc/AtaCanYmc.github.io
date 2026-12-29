@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:47:31.466Z",
+  "generatedAt": "2026-12-29T09:38:16.901Z",
   "repositories": [
     {
       "id": 678679747,
@@ -331,8 +331,8 @@
       "name": "esp32-rf-sword",
       "fullName": "AtaCanYmc/esp32-rf-sword",
       "url": "https://github.com/AtaCanYmc/esp32-rf-sword",
-      "description": "ESP32 RF SWORD is an advanced, industrial grade multi-band radio frequency security research, spectrum analysis, and signal transmission framework built for the ESP32 family.",
-      "homepage": "https://atacanymc.github.io/esp32-rf-sword/",
+      "description": "Multi-Band Radio Frequency Transmission, Spectrum Analysis, and Security Research Framework.",
+      "homepage": "https://atacanymc.com.tr/esp32-rf-sword/",
       "language": "C++",
       "stars": 2,
       "topics": [
@@ -341,7 +341,7 @@
         "radio-frequency"
       ],
       "latestRelease": "v0.2.0",
-      "updatedAt": "2026-09-18T00:16:42Z",
+      "updatedAt": "2026-12-29T00:48:39Z",
       "isFork": false,
       "category": "hardware",
       "featured": true,
@@ -620,12 +620,46 @@
       "video": null
     },
     {
+      "id": 1516344781,
+      "name": "istanbul-open-data-js",
+      "fullName": "AtaCanYmc/istanbul-open-data-js",
+      "url": "https://github.com/AtaCanYmc/istanbul-open-data-js",
+      "description": "İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı (data.ibb.gov.tr) ve canlı belediye servisleri (api.ibb.gov.tr) için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu.",
+      "homepage": "http://atacanymc.com.tr/istanbul-open-data-js/",
+      "language": "TypeScript",
+      "stars": 0,
+      "topics": [
+        "acikkaynak",
+        "ckan",
+        "cli",
+        "ibb",
+        "iett",
+        "ispark",
+        "istanbul",
+        "istanbul-acik-veri",
+        "javascript",
+        "mcp",
+        "metro-istanbul",
+        "nodejs",
+        "open-data",
+        "typescript"
+      ],
+      "latestRelease": "v0.2.0",
+      "updatedAt": "2026-12-29T09:29:28Z",
+      "isFork": false,
+      "category": null,
+      "featured": false,
+      "hidden": false,
+      "cover": null,
+      "video": null
+    },
+    {
       "id": 1181994435,
       "name": "izbb-acikveri-haritalari",
-      "fullName": "AtaCanYmc/izbb-acikveri-haritalari",
-      "url": "https://github.com/AtaCanYmc/izbb-acikveri-haritalari",
+      "fullName": "izmir-open-data/izbb-acikveri-haritalari",
+      "url": "https://github.com/izmir-open-data/izbb-acikveri-haritalari",
       "description": "İzmir Açık Veri Haritaları, İzmir Büyükşehir Belediyesi'nin açık veri API'lerini kullanarak, şehrin çeşitli kategorilerindeki önemli yerlerini etkileşimli haritalar üzerinde sunmaktadır.",
-      "homepage": "http://atacanymc.com.tr/izbb-acikveri-haritalari/",
+      "homepage": "https://izmirharitalari.atacanymc.com.tr/",
       "language": "TypeScript",
       "stars": 0,
       "topics": [
@@ -635,10 +669,12 @@
         "izmir-acik-kaynak",
         "izmir-harita",
         "izmir-metro",
+        "izmir-open-data",
+        "open-data",
         "progressive-web-app"
       ],
       "latestRelease": "izbb-acikveri-haritalari-v1.3.0",
-      "updatedAt": "2026-12-07T14:32:17Z",
+      "updatedAt": "2026-12-29T09:09:11Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -679,8 +715,8 @@
     {
       "id": 1152883513,
       "name": "izmir-nobetci-eczane-haritasi",
-      "fullName": "AtaCanYmc/izmir-nobetci-eczane-haritasi",
-      "url": "https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi",
+      "fullName": "izmir-open-data/izmir-nobetci-eczane-haritasi",
+      "url": "https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi",
       "description": "İzmir genelindeki nöbetçi eczaneleri ilçe sınırlarına bağlı kalmaksızın, kullanıcıyı merkeze alan bir deneyimle sunan modern bir web uygulamasıdır.",
       "homepage": "https://izmirnobetcieczaneharitasi.live",
       "language": "TypeScript",
@@ -694,11 +730,13 @@
         "izmir-acik-kaynak",
         "izmir-eczane",
         "izmir-harita",
+        "izmir-open-data",
         "nobetci-eczane",
+        "open-data",
         "vitejs"
       ],
-      "latestRelease": "izmir-nobetci-eczane-haritasi-v1.2.0",
-      "updatedAt": "2026-06-19T19:34:11Z",
+      "latestRelease": "izmir-nobetci-eczane-haritasi-v1.3.0",
+      "updatedAt": "2026-12-29T09:09:09Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -709,10 +747,10 @@
     {
       "id": 1272403516,
       "name": "izmir-open-data-go",
-      "fullName": "AtaCanYmc/izmir-open-data-go",
-      "url": "https://github.com/AtaCanYmc/izmir-open-data-go",
+      "fullName": "izmir-open-data/izmir-open-data-go",
+      "url": "https://github.com/izmir-open-data/izmir-open-data-go",
       "description": "İzmir Büyükşehir Belediyesi açık veri servisleri için dış bağımlılığı olmayan Go SDK'sı, komut satırı aracı ve MCP sunucusu.",
-      "homepage": "https://atacanymc.com.tr/izmir-open-data-go/",
+      "homepage": "https://izmir-open-data.github.io/izmir-open-data-go/",
       "language": "Go",
       "stars": 0,
       "topics": [
@@ -723,13 +761,14 @@
         "izban",
         "izmir",
         "izmir-acik-kaynak",
+        "izmir-open-data",
         "mcp",
         "mcp-server",
         "open-data",
         "sdk"
       ],
       "latestRelease": "v0.4.0",
-      "updatedAt": "2026-12-23T23:01:56Z",
+      "updatedAt": "2026-12-29T09:09:06Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -740,22 +779,27 @@
     {
       "id": 1272700026,
       "name": "izmir-open-data-java",
-      "fullName": "AtaCanYmc/izmir-open-data-java",
-      "url": "https://github.com/AtaCanYmc/izmir-open-data-java",
+      "fullName": "izmir-open-data/izmir-open-data-java",
+      "url": "https://github.com/izmir-open-data/izmir-open-data-java",
       "description": "İzmir Büyükşehir Belediyesi Açık Veri Portalı ve Open API servisleri için modern, asenkron ve tip güvenli (Java 17 Records) Enterprise Java İstemcisi.",
       "homepage": null,
       "language": "Java",
       "stars": 0,
       "topics": [
+        "ckan",
         "eshot",
         "gradle",
         "izban",
         "izmir",
         "izmir-acik-kaynak",
-        "java-17-gradle"
+        "izmir-open-data",
+        "java",
+        "java-17-gradle",
+        "open-data",
+        "sdk"
       ],
       "latestRelease": "v1.0.0",
-      "updatedAt": "2026-06-17T22:03:03Z",
+      "updatedAt": "2026-12-29T09:09:16Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -766,25 +810,29 @@
     {
       "id": 1154824382,
       "name": "izmir-open-data-js",
-      "fullName": "AtaCanYmc/izmir-open-data-js",
-      "url": "https://github.com/AtaCanYmc/izmir-open-data-js",
+      "fullName": "izmir-open-data/izmir-open-data-js",
+      "url": "https://github.com/izmir-open-data/izmir-open-data-js",
       "description": "İzmir Büyükşehir Belediyesi Açık Veri Portalı API servisleri için geliştirilmiş TypeScript ve JavaScript istemci kütüphanesi, terminal CLI aracı ve MCP sunucusu.",
-      "homepage": "https://atacanymc.com.tr/izmir-open-data-js/",
+      "homepage": "https://izmir-open-data.github.io/izmir-open-data-js/",
       "language": "TypeScript",
       "stars": 0,
       "topics": [
         "acikkaynak",
+        "ckan",
         "cli",
         "eshot",
         "izban",
         "izmir",
         "izmir-acik-kaynak",
+        "izmir-open-data",
         "javascript",
         "mcp",
-        "nodejs"
+        "nodejs",
+        "open-data",
+        "typescript"
       ],
       "latestRelease": "v2.6.0",
-      "updatedAt": "2026-12-17T08:34:49Z",
+      "updatedAt": "2026-12-29T09:09:13Z",
       "isFork": false,
       "category": "ecosystem",
       "featured": true,
@@ -795,25 +843,29 @@
     {
       "id": 1271651047,
       "name": "izmir-open-data-py",
-      "fullName": "AtaCanYmc/izmir-open-data-py",
-      "url": "https://github.com/AtaCanYmc/izmir-open-data-py",
+      "fullName": "izmir-open-data/izmir-open-data-py",
+      "url": "https://github.com/izmir-open-data/izmir-open-data-py",
       "description": "İzmir Büyükşehir Belediyesi açık verisi için asenkron Python istemcisi, terminal aracı ve MCP sunucusu.",
-      "homepage": "https://atacanymc.com.tr/izmir-open-data-py/",
+      "homepage": "https://izmir-open-data.github.io/izmir-open-data-py/",
       "language": "Python",
       "stars": 0,
       "topics": [
+        "ckan",
         "cli",
         "eshot",
         "izban",
         "izmir",
         "izmir-acik-kaynak",
         "izmir-metro",
+        "izmir-open-data",
         "mcp",
+        "open-data",
         "python",
-        "python-package"
+        "python-package",
+        "sdk"
       ],
       "latestRelease": "v0.5.0",
-      "updatedAt": "2026-12-21T00:11:53Z",
+      "updatedAt": "2026-12-29T09:09:14Z",
       "isFork": false,
       "category": "ecosystem",
       "featured": true,
@@ -822,12 +874,37 @@
       "video": null
     },
     {
+      "id": 1516367396,
+      "name": "izmir-open-data.github.io",
+      "fullName": "izmir-open-data/izmir-open-data.github.io",
+      "url": "https://github.com/izmir-open-data/izmir-open-data.github.io",
+      "description": "İzmir Open Data organizasyon portalı — 4 dilde SDK, CLI, MCP ve canlı açık veri haritaları",
+      "homepage": "https://izmir-open-data.github.io/",
+      "language": "HTML",
+      "stars": 0,
+      "topics": [
+        "acikkaynak",
+        "github-pages",
+        "izmir",
+        "izmir-open-data",
+        "open-data"
+      ],
+      "latestRelease": null,
+      "updatedAt": "2026-12-29T09:17:01Z",
+      "isFork": false,
+      "category": null,
+      "featured": false,
+      "hidden": false,
+      "cover": null,
+      "video": null
+    },
+    {
       "id": 1352806850,
       "name": "layer-cost",
       "fullName": "AtaCanYmc/layer-cost",
       "url": "https://github.com/AtaCanYmc/layer-cost",
-      "description": "LayerCost is a modern, offline-first Progressive Web App built for makers, 3D printing hobbyists, and print farm businesses. It computes precise material, electricity, depreciation, labor, failure risk, and profit margins with instant real-time feedback and a delightful, tactile Claymorphism user experience.",
-      "homepage": "https://atacanymc.github.io/layer-cost/",
+      "description": "Work out what a 3D print costs you and what to charge for it.",
+      "homepage": "https://atacanymc.com.tr/layer-cost/",
       "language": "TypeScript",
       "stars": 0,
       "topics": [
@@ -836,7 +913,7 @@
         "cost-optimization"
       ],
       "latestRelease": "layer-cost-v1.2.0",
-      "updatedAt": "2026-11-09T19:31:51Z",
+      "updatedAt": "2026-12-29T00:15:38Z",
       "isFork": false,
       "category": "serverless",
       "featured": true,
@@ -1164,15 +1241,15 @@
       "description": "Werewolf (Mafia) for a group of friends, played on everyone's phone.",
       "homepage": "https://about.pocketwerewolf.com.tr/",
       "language": "TypeScript",
-      "stars": 11,
+      "stars": 26,
       "topics": [
         "mafia-game",
         "progressive-web-app",
         "supabase",
         "werewolf-game"
       ],
-      "latestRelease": "pocket-werewolf-v2.24.0",
-      "updatedAt": "2026-12-28T11:46:32Z",
+      "latestRelease": "pocket-werewolf-v2.25.0",
+      "updatedAt": "2026-12-29T02:58:15Z",
       "isFork": false,
       "category": "serverless",
       "featured": true,
@@ -1644,7 +1721,7 @@
         "rubber-ducky",
         "uart-protocol"
       ],
-      "latestRelease": "rubber-otter-v1.8.0",
+      "latestRelease": "rubber-otter-v1.9.0",
       "updatedAt": "2026-12-24T11:47:06Z",
       "isFork": false,
       "category": "hardware",
@@ -2113,12 +2190,45 @@
   ],
   "packages": [
     {
+      "name": "@pocket-werewolf/cli",
+      "registry": "npm",
+      "url": "https://www.npmjs.com/package/%40pocket-werewolf%2Fcli",
+      "version": "0.1.0-next.1",
+      "summary": "Command-line toolkit for Pocket Werewolf (serve, doctor, play, AI runner, Arena, MCP config)",
+      "monthlyDownloads": 500,
+      "installCommand": "npm i @pocket-werewolf/cli",
+      "category": null,
+      "featured": false
+    },
+    {
+      "name": "@pocket-werewolf/mcp",
+      "registry": "npm",
+      "url": "https://www.npmjs.com/package/%40pocket-werewolf%2Fmcp",
+      "version": "0.1.0-next.1",
+      "summary": "Local stdio MCP server for Pocket Werewolf AI players",
+      "monthlyDownloads": 475,
+      "installCommand": "npm i @pocket-werewolf/mcp",
+      "category": null,
+      "featured": false
+    },
+    {
+      "name": "@pocket-werewolf/sdk",
+      "registry": "npm",
+      "url": "https://www.npmjs.com/package/%40pocket-werewolf%2Fsdk",
+      "version": "0.1.0-next.1",
+      "summary": "A typed Node.js player SDK for Pocket Werewolf",
+      "monthlyDownloads": 505,
+      "installCommand": "npm i @pocket-werewolf/sdk",
+      "category": null,
+      "featured": false
+    },
+    {
       "name": "@robo-market-search/sdk",
       "registry": "npm",
       "url": "https://www.npmjs.com/package/%40robo-market-search%2Fsdk",
       "version": "0.1.2",
       "summary": "OpenAPI-generated TypeScript types and HTTP client for Robo Market Search",
-      "monthlyDownloads": 754,
+      "monthlyDownloads": 759,
       "installCommand": "npm i @robo-market-search/sdk",
       "category": null,
       "featured": false
@@ -2140,7 +2250,7 @@
       "url": "https://pypi.org/project/forex-pytory/",
       "version": "0.5.1",
       "summary": "A scraper for economic calendars (ForexFactory, CryptoCraft, EnergyExch, MetalsMine).",
-      "monthlyDownloads": 406,
+      "monthlyDownloads": 416,
       "installCommand": "pip install forex-pytory",
       "category": "ecosystem",
       "featured": true
@@ -2151,10 +2261,21 @@
       "url": "https://pypi.org/project/gitradar/",
       "version": "0.1.5",
       "summary": "CLI tool for GitHub market & gap analysis using LLM and GitHub REST API",
-      "monthlyDownloads": 29,
+      "monthlyDownloads": 30,
       "installCommand": "pip install gitradar",
       "category": "agents",
       "featured": true
+    },
+    {
+      "name": "istanbul-open-data-js",
+      "registry": "npm",
+      "url": "https://www.npmjs.com/package/istanbul-open-data-js",
+      "version": "0.2.0",
+      "summary": "Istanbul Open Data API wrapper - İstanbul Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
+      "monthlyDownloads": null,
+      "installCommand": "npm i istanbul-open-data-js",
+      "category": null,
+      "featured": false
     },
     {
       "name": "izko-gold-price-api",
@@ -2162,7 +2283,7 @@
       "url": "https://pypi.org/project/izko-gold-price-api/",
       "version": "0.2.1",
       "summary": "Flask REST API and Playwright scraper for live gold prices from Izmir Jewelers Chamber (IZKO).",
-      "monthlyDownloads": 156,
+      "monthlyDownloads": 154,
       "installCommand": "pip install izko-gold-price-api",
       "category": "ecosystem",
       "featured": true
@@ -2173,7 +2294,7 @@
       "url": "https://www.npmjs.com/package/izmir-open-data-js",
       "version": "2.6.0",
       "summary": "Izmir Open Data API wrapper - İzmir Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
-      "monthlyDownloads": 1352,
+      "monthlyDownloads": 1362,
       "installCommand": "npm i izmir-open-data-js",
       "category": "ecosystem",
       "featured": true
@@ -2184,7 +2305,7 @@
       "url": "https://pypi.org/project/izmir-open-data-py/",
       "version": "0.5.0",
       "summary": "Izmir Open Data API Client and MCP Server",
-      "monthlyDownloads": 284,
+      "monthlyDownloads": 285,
       "installCommand": "pip install izmir-open-data-py",
       "category": "ecosystem",
       "featured": true
@@ -2195,7 +2316,7 @@
       "url": "https://pypi.org/project/lumina-tools/",
       "version": "1.3.0",
       "summary": "Lithophane & Spiral Betty Generator",
-      "monthlyDownloads": 120,
+      "monthlyDownloads": 114,
       "installCommand": "pip install lumina-tools",
       "category": "ecosystem",
       "featured": true
@@ -2206,7 +2327,7 @@
       "url": "https://pypi.org/project/okey-solver-py/",
       "version": "0.6.0",
       "summary": "Python port of okey-solver-ts and okey-vision-ts",
-      "monthlyDownloads": 70,
+      "monthlyDownloads": 71,
       "installCommand": "pip install okey-solver-py",
       "category": "ecosystem",
       "featured": true
@@ -2217,7 +2338,7 @@
       "url": "https://www.npmjs.com/package/okey-solver-ts",
       "version": "0.3.0",
       "summary": "A TypeScript library for evaluating and finding the best arrangement of tiles for games like Rummikub and Okey 101.",
-      "monthlyDownloads": 156,
+      "monthlyDownloads": 163,
       "installCommand": "npm i okey-solver-ts",
       "category": "ecosystem",
       "featured": true
@@ -2228,7 +2349,7 @@
       "url": "https://www.npmjs.com/package/onewrap-cli",
       "version": "0.2.0",
       "summary": "Scan local Claude Code and Codex session logs offline and open a 9:16 OneWrap story in your browser.",
-      "monthlyDownloads": 606,
+      "monthlyDownloads": 610,
       "installCommand": "npm i onewrap-cli",
       "category": "ecosystem",
       "featured": true
@@ -2239,7 +2360,7 @@
       "url": "https://pypi.org/project/pyrtfs/",
       "version": "0.1.16",
       "summary": "Parse, convert, and compare screenplays with a typed AST, Python SDK, CLI, and MCP server",
-      "monthlyDownloads": 1752,
+      "monthlyDownloads": 1496,
       "installCommand": "pip install pyrtfs",
       "category": "ecosystem",
       "featured": true
@@ -2250,7 +2371,7 @@
       "url": "https://www.npmjs.com/package/reactive-resume-api-client-js",
       "version": "1.4.1",
       "summary": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 1096,
+      "monthlyDownloads": 1105,
       "installCommand": "npm i reactive-resume-api-client-js",
       "category": "ecosystem",
       "featured": true
@@ -2261,7 +2382,7 @@
       "url": "https://pypi.org/project/reels-wiki/",
       "version": "0.1.5",
       "summary": "Local-first pipeline: saved Instagram Reels -> atomic notes in an Obsidian LLM Wiki vault.",
-      "monthlyDownloads": 146,
+      "monthlyDownloads": 119,
       "installCommand": "pip install reels-wiki",
       "category": "agents",
       "featured": true
@@ -2283,7 +2404,7 @@
       "url": "https://pypi.org/project/resumesh-llm/",
       "version": "0.6.0",
       "summary": "LLM capabilities library for the ResuMesh portfolio and CV builder",
-      "monthlyDownloads": 162,
+      "monthlyDownloads": 173,
       "installCommand": "pip install resumesh-llm",
       "category": "agents",
       "featured": true
@@ -2294,7 +2415,7 @@
       "url": "https://pypi.org/project/resumesh-scrapers/",
       "version": "0.9.0",
       "summary": "Standalone, reusable web scraping services for GitHub, Dev.to, and Medium — extracted from the ResuMesh project.",
-      "monthlyDownloads": 120,
+      "monthlyDownloads": 134,
       "installCommand": "pip install resumesh-scrapers",
       "category": "agents",
       "featured": true
@@ -2305,7 +2426,7 @@
       "url": "https://pypi.org/project/robo-market-search/",
       "version": "1.16.0",
       "summary": "A unified Python library and AI Agent system to search Robolink, Robotistan, Robo90, Direncnet, Ozdisan, and Motorobit.",
-      "monthlyDownloads": 599,
+      "monthlyDownloads": 594,
       "installCommand": "pip install robo-market-search",
       "category": "ecosystem",
       "featured": true
@@ -2316,7 +2437,7 @@
       "url": "https://www.npmjs.com/package/rtfs-parser-wasm",
       "version": "0.1.16",
       "summary": "Zero-backend WebAssembly (Pyodide) screenplay parser for Fountain, Final Draft (.fdx), and transcripts.",
-      "monthlyDownloads": 1809,
+      "monthlyDownloads": 1823,
       "installCommand": "npm i rtfs-parser-wasm",
       "category": null,
       "featured": false
@@ -2327,7 +2448,7 @@
       "url": "https://pypi.org/project/rubberorca/",
       "version": "0.1.4",
       "summary": "Python SDK, CLI, and stdio MCP server for RubberOrca ESP32-S3 USB HID over BLE 5.0 GATT and USB CDC Serial.",
-      "monthlyDownloads": 75,
+      "monthlyDownloads": 68,
       "installCommand": "pip install rubberorca",
       "category": "hardware",
       "featured": true
@@ -2336,9 +2457,9 @@
       "name": "rubberotter",
       "registry": "pypi",
       "url": "https://pypi.org/project/rubberotter/",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "summary": "Comprehensive Python SDK, CLI, and Web App to discover, control, and manage Rubber Otter ATmega32U4 microcontrollers over USB CDC Serial and Bluetooth LE (BLE).",
-      "monthlyDownloads": 427,
+      "monthlyDownloads": 484,
       "installCommand": "pip install rubberotter",
       "category": "hardware",
       "featured": true
@@ -2349,7 +2470,7 @@
       "url": "https://pypi.org/project/rxresume-python/",
       "version": "0.9.0",
       "summary": "Unofficial Python API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 283,
+      "monthlyDownloads": 295,
       "installCommand": "pip install rxresume-python",
       "category": "ecosystem",
       "featured": true
@@ -2360,7 +2481,7 @@
       "url": "https://pypi.org/project/stock-fetcher/",
       "version": "0.5.0",
       "summary": "A Python library for fetching stock and openly licensed images from Pexels, Pixabay, Unsplash, Flickr, Wikimedia Commons, and Openverse.",
-      "monthlyDownloads": 193,
+      "monthlyDownloads": 194,
       "installCommand": "pip install stock-fetcher",
       "category": "ecosystem",
       "featured": true
@@ -2371,7 +2492,7 @@
       "url": "https://www.npmjs.com/package/well-document",
       "version": "1.0.0",
       "summary": "Anti-AI-slop repository governance and documentation skill for AI coding assistants.",
-      "monthlyDownloads": 30,
+      "monthlyDownloads": 32,
       "installCommand": "npm i well-document",
       "category": "agents",
       "featured": true
@@ -2382,7 +2503,7 @@
       "url": "https://pypi.org/project/yargitay-karar-scraper/",
       "version": "0.1.5",
       "summary": "Yargıtay Karar Arama Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 173,
+      "monthlyDownloads": 174,
       "installCommand": "pip install yargitay-karar-scraper",
       "category": "ecosystem",
       "featured": true
@@ -2540,5 +2661,7 @@
       "monthlyDownloads": null
     }
   ],
-  "sourceErrors": []
+  "sourceErrors": [
+    "npm downloads unavailable for istanbul-open-data-js: 404  for https://api.npmjs.org/downloads/point/last-month/istanbul-open-data-js"
+  ]
 }

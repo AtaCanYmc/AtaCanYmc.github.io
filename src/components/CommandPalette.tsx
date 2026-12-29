@@ -23,13 +23,17 @@ export default function CommandPalette({ repositories, packages }: Props) {
   const items = useMemo<CommandItem[]>(() => [
     ...repositories
       .filter((repository) => !repository.hidden)
-      .map((repository) => ({
-        id: `repo-${repository.id}`,
-        title: repository.name,
-        detail: repository.description ?? 'Open GitHub repository',
-        action: 'open' as const,
-        value: repository.url,
-      })),
+      .map((repository) => {
+        const owner = repository.fullName.split('/')[0];
+        const orgPrefix = owner && owner.toLowerCase() !== 'atacanymc' ? `${owner} · ` : '';
+        return {
+          id: `repo-${repository.id}`,
+          title: repository.name,
+          detail: `${orgPrefix}${repository.description ?? 'Open GitHub repository'}`,
+          action: 'open' as const,
+          value: repository.url,
+        };
+      }),
     ...packages.flatMap((item) => item.installCommand ? [{
         id: `package-${item.registry}-${item.name}`,
         title: item.name,
