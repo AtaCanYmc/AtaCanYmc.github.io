@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T09:38:16.901Z",
+  "generatedAt": "2026-12-29T11:16:00.052Z",
   "repositories": [
     {
       "id": 678679747,
@@ -595,6 +595,41 @@
       "video": null
     },
     {
+      "id": 1516421047,
+      "name": "ibb-acikveri-haritalari",
+      "fullName": "AtaCanYmc/ibb-acikveri-haritalari",
+      "url": "https://github.com/AtaCanYmc/ibb-acikveri-haritalari",
+      "description": "İstanbul Büyükşehir Belediyesi'nin açık verilerini 23 etkileşimli harita katmanında keşfedin.",
+      "homepage": "https://atacanymc.com.tr/ibb-acikveri-haritalari/",
+      "language": "TypeScript",
+      "stars": 0,
+      "topics": [
+        "acik-veri",
+        "ckan",
+        "geojson",
+        "ibb",
+        "ispark",
+        "istanbul",
+        "leaflet",
+        "maplibre",
+        "maps",
+        "open-data",
+        "pwa",
+        "react",
+        "turkey",
+        "typescript",
+        "vite"
+      ],
+      "latestRelease": "ibb-acikveri-haritalari-v0.2.0",
+      "updatedAt": "2026-12-29T10:08:07Z",
+      "isFork": false,
+      "category": null,
+      "featured": false,
+      "hidden": false,
+      "cover": null,
+      "video": null
+    },
+    {
       "id": 1304894785,
       "name": "IstakaUstasi",
       "fullName": "AtaCanYmc/IstakaUstasi",
@@ -627,7 +662,7 @@
       "description": "İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı (data.ibb.gov.tr) ve canlı belediye servisleri (api.ibb.gov.tr) için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu.",
       "homepage": "http://atacanymc.com.tr/istanbul-open-data-js/",
       "language": "TypeScript",
-      "stars": 0,
+      "stars": 1,
       "topics": [
         "acikkaynak",
         "ckan",
@@ -644,8 +679,8 @@
         "open-data",
         "typescript"
       ],
-      "latestRelease": "v0.2.0",
-      "updatedAt": "2026-12-29T09:29:28Z",
+      "latestRelease": "v0.3.0",
+      "updatedAt": "2026-12-29T10:01:24Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -781,8 +816,8 @@
       "name": "izmir-open-data-java",
       "fullName": "izmir-open-data/izmir-open-data-java",
       "url": "https://github.com/izmir-open-data/izmir-open-data-java",
-      "description": "İzmir Büyükşehir Belediyesi Açık Veri Portalı ve Open API servisleri için modern, asenkron ve tip güvenli (Java 17 Records) Enterprise Java İstemcisi.",
-      "homepage": null,
+      "description": "İzmir Büyükşehir Belediyesi Açık Veri Portalı (acikveri.bizizmir.com) ve Open API (openapi.izmir.bel.tr) servisleri için Java 17 tabanlı, asenkron ve tip güvenli SDK.",
+      "homepage": "https://izmir-open-data.github.io/izmir-open-data-java/",
       "language": "Java",
       "stars": 0,
       "topics": [
@@ -798,8 +833,8 @@
         "open-data",
         "sdk"
       ],
-      "latestRelease": "v1.0.0",
-      "updatedAt": "2026-12-29T09:09:16Z",
+      "latestRelease": "v1.1.0",
+      "updatedAt": "2026-12-29T10:20:06Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -2270,7 +2305,7 @@
       "name": "istanbul-open-data-js",
       "registry": "npm",
       "url": "https://www.npmjs.com/package/istanbul-open-data-js",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "summary": "Istanbul Open Data API wrapper - İstanbul Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
       "monthlyDownloads": null,
       "installCommand": "npm i istanbul-open-data-js",
@@ -2662,6 +2697,6 @@
     }
   ],
   "sourceErrors": [
-    "npm downloads unavailable for istanbul-open-data-js: 404  for https://api.npmjs.org/downloads/point/last-month/istanbul-open-data-js"
+    "npm downloads unavailable for istanbul-open-data-js: 404 Not Found for https://api.npmjs.org/downloads/point/last-month/istanbul-open-data-js"
   ]
 }
