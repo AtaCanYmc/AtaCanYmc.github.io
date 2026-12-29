@@ -1031,6 +1031,12 @@ input:focus-visible {
   color: var(--accent-ink);
 }
 
+.project-row:hover .project-org,
+.project-row:focus-within .project-org {
+  color: var(--accent-ink);
+  border-color: currentColor;
+}
+
 .project-name::after {
   content: " ↗";
   display: inline-block;

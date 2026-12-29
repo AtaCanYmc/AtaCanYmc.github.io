@@ -101,7 +101,7 @@ async function fetchGithubRepositories(token, configuredOrgs = []) {
   const publicOrgs = await fetchJson(
     `https://api.github.com/users/${githubLogin}/orgs?per_page=100`,
     authHeaders,
-  ).then((orgs) => orgs.map((org) => org.login)).catch(() => []);
+  ).then((orgs) => orgs.map((org) => org.login));
 
   const orgs = [...new Map(
     [...configuredOrgs, ...publicOrgs]
