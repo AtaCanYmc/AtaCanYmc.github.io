@@ -1,32 +1,28 @@
 # Design direction
 
-The portfolio is drawn as a transit network. Each field of work is a line, each project is a station, and the four lines cross in İzmir. The idea comes from the work itself: open data clients for Turkish cities, transit maps, and hardware that connects one system to another.
+The page opens with sentences, not project names. Each one says what a project does, in large type, and the pointed line lights up. The work is the visual, so nothing decorates it.
 
 ## Rules
 
-- **Color carries meaning.** Each line owns one color, and that color appears only on that line's track, sign, and key. Everything else is ink on the ground color.
-- **One typeface.** Overpass descends from road sign lettering and covers Turkish characters. Overpass Mono is used only for install commands.
-- **One bold element.** The network map leads the page. The rest stays quiet: plain headings, left-aligned text, and no decoration.
-- **Rows, not cards.** Projects are stations on a continuous track. Names, descriptions, and details line up so the list can be scanned or tabbed through.
-- **Sentence case.** Labels are written as normal text, without uppercase styling or numbering.
+- **Sentences lead.** The opening list is written by hand in the `headlines` key of `src/data/featured.json`. Each sentence starts with a verb, states one real capability, and fits on one line on a desktop screen.
+- **One lit line.** The accent marks what the visitor points at or focuses. When nothing is pointed at, the first sentence is lit. Touch screens show every sentence in full ink.
+- **One typeface.** Bricolage Grotesque is used for everything, in regular and semibold. Install commands use the system monospace font.
+- **Quiet index.** Below the sentences, projects, packages, and experience are plain rows with thin rules. No cards, icons, numbering, or uppercase labels.
 
 ## Color
 
-| Token | Day | Night | Use |
+| Token | Light | Dark | Use |
 | :--- | :--- | :--- | :--- |
-| `--ground` | `#FFFFFF` | `#0C1730` | Page background |
-| `--ink` | `#0B1B3A` | `#F3F6FB` | Text, station rings, experience track |
-| `--board` | `#0B1B3A` | `#060D1E` | Package board background |
-| `--agents` | `#D11F4A` | `#E8446B` | Autonomous AI & Agents |
-| `--serverless` | `#0067C6` | `#3D95EC` | Serverless & Full-Stack PWAs |
-| `--hardware` | `#F5A300` | `#FFB524` | Hardware, ESP32 & BLE Bridges |
-| `--ecosystem` | `#007A52` | `#1FA877` | CLI, SDK & MCP Ecosystem |
-
-Text on a line color uses `--on-line`. It is dark on the hardware line and on every line at night, because white would be hard to read there.
+| `--ground` | `#FBF8F7` | `#17120F` | Page background |
+| `--raised` | `#F1E9E5` | `#261D18` | Buttons and filters |
+| `--ink` | `#221611` | `#F6E9DD` | Main text |
+| `--muted` | `#6D594E` | `#B39E8E` | Secondary text |
+| `--quiet` | `#927C70` | `#8A7567` | Unlit sentences and underlines. Too light for small text. |
+| `--lit` | `#C2410C` | `#FF9A5C` | Pointed, focused, and first sentence |
 
 ## Motion
 
-The map draws itself once when the page loads. Nothing else moves without a user action. The drawing is skipped when reduced motion is requested.
+Color changes on hover are the only motion. They are disabled when reduced motion is requested.
 
 ## Media
 

@@ -15,6 +15,10 @@ Never edit a snapshot by hand.
 
 `src/data/featured.json` holds the editorial decisions: project fields, hidden repositories, npm and PyPI package seeds, Homebrew formulas, and media paths.
 
+### Headlines
+
+The `headlines` key holds the sentences that open the page, in display order. Each key is a repository name in lowercase. The page reads them directly, so a changed sentence needs a build but no sync. A sentence is skipped when its repository is missing from the snapshot or hidden.
+
 Check the committed snapshot without network access:
 
 ```sh

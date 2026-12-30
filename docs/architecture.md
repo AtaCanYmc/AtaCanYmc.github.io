@@ -8,14 +8,13 @@ The site is one statically built Astro page on GitHub Pages. Every project, pack
 
 | Path | Responsibility |
 | :--- | :--- |
-| `src/pages/index.astro` | Home page. Reads both snapshots at build time. |
+| `src/pages/index.astro` | Home page. Reads both snapshots and the headlines in `featured.json` at build time. |
 | `src/pages/404.astro` | Page served by GitHub Pages for unknown addresses. |
 | `src/pages/sitemap.xml.ts` | Builds `sitemap.xml`, dated by the newest snapshot. |
 | `src/pages/llms.txt.ts` | Builds `llms.txt` from categorized repositories and all packages. |
-| `src/clusters.ts` | Order, number, and label of the four project fields. |
+| `src/clusters.ts` | Order and label of the four project fields. |
 | `src/layouts/BaseLayout.astro` | Document head, share metadata, theme, filters, and copy handlers. |
-| `src/components/NetworkMap.astro` | Hero map. Places the first six projects of each field on its line. |
-| `src/components/Station.astro` | One project row. |
+| `src/components/ProjectRow.astro` | One row of the project index. |
 | `src/components/CommandPalette.tsx` | Command palette. The only hydrated React component. |
 | `src/styles/global.css` | Tailwind CSS v4 entry, design tokens, and layout rules. |
 | `src/types/` | TypeScript types for both snapshots. |
@@ -33,8 +32,3 @@ Three files must agree on the field identifier:
 1. `clusterIds` in `scripts/sync-portfolio.mjs`
 2. `ClusterId` in `src/types/portfolio.ts`
 3. `clusters` in `src/clusters.ts`
-
-The field also needs a drawn route and a color:
-
-- `routes` in `src/components/NetworkMap.astro`. `npm run check` fails until it exists.
-- A `--<id>` token for both themes and a `[data-line]` rule in `src/styles/global.css`.

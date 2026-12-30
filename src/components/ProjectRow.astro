@@ -14,8 +14,8 @@ const updated = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric',
 const cover = repository.cover?.startsWith('/og/') ? null : repository.cover;
 ---
 
-<li class:list={['station', { 'is-extra': extra }]}>
-  <div class="station-body">
+<li class:list={['row', { 'is-extra': extra }]}>
+  <div class="row-body">
     <h4><a href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a></h4>
     <p>{repository.description || 'Open-source project.'}</p>
     {cover && <img src={cover} alt={`${repository.name} preview`} width="640" height="360" loading="lazy" />}
@@ -23,7 +23,7 @@ const cover = repository.cover?.startsWith('/og/') ? null : repository.cover;
       <video src={repository.video} width="640" height="360" controls preload="none" aria-label={`${repository.name} video`} />
     )}
   </div>
-  <ul class="station-meta" aria-label={`${repository.name} details`}>
+  <ul class="row-meta" aria-label={`${repository.name} details`}>
     {organization && <li>{organization}</li>}
     {repository.language && <li>{repository.language}</li>}
     {release && <li>{release}</li>}
@@ -31,6 +31,6 @@ const cover = repository.cover?.startsWith('/og/') ? null : repository.cover;
     <li>Updated {updated}</li>
   </ul>
   {repository.homepage && (
-    <a class="station-site" href={repository.homepage} target="_blank" rel="noreferrer" aria-label={`Open the ${repository.name} site`}>Open site</a>
+    <a class="row-site" href={repository.homepage} target="_blank" rel="noreferrer" aria-label={`Open the ${repository.name} site`}>Open site</a>
   )}
 </li>

@@ -32,9 +32,9 @@ Milestones for the portfolio site and its registry and resume synchronization pi
 - Section navigation on narrow screens, and arrow-key movement in the command palette.
 - Project rows no longer repeat their text in an inline GitHub card on touch screens.
 
-## v2.0 — Network Redesign (Current)
+## v2.0 — Sentence-Led Redesign (Current)
 
-- New design direction: fields of work are transit lines, projects are stations, and a map leads the page (`DESIGN.md`).
+- New design direction: the page opens with hand-written sentences that say what each project does (`DESIGN.md`).
 - Projects sorted by stars, then by recent activity, with the last update shown on each row.
 - Fonts served from the site. GSAP and Lenis removed.
 

@@ -1,25 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommandPalette from '../components/CommandPalette';
-import NetworkMap from '../components/NetworkMap.astro';
-import Station from '../components/Station.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import { clusters } from '../clusters';
+import featured from '../data/featured.json';
 import portfolio from '../data/portfolio.json';
 import resumeSnapshot from '../data/resume.json';
 import type { ClusterId, RegistryPackage, Repository } from '../types/portfolio';
 import type { ResumeDataSnapshot } from '../types/resume';
 
 const cvUrl = 'https://rx.cv/atacanymc/001-ata-can-yaymaci-cv';
-const visibleLimit = 8;
+const visibleLimit = 6;
 
 const hasSnapshot = Boolean(portfolio.generatedAt);
 // Most-starred first, then most recently updated. ISO timestamps sort as text.
 const repositories = (portfolio.repositories as Repository[])
   .filter((repository) => !repository.hidden)
   .sort((a, b) => b.stars - a.stars || b.updatedAt.localeCompare(a.updatedAt));
-const stations = Object.fromEntries(
+const projects = Object.fromEntries(
   clusters.map(({ id }) => [id, repositories.filter((repository) => repository.category === id)]),
 ) as Record<ClusterId, Repository[]>;
+// Written in featured.json, in display order. A line without a matching repository is skipped.
+const headlines = Object.entries(featured.headlines).flatMap(([name, sentence]) => {
+  const repository = repositories.find((item) => item.name.toLowerCase() === name);
+  return repository ? [{ repository, sentence }] : [];
+});
 const otherRepositories = repositories.filter((repository) => !repository.category);
 
 // Most-downloaded packages first; entries without download data keep their order at the end.
@@ -62,7 +67,7 @@ function formatDate(value: string | null) {
 }
 
 const sectionLinks = [
-  { href: '#projects', label: 'Projects' },
+  { href: '#projects', label: 'Work' },
   { href: '#packages', label: 'Packages' },
   { href: '#background', label: 'Experience' },
 ];
@@ -77,6 +82,7 @@ const sectionLinks = [
         {sectionLinks.map((link) => <a href={link.href} data-section-link>{link.label}</a>)}
       </nav>
       <div class="header-actions">
+        <a class="button header-cv" href={cvUrl} target="_blank" rel="noreferrer">CV</a>
         <CommandPalette client:load repositories={repositories} packages={packages} />
         <button class="button" type="button" data-theme-toggle aria-label="Toggle color theme">
           <span data-theme-label>Light</span>
@@ -87,39 +93,40 @@ const sectionLinks = [
 
   <main id="main" tabindex="-1">
     <section class="hero shell" aria-labelledby="hero-title">
-      <h1 id="hero-title">I build tools for cities, circuit boards and coding agents.</h1>
-      <div class="hero-note">
-        <p>
-          Ata Can Yaymacı, full-stack engineer.
-          {hasSnapshot && ` ${repositories.length} public projects, ${packages.length} packages on npm, PyPI and Homebrew.`}
-        </p>
-        <a class="button button-primary" href={cvUrl} target="_blank" rel="noreferrer">View CV</a>
-      </div>
-      <NetworkMap stations={stations} />
+      <h1 id="hero-title">Full-stack engineer in İzmir. These are things I made, and what each one does.</h1>
+      <ul class="headlines">
+        {headlines.map(({ repository, sentence }) => (
+          <li>
+            <a href={repository.homepage ?? repository.url} target="_blank" rel="noreferrer">
+              <span class="headline">{sentence}</span>
+              <span class="headline-name">{repository.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section id="projects" class="shell" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+      <h2 id="projects-title">{hasSnapshot ? `All ${repositories.length} projects` : 'Projects'}</h2>
       {clusters.map((cluster) => (
-        <section id={cluster.id} class="cluster" data-line={cluster.id} aria-labelledby={`${cluster.id}-title`}>
-          <header class="line-sign">
-            <h3 id={`${cluster.id}-title`}>{cluster.label}</h3>
-            <span>{hasSnapshot ? `${stations[cluster.id].length} projects` : 'Awaiting sync'}</span>
-          </header>
-          {stations[cluster.id].length ? (
-            <ol class="stations">
-              {stations[cluster.id].map((repository, index) => (
-                <Station repository={repository} extra={index >= visibleLimit} />
-              ))}
-            </ol>
-          ) : (
-            <p class="empty">Projects on this line will appear after the first successful sync.</p>
-          )}
-          {stations[cluster.id].length > visibleLimit && (
-            <button class="button show-all" type="button" data-show-all aria-expanded="false">
-              Show all {stations[cluster.id].length}
-            </button>
-          )}
+        <section id={cluster.id} class="cluster" aria-labelledby={`${cluster.id}-title`}>
+          <h3 id={`${cluster.id}-title`}>{cluster.label}</h3>
+          <div>
+            {projects[cluster.id].length ? (
+              <ul class="rows">
+                {projects[cluster.id].map((repository, index) => (
+                  <ProjectRow repository={repository} extra={index >= visibleLimit} />
+                ))}
+              </ul>
+            ) : (
+              <p class="empty">Projects will appear here after the first successful sync.</p>
+            )}
+            {projects[cluster.id].length > visibleLimit && (
+              <button class="button show-all" type="button" data-show-all aria-expanded="false">
+                Show all {projects[cluster.id].length}
+              </button>
+            )}
+          </div>
         </section>
       ))}
 
@@ -214,18 +221,18 @@ const sectionLinks = [
         />
       </div>
       {career.length ? (
-        <ol class="stations career">
+        <ol class="career">
           {career.map((item) => (
-            <li class:list={['station', { 'is-current': /present/i.test(item.date ?? '') }]}>
-              <div class="station-body">
+            <li>
+              <p class="career-date">{item.date}</p>
+              <div>
                 <h3>{item.title}</h3>
-                <p class="career-place">
+                <p>
                   {item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.place}</a> : item.place}
                   {item.detail && `, ${item.detail}`}
                 </p>
                 {item.summary.length > 0 && <ul>{item.summary.map((line) => <li>{line}</li>)}</ul>}
               </div>
-              <p class="career-date">{item.date}</p>
             </li>
           ))}
         </ol>
@@ -238,6 +245,7 @@ const sectionLinks = [
   <footer class="site-footer">
     <div class="shell">
       <nav aria-label="Profiles">
+        <a href={cvUrl} target="_blank" rel="noreferrer">CV</a>
         <a href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/ata-can-yaymac%C4%B1/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://www.youtube.com/@atcan_ymc" target="_blank" rel="noreferrer">YouTube</a>

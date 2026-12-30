@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/overpass';
-import '@fontsource-variable/overpass-mono';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '../styles/global.css';
 
 type Props = {
@@ -17,7 +16,7 @@ const {
 
 const siteUrl = Astro.site!.href;
 const shareImage = new URL('/social-card.png', Astro.site).href;
-const shareImageAlt = 'Ata Can Yaymacı. I build tools for cities, circuit boards and coding agents.';
+const shareImageAlt = 'Ata Can Yaymacı. Full-stack engineer in İzmir. Things I made, and what each one does.';
 ---
 
 <!doctype html>
@@ -28,7 +27,7 @@ const shareImageAlt = 'Ata Can Yaymacı. I build tools for cities, circuit board
     <meta name="description" content={description} />
     <meta name="author" content="Ata Can Yaymacı" />
     <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fbf8f7" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {!noindex && <link rel="canonical" href={siteUrl} />}
     <meta property="og:type" content="website" />
@@ -89,7 +88,7 @@ const shareImageAlt = 'Ata Can Yaymacı. I build tools for cities, circuit board
         themeButton?.setAttribute('aria-pressed', String(isDark));
         themeButton?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
         if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
-        themeColor?.setAttribute('content', isDark ? '#0c1730' : '#ffffff');
+        themeColor?.setAttribute('content', isDark ? '#17120f' : '#fbf8f7');
       }
 
       themeButton?.addEventListener('click', () => {
