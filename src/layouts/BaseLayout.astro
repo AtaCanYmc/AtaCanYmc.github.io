@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '../styles/global.css';
 
 type Props = {
@@ -15,7 +16,7 @@ const {
 
 const siteUrl = Astro.site!.href;
 const shareImage = new URL('/social-card.png', Astro.site).href;
-const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software, agents, and hardware.';
+const shareImageAlt = 'Ata Can Yaymacı. Full-stack engineer in İzmir. Things I made, and what each one does.';
 ---
 
 <!doctype html>
@@ -26,7 +27,7 @@ const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software,
     <meta name="description" content={description} />
     <meta name="author" content="Ata Can Yaymacı" />
     <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
-    <meta name="theme-color" content="#f4f2ed" />
+    <meta name="theme-color" content="#fbf8f7" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {!noindex && <link rel="canonical" href={siteUrl} />}
     <meta property="og:type" content="website" />
@@ -67,12 +68,6 @@ const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software,
         },
       ],
     })} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
     <script is:inline>
       const savedTheme = localStorage.getItem('portfolio-theme');
@@ -81,12 +76,8 @@ const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software,
     </script>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"></div>
     <slot />
     <script>
-      import '../scripts/motion';
-
       const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const themeLabel = document.querySelector<HTMLElement>('[data-theme-label]');
 
@@ -97,7 +88,7 @@ const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software,
         themeButton?.setAttribute('aria-pressed', String(isDark));
         themeButton?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
         if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
-        themeColor?.setAttribute('content', isDark ? '#171816' : '#f4f2ed');
+        themeColor?.setAttribute('content', isDark ? '#17120f' : '#fbf8f7');
       }
 
       themeButton?.addEventListener('click', () => {
@@ -139,7 +130,6 @@ const shareImageAlt = 'Ata Can Yaymacı. Builds that cross boundaries. Software,
           const expanded = button.closest('.cluster, .package-section')?.classList.toggle('is-expanded') ?? false;
           button.setAttribute('aria-expanded', String(expanded));
           button.textContent = expanded ? 'Show less' : label;
-          window.dispatchEvent(new Event('resize'));
         });
       });
 

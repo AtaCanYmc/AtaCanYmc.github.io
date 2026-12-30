@@ -1,4 +1,18 @@
 {
+  "headlines": {
+    "pocket-werewolf": "Play Werewolf on everyone's phone.",
+    "remotestation": "Control a PlayStation 4 with a TV remote.",
+    "lumina": "Turn a photo into a 3D-printable lithophane.",
+    "gitradar": "See who already built your idea.",
+    "skyline-3d": "3D print a city from OpenStreetMap.",
+    "rubberorca": "Make a tiny board act as a keyboard.",
+    "istanbul-open-data-js": "Check İstanbul's parking, metro and air.",
+    "pixelsprint": "Run sprint retros on a Windows 95 desktop.",
+    "rtfs": "Turn screenplays into structured data.",
+    "who-is-that-pykemon": "Turn a portrait into a 90s TV reveal.",
+    "hesapli-izin": "Stretch your leave into longer holidays.",
+    "hatti-bul-izmir": "Solve route puzzles on İzmir's real transit."
+  },
   "organizations": [
     "izmir-open-data"
   ],

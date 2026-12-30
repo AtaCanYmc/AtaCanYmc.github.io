@@ -16,7 +16,7 @@ There is no lint or test suite. CI (`.github/workflows/ci.yml`) runs `check` →
 
 ## Data pipeline
 
-- Edit `src/data/featured.json` (project categories, hidden repos, npm/PyPI seeds, Homebrew entries, media). Never hand-edit `src/data/portfolio.json`; the sync script owns it and validation rejects malformed output.
+- Edit `src/data/featured.json` (project categories, hidden repos, npm/PyPI seeds, Homebrew entries, media, headlines). Never hand-edit `src/data/portfolio.json`; the sync script owns it and validation rejects malformed output.
 - The checked-in snapshots are populated by the sync workflows. When a snapshot has `generatedAt: null`, the page renders "pending" states; do not fabricate entries to make it look populated.
 - Full sync needs a token and hits live registries: `GITHUB_TOKEN="$(gh auth token)" npm run sync`. Missing download stats are recorded in `sourceErrors`, not guessed; the snapshot is only rewritten when content changes (ignoring `generatedAt`).
 - `.github/workflows/sync-and-deploy.yml` syncs daily at 03:17 UTC, on release, and on manual dispatch, commits a changed snapshot, then deploys. Pushes to `main` do not deploy.
@@ -25,9 +25,10 @@ There is no lint or test suite. CI (`.github/workflows/ci.yml`) runs `check` →
 ## Code map
 
 - `src/pages/index.astro` — the entire page; imports both JSON snapshots directly at build time and hardcodes the copy.
-- `src/clusters.ts` — order, number and label of the project clusters, shared by the page and `llms.txt`.
+- `src/clusters.ts` — order and label of the project clusters, shared by the page and `llms.txt`.
 - `src/pages/404.astro`, `sitemap.xml.ts`, `llms.txt.ts` — 404 page and build-time endpoints generated from the snapshots.
-- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, theme toggle, copy-command handlers; imports `src/scripts/motion.ts`.
+- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, theme toggle, copy-command handlers. Fonts are self-hosted through `@fontsource-variable`.
+- `src/components/ProjectRow.astro` — one row of the project index.
 - `src/components/CommandPalette.tsx` — the only hydrated React component (`client:load`); ⌘K palette and install-command copy.
 - `src/types/portfolio.ts`, `src/types/resume.ts` — snapshot types; `ClusterId` must stay in sync with the sync script and `src/clusters.ts`.
 - `src/styles/global.css` — `@import "tailwindcss"` (Tailwind v4) plus most styling as hand-written CSS. There is no `tailwind.config.*`; the Vite plugin is configured in `astro.config.mjs`.
@@ -35,6 +36,6 @@ There is no lint or test suite. CI (`.github/workflows/ci.yml`) runs `check` →
 ## Conventions
 
 - Adding a category touches three places: `clusterIds` in `scripts/sync-portfolio.mjs`, `ClusterId` in `src/types/portfolio.ts`, and `clusters` in `src/clusters.ts`.
-- Motion must stay gated on `prefers-reduced-motion`, and Lenis smooth scrolling only on fine pointers (see `src/scripts/motion.ts`). Follow the palette, typography, and motion limits in `DESIGN.md`.
+- Motion must stay gated on `prefers-reduced-motion`; hover color changes are the only motion. Follow the color, typography, and motion rules in `DESIGN.md`.
 - Project cover/video assets must come from the owner; omit missing media instead of inventing screenshots.
 - Use Conventional Commits (`feat:`, `fix:`, `chore:`). Never commit tokens or paste them into issues/PRs.

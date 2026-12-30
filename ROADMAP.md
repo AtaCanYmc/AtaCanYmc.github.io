@@ -24,7 +24,7 @@ Milestones for the portfolio site and its registry and resume synchronization pi
 - Package table sorted by monthly downloads, with per-registry filters, counts, a live status for screen readers, and "Show all" toggles.
 - Agent guidance in `CLAUDE.md` and `AGENTS.md`.
 
-## v1.3 — Search and Sharing (Current)
+## v1.3 — Search and Sharing (Shipped, Dec 2026)
 
 - `sitemap.xml` and `llms.txt` generated from the snapshots during `astro build`; `robots.txt` references the sitemap.
 - Site-wide share card (`public/social-card.png`) for Open Graph and Twitter.
@@ -32,15 +32,20 @@ Milestones for the portfolio site and its registry and resume synchronization pi
 - Section navigation on narrow screens, and arrow-key movement in the command palette.
 - Project rows no longer repeat their text in an inline GitHub card on touch screens.
 
-## v1.4 — Curation and Owner Media (Next)
+## v2.0 — Sentence-Led Redesign (Current)
 
-- Serve the profile photo and fonts from the site itself, so the page makes no third-party requests.
+- New design direction: the page opens with hand-written sentences that say what each project does (`DESIGN.md`).
+- Projects sorted by stars, then by recent activity, with the last update shown on each row.
+- Fonts served from the site. GSAP and Lenis removed.
+
+## v2.1 — Curation and Owner Media (Next)
+
+- Serve the profile photo from the site itself, so the page makes no third-party requests.
 - Screen-reader pass across the command palette, filters, and "Show all" toggles.
 - Assign the repositories still listed under "Other public repositories" to a cluster in `src/data/featured.json`, or hide them.
 - Owner-provided covers and short demo videos through the `media` key in `featured.json`, replacing the generated GitHub cards where available. `media` is empty today and no project has a video.
-- Rank projects within a cluster by a signal beyond `featured` (for example stars, downloads, or recent activity), since nearly every curated project is marked featured.
+- Stop downloading GitHub's generated cards into `public/og/`, since the page no longer shows them.
 
 ## Later — Candidates
 
 - Per-project detail pages, which would make per-project Open Graph cards and deep links meaningful; the site is currently a single page.
-- A "last updated" indicator per project, using the `updatedAt` and `latestRelease` fields the snapshot already records.

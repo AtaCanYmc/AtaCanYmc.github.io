@@ -104,13 +104,12 @@ export default function CommandPalette({ repositories, packages }: Props) {
   return (
     <>
       <button
-        className="command-trigger"
+        className="button"
         type="button"
         aria-haspopup="dialog"
         onClick={() => document.dispatchEvent(new CustomEvent('open-portfolio-palette'))}
       >
-        <span className="trigger-long">Find a project</span>
-        <span className="trigger-short">Find</span>
+        <span>Find</span>
         <kbd>⌘K</kbd>
       </button>
       <dialog
@@ -161,8 +160,8 @@ export default function CommandPalette({ repositories, packages }: Props) {
             )}
           </div>
           <div className="command-footer">
-            <p aria-live="polite">{status || '↑↓ to move · Enter to select · Esc to close'}</p>
-            <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+            <p aria-live="polite">{status || 'Arrow keys to move, Enter to select, Esc to close'}</p>
+            <button className="button" type="button" onClick={() => dialogRef.current?.close()}>Close</button>
           </div>
         </div>
       </dialog>

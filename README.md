@@ -11,7 +11,7 @@ The portfolio of Ata Can Yaymacı: a static Astro site whose project, package, a
 <a href="https://atacanymc.com.tr/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/site-dark.jpg">
-    <img src="docs/assets/site-light.jpg" alt="Portfolio home page with the headline Builds that cross boundaries and totals for repositories and packages" width="100%">
+    <img src="docs/assets/site-light.jpg" alt="Portfolio home page listing projects as large sentences, starting with Play Werewolf on everyone's phone" width="100%">
   </picture>
 </a>
 
@@ -28,6 +28,7 @@ The portfolio of Ata Can Yaymacı: a static Astro site whose project, package, a
 
 ## What it does
 
+- Opens with one sentence per project that says what it does.
 - Indexes public GitHub repositories in four fields: agents, serverless, hardware, and developer tooling.
 - Lists npm, PyPI, and Homebrew packages with versions, install commands, and monthly downloads where the registry reports them.
 - Shows experience and education synchronized from [Reactive Resume](https://rxresu.me).
@@ -62,7 +63,7 @@ flowchart LR
     Build --> Pages["GitHub Pages"]
 ```
 
-To change what the site shows, edit [`src/data/featured.json`](src/data/featured.json). It holds project fields, hidden repositories, package seeds, Homebrew formulas, and media paths. Do not edit `portfolio.json` or `resume.json` by hand. The sync scripts own both files.
+To change what the site shows, edit [`src/data/featured.json`](src/data/featured.json). It holds the opening sentences, project fields, hidden repositories, package seeds, Homebrew formulas, and media paths. Do not edit `portfolio.json` or `resume.json` by hand. The sync scripts own both files.
 
 Missing download counts are recorded as unavailable. They are never estimated.
 
@@ -117,7 +118,7 @@ Repository and domain settings are covered in the [data pipeline guide](docs/dat
 | [Architecture](docs/architecture.md) | File responsibilities, build outputs, and runtime requests |
 | [Data pipeline](docs/data-pipeline.md) | Snapshots, sync configuration, and publishing |
 | [Astro setup](docs/astro.md) | Configuration, styling, and the share card |
-| [Design](DESIGN.md) | Palette, typography, layout, and motion limits |
+| [Design](DESIGN.md) | The sentence-led idea, color, typography, and motion |
 | [Contributing](CONTRIBUTING.md) | Local checks, commits, and pull requests |
 | [Security](SECURITY.md) | Reporting a vulnerability |
 | [Roadmap](ROADMAP.md) | Shipped and planned work |

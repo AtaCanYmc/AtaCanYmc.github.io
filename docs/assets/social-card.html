@@ -2,18 +2,20 @@
 <!-- Source for public/social-card.png. Render command: docs/astro.md -->
 <html lang="en">
   <meta charset="utf-8" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono&family=Syne:wght@600;700&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/bricolage-grotesque/opsz.css" />
   <style>
     * { box-sizing: border-box; margin: 0; }
-    body { width: 1200px; height: 630px; padding: 56px 64px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: #171816; color: #f4f2ed; font-family: Syne; }
-    .name { font-size: 34px; font-weight: 700; letter-spacing: -0.045em; }
-    h1 { font-size: 168px; font-weight: 600; letter-spacing: -0.085em; line-height: 0.92; }
-    em { display: inline-block; padding-right: 0.08em; font-family: "Instrument Serif"; font-weight: 400; letter-spacing: -0.065em; background: linear-gradient(transparent 72%, #c8ff2e 72%, #c8ff2e 90%, transparent 90%); }
-    .meta { display: flex; justify-content: space-between; padding-top: 22px; border-top: 1px solid #484a43; color: #c0c2b8; font: 24px "JetBrains Mono"; }
+    body { width: 1200px; height: 630px; padding: 56px 64px 0; overflow: hidden; background: #17120f; color: #8a7567; font: 400 60px/1.4 "Bricolage Grotesque Variable"; letter-spacing: -0.03em; }
+    header { display: flex; justify-content: space-between; margin-bottom: 38px; color: #f6e9dd; font-size: 30px; letter-spacing: 0; }
+    b { font-weight: 600; }
+    .lit { color: #ff9a5c; }
   </style>
   <body>
-    <p class="name">ATA CAN YAYMACI</p>
-    <h1>Builds that<br /><em>cross boundaries.</em></h1>
-    <p class="meta"><span>Software, agents, hardware</span><span>atacanymc.com.tr</span></p>
+    <header><b>Ata Can Yaymacı</b><span>atacanymc.com.tr</span></header>
+    <p>Play Werewolf on everyone's phone.</p>
+    <p class="lit">Control a PlayStation 4 with a TV remote.</p>
+    <p>See who already built your idea.</p>
+    <p>3D print a city from OpenStreetMap.</p>
+    <p>Turn screenplays into structured data.</p>
   </body>
 </html>
