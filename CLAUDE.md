@@ -33,15 +33,16 @@ Workflows: `sync-and-deploy.yml` (daily 03:17 UTC, on release, manual) and `sync
 - `src/pages/index.astro` — the entire page. Imports both JSON snapshots at build time; hardcodes the copy.
 - `src/clusters.ts` — order, number and label of the project clusters, shared by the page and `llms.txt`.
 - `src/pages/404.astro`, `sitemap.xml.ts`, `llms.txt.ts` — 404 page and build-time endpoints generated from the snapshots.
-- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, light/dark toggle, copy-command handlers; imports `src/scripts/motion.ts` (GSAP + Lenis).
+- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, light/dark toggle, copy-command handlers; fonts are self-hosted through `@fontsource-variable`.
+- `src/components/NetworkMap.astro`, `Station.astro` — hero map and project row.
 - `src/components/CommandPalette.tsx` — the only hydrated React component (`client:load`): ⌘K palette and install-command copy.
 - `src/types/portfolio.ts`, `src/types/resume.ts` — snapshot types.
 - `src/styles/global.css` — `@import "tailwindcss"` (Tailwind v4) plus mostly hand-written CSS. No `tailwind.config.*`; the Vite plugin is set in `astro.config.mjs`.
 
 ## Conventions
 
-- Adding a project category touches three places that must agree: `clusterIds` in `scripts/sync-portfolio.mjs`, `ClusterId` in `src/types/portfolio.ts`, and `clusters` in `src/clusters.ts`.
-- Motion stays gated on `prefers-reduced-motion`; Lenis smooth scroll runs only on fine pointers (`src/scripts/motion.ts`).
-- Follow `DESIGN.md`: bone `#F4F2ED` / ink `#171816` / acid green `#C8FF2E` accent; Syne headings, Instrument Serif italics, JetBrains Mono for metadata and commands; dense keyboard-scannable rows, not card grids; MOTION dial 2.
+- Adding a project category touches three places that must agree: `clusterIds` in `scripts/sync-portfolio.mjs`, `ClusterId` in `src/types/portfolio.ts`, and `clusters` in `src/clusters.ts`. `routes` in `NetworkMap.astro` and the `--<id>` color and `[data-line]` rule in `global.css` are also needed.
+- Motion stays gated on `prefers-reduced-motion`; the hero map draw-in is the only motion not triggered by the user.
+- Follow `DESIGN.md`: a transit network where each cluster is a line and each project a station; line colors mark only their own cluster; Overpass for text, Overpass Mono only for install commands; rows, not card grids.
 - Project cover/video media must come from the owner; omit missing media rather than inventing screenshots.
 - Conventional Commits (`feat:`, `fix:`, `chore:`).

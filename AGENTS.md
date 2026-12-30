@@ -27,14 +27,15 @@ There is no lint or test suite. CI (`.github/workflows/ci.yml`) runs `check` →
 - `src/pages/index.astro` — the entire page; imports both JSON snapshots directly at build time and hardcodes the copy.
 - `src/clusters.ts` — order, number and label of the project clusters, shared by the page and `llms.txt`.
 - `src/pages/404.astro`, `sitemap.xml.ts`, `llms.txt.ts` — 404 page and build-time endpoints generated from the snapshots.
-- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, theme toggle, copy-command handlers; imports `src/scripts/motion.ts`.
+- `src/layouts/BaseLayout.astro` — head/fonts, inline theme init, theme toggle, copy-command handlers. Fonts are self-hosted through `@fontsource-variable`.
+- `src/components/NetworkMap.astro`, `Station.astro` — hero map and project row.
 - `src/components/CommandPalette.tsx` — the only hydrated React component (`client:load`); ⌘K palette and install-command copy.
 - `src/types/portfolio.ts`, `src/types/resume.ts` — snapshot types; `ClusterId` must stay in sync with the sync script and `src/clusters.ts`.
 - `src/styles/global.css` — `@import "tailwindcss"` (Tailwind v4) plus most styling as hand-written CSS. There is no `tailwind.config.*`; the Vite plugin is configured in `astro.config.mjs`.
 
 ## Conventions
 
-- Adding a category touches three places: `clusterIds` in `scripts/sync-portfolio.mjs`, `ClusterId` in `src/types/portfolio.ts`, and `clusters` in `src/clusters.ts`.
-- Motion must stay gated on `prefers-reduced-motion`, and Lenis smooth scrolling only on fine pointers (see `src/scripts/motion.ts`). Follow the palette, typography, and motion limits in `DESIGN.md`.
+- Adding a category touches three places: `clusterIds` in `scripts/sync-portfolio.mjs`, `ClusterId` in `src/types/portfolio.ts`, and `clusters` in `src/clusters.ts`. `routes` in `NetworkMap.astro` and the `--<id>` color and `[data-line]` rule in `global.css` are also needed.
+- Motion must stay gated on `prefers-reduced-motion`; the hero map draw-in is the only motion not triggered by the user. Follow the color, typography, and motion rules in `DESIGN.md`.
 - Project cover/video assets must come from the owner; omit missing media instead of inventing screenshots.
 - Use Conventional Commits (`feat:`, `fix:`, `chore:`). Never commit tokens or paste them into issues/PRs.

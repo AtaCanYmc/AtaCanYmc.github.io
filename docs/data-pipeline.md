@@ -29,7 +29,7 @@ make sync
 
 Unavailable download statistics are listed in `sourceErrors`. They are never estimated.
 
-The sync also downloads GitHub's preview card for each categorized repository into `public/og/`. The page shows these cards as a hover preview on devices with a mouse. Covers and videos supplied by the owner through the `media` key are shown inside the project row.
+The sync also downloads GitHub's preview card for each categorized repository into `public/og/`. The page does not show these cards, because they repeat the project text. Covers and videos supplied by the owner through the `media` key are shown inside the project row.
 
 ## Resume snapshot
 

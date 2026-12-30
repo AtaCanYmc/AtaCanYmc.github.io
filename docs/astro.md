@@ -22,7 +22,7 @@ There is no `tailwind.config.*` file. `src/styles/global.css` imports Tailwind a
 `public/social-card.png` is the 1200 by 630 image shown when the site is shared. Its source is [docs/assets/social-card.html](assets/social-card.html). After editing the source, render it with Chrome. On macOS:
 
 ```sh
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --allow-file-access-from-files --hide-scrollbars \
   --window-size=1200,630 --virtual-time-budget=5000 \
   --screenshot=public/social-card.png "file://$PWD/docs/assets/social-card.html"
 ```

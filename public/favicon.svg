@@ -1,15 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#171816" />
-  <rect x="46" y="10" width="8" height="8" fill="#c8ff2e" />
-  <text
-    x="10"
-    y="47"
-    fill="#f4f2ed"
-    font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
-    font-size="28"
-    font-weight="700"
-    letter-spacing="-2"
-  >
-    AC
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0b1b3a" />
+  <g fill="none" stroke-width="9">
+    <path d="M0 14h14l36 36h14" stroke="#e8446b" />
+    <path d="M0 50h14l36-36h14" stroke="#ffb524" />
+  </g>
+  <circle cx="32" cy="32" r="11" fill="#fff" stroke="#0b1b3a" stroke-width="5" />
 </svg>

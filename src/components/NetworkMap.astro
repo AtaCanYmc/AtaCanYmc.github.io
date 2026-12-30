@@ -1,0 +1,65 @@
+---
+import { clusters } from '../clusters';
+import type { ClusterId, Repository } from '../types/portfolio';
+
+type Props = { stations: Record<ClusterId, Repository[]> };
+const { stations } = Astro.props;
+
+// Each line changes level at the interchange, so all four cross between x=630 and x=820.
+const routes: Record<ClusterId, { left: number; hub: number; right: number }> = {
+  agents: { left: 70, hub: 240, right: 350 },
+  serverless: { left: 190, hub: 260, right: 70 },
+  hardware: { left: 350, hub: 280, right: 470 },
+  ecosystem: { left: 470, hub: 300, right: 190 },
+};
+const columns = [20, 180, 340, 860, 1020, 1180];
+
+function routePath({ left, hub, right }: { left: number; hub: number; right: number }) {
+  return `M0 ${left}H${570 - Math.abs(hub - left)}L570 ${hub}H630L${630 + Math.abs(right - hub)} ${right}H1200`;
+}
+
+const lines = clusters.map(({ id, label }) => ({
+  id,
+  label,
+  path: routePath(routes[id]),
+  // Long names would run into the neighbouring station.
+  stops: stations[id].filter(({ name }) => name.length <= 22).slice(0, columns.length)
+    .map((repository, index) => ({
+      repository,
+      x: columns[index],
+      y: index < 3 ? routes[id].left : routes[id].right,
+      labelOffset: index % 2 ? 36 : -22,
+      anchor: index === 0 ? 'start' : index === columns.length - 1 ? 'end' : 'middle',
+    })),
+}));
+---
+
+<div class="network">
+  <svg viewBox="0 0 1200 530" role="group" aria-label="Map of selected projects on four lines">
+    {lines.map((line) => (
+      <path class="route" data-line={line.id} d={line.path} pathLength="1" aria-hidden="true" />
+    ))}
+    <g class="interchange" aria-hidden="true">
+      <rect x="584" y="224" width="32" height="92" rx="16" />
+      <text x="600" y="206" text-anchor="middle">İzmir</text>
+    </g>
+    {lines.map((line) => (
+      <g class="stops" data-line={line.id}>
+        {line.stops.map(({ repository, x, y, labelOffset, anchor }) => (
+          <a href={repository.url} target="_blank" rel="noreferrer">
+            <circle cx={x} cy={y} r="9" />
+            <text x={anchor === 'start' ? 0 : anchor === 'end' ? 1200 : x} y={y + labelOffset} text-anchor={anchor}>{repository.name}</text>
+          </a>
+        ))}
+      </g>
+    ))}
+  </svg>
+  <nav class="line-key" aria-label="Project lines">
+    {lines.map((line) => (
+      <a href={`#${line.id}`} data-line={line.id}>
+        <span>{line.label}</span>
+        <span class="line-key-count">{stations[line.id].length}</span>
+      </a>
+    ))}
+  </nav>
+</div>

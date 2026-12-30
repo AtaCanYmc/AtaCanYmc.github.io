@@ -1,477 +1,255 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommandPalette from '../components/CommandPalette';
+import NetworkMap from '../components/NetworkMap.astro';
+import Station from '../components/Station.astro';
 import { clusters } from '../clusters';
 import portfolio from '../data/portfolio.json';
 import resumeSnapshot from '../data/resume.json';
 import type { ClusterId, RegistryPackage, Repository } from '../types/portfolio';
 import type { ResumeDataSnapshot } from '../types/resume';
 
-const repositories = portfolio.repositories as Repository[];
-const packages = [...portfolio.packages, ...portfolio.homebrew] as RegistryPackage[];
-// Most-used packages first; entries without download data keep their order at the end.
-const packagesByDownloads = [...packages].sort(
-  (a, b) => (b.monthlyDownloads ?? -1) - (a.monthlyDownloads ?? -1),
-);
-const hasSnapshot = Boolean(portfolio.generatedAt);
-const visibleRepositories = repositories.filter((repository) => !repository.hidden);
-const uncategorizedRepositories = visibleRepositories.filter((repository) => !repository.category);
-const npmCount = packages.filter((item) => item.registry === 'npm').length;
-const pypiCount = packages.filter((item) => item.registry === 'pypi').length;
-const homebrewCount = packages.filter((item) => item.registry === 'homebrew').length;
-const syncedAt = portfolio.generatedAt
-  ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
-      .format(new Date(portfolio.generatedAt))
-  : null;
-const resume = resumeSnapshot as ResumeDataSnapshot;
-const hasResumeSnapshot = Boolean(resume.generatedAt);
-const resumeSyncedAt = resume.generatedAt
-  ? new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
-      .format(new Date(resume.generatedAt))
-  : null;
-
+const cvUrl = 'https://rx.cv/atacanymc/001-ata-can-yaymaci-cv';
 const visibleLimit = 8;
 
-const registryLabels: Record<string, string> = { all: 'All', npm: 'npm', pypi: 'PyPI', homebrew: 'Homebrew' };
-const registryCounts: Record<string, number> = {
-  all: packages.length,
-  npm: npmCount,
-  pypi: pypiCount,
-  homebrew: homebrewCount,
-};
+const hasSnapshot = Boolean(portfolio.generatedAt);
+// Most-starred first, then most recently updated. ISO timestamps sort as text.
+const repositories = (portfolio.repositories as Repository[])
+  .filter((repository) => !repository.hidden)
+  .sort((a, b) => b.stars - a.stars || b.updatedAt.localeCompare(a.updatedAt));
+const stations = Object.fromEntries(
+  clusters.map(({ id }) => [id, repositories.filter((repository) => repository.category === id)]),
+) as Record<ClusterId, Repository[]>;
+const otherRepositories = repositories.filter((repository) => !repository.category);
 
-function plural(count: number, one: string, many: string) {
-  return `${count} ${count === 1 ? one : many}`;
+// Most-downloaded packages first; entries without download data keep their order at the end.
+const packages = ([...portfolio.packages, ...portfolio.homebrew] as RegistryPackage[])
+  .sort((a, b) => (b.monthlyDownloads ?? -1) - (a.monthlyDownloads ?? -1));
+const registryLabels = { npm: 'npm', pypi: 'PyPI', homebrew: 'Homebrew' };
+const registryFilters = [
+  { id: 'all', label: 'All', count: packages.length },
+  ...Object.entries(registryLabels).map(([id, label]) => ({
+    id,
+    label,
+    count: packages.filter((item) => item.registry === id).length,
+  })),
+].filter(({ count }) => count > 0);
+
+const resume = resumeSnapshot as ResumeDataSnapshot;
+const career = [
+  ...resume.experience.map((item) => ({
+    id: item.id,
+    title: item.position,
+    place: item.company,
+    detail: item.location,
+    date: item.date,
+    url: item.url,
+    summary: item.summary,
+  })),
+  ...resume.education.map((item) => ({
+    id: item.id,
+    title: item.studyType || item.area || item.institution,
+    place: item.institution,
+    detail: item.score,
+    date: item.date,
+    url: item.url,
+    summary: item.summary,
+  })),
+];
+
+function formatDate(value: string | null) {
+  return value && new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value));
 }
 
 const sectionLinks = [
-  { href: '#projects', label: 'Work' },
+  { href: '#projects', label: 'Projects' },
   { href: '#packages', label: 'Packages' },
-  { href: '#background', label: 'Background' },
+  { href: '#background', label: 'Experience' },
 ];
-
-function clusterEntries(id: ClusterId) {
-  // Featured first so the collapsed view shows the strongest work.
-  return [
-    ...visibleRepositories
-      .filter((repository) => repository.category === id)
-      .map((repository) => ({ kind: 'repository' as const, item: repository })),
-    ...packages
-      .filter((item) => item.category === id)
-      .map((item) => ({ kind: 'package' as const, item })),
-  ].sort((a, b) => Number(b.item.featured) - Number(a.item.featured));
-}
-
-// Monorepo tags such as "tr-app-hukuk-bot-v1.0.0" repeat the project name; show only the version.
-function releaseLabel(tag: string) {
-  return tag.match(/v?\d+(?:\.\d+)+.*$/)?.[0] ?? tag;
-}
-
-function repoOrg(fullName: string) {
-  const owner = fullName.split('/')[0];
-  return owner && owner.toLowerCase() !== 'atacanymc' ? owner : null;
-}
-
-// Generated GitHub cards repeat the row text, so they appear only as the hover preview.
-function ownerCover(cover: string | null) {
-  return cover?.startsWith('/og/') ? null : cover;
-}
-
-// Abstract per-cluster artwork (drawn, not screenshots).
-const clusterArt: Record<ClusterId, string> = {
-  agents: '<circle cx="30" cy="30" r="6"/><circle cx="110" cy="22" r="6"/><circle cx="70" cy="70" r="9"/><circle cx="24" cy="104" r="6"/><circle cx="118" cy="100" r="6"/><path d="M30 30 70 70 110 22M24 104 70 70 118 100M30 30 24 104M110 22 118 100"/>',
-  serverless: '<rect x="14" y="16" width="112" height="28" rx="4"/><rect x="14" y="56" width="112" height="28" rx="4"/><rect x="14" y="96" width="112" height="28" rx="4"/><circle cx="30" cy="30" r="3"/><circle cx="30" cy="70" r="3"/><circle cx="30" cy="110" r="3"/><path d="M50 30h60M50 70h40M50 110h52"/>',
-  hardware: '<rect x="44" y="44" width="52" height="52" rx="3"/><path d="M56 44V20M70 44V12M84 44V20M56 96v24M70 96v32M84 96v24M44 58H20M44 82H12M96 58h24M96 82h32"/><circle cx="56" cy="20" r="3"/><circle cx="84" cy="120" r="3"/><circle cx="12" cy="82" r="3"/><circle cx="128" cy="82" r="3"/>',
-  ecosystem: '<rect x="10" y="20" width="120" height="100" rx="6"/><path d="M10 40h120M26 62l14 12-14 12M50 86h30"/><circle cx="22" cy="30" r="2.5"/><circle cx="32" cy="30" r="2.5"/><circle cx="42" cy="30" r="2.5"/>',
-};
-
-function formatDownloads(downloads: number | null) {
-  return downloads === null ? 'Downloads unavailable' : `${downloads.toLocaleString('en')} / month`;
-}
 ---
 
 <BaseLayout>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="site-shell">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Ata Can Yaymacı, home">ATA CAN YAYMACI</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="wordmark" href="/" aria-label="Ata Can Yaymacı, home">Ata Can Yaymacı</a>
       <nav class="section-nav" aria-label="Sections">
-        {sectionLinks.map((link) => (
-          <a href={link.href} data-section-link>{link.label}</a>
-        ))}
+        {sectionLinks.map((link) => <a href={link.href} data-section-link>{link.label}</a>)}
       </nav>
       <div class="header-actions">
-        <a
-          class="theme-toggle header-cv"
-          href="https://rx.cv/atacanymc/001-ata-can-yaymaci-cv"
-          target="_blank"
-          rel="noreferrer"
-        >
-          CV ↗
-        </a>
-        <CommandPalette client:load repositories={visibleRepositories} packages={packages} />
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <CommandPalette client:load repositories={repositories} packages={packages} />
+        <button class="button" type="button" data-theme-toggle aria-label="Toggle color theme">
           <span data-theme-label>Light</span>
-          <span aria-hidden="true">◐</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="hero-kicker micro-label" data-hero-line>
-          <span class="status-dot" aria-hidden="true"></span> Software · Agents · Hardware — Izmir, TR
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <h1 id="hero-title">I build tools for cities, circuit boards and coding agents.</h1>
+      <div class="hero-note">
+        <p>
+          Ata Can Yaymacı, full-stack engineer.
+          {hasSnapshot && ` ${repositories.length} public projects, ${packages.length} packages on npm, PyPI and Homebrew.`}
         </p>
-        <h1 id="hero-title">
-          <span class="line-mask"><span data-hero-line>Builds that</span></span>
-          <span class="line-mask"><em data-hero-line>cross boundaries.</em></span>
-        </h1>
-        <div class="hero-note">
-          <img
-            class="hero-avatar"
-            src="https://github.com/AtaCanYmc.png?size=240"
-            alt="Ata Can Yaymacı"
-            width="64"
-            height="64"
-            loading="eager"
-            decoding="async"
-          />
-          <p>
-            <strong>Full-stack software, autonomous agents, and hardware bridges.</strong>{' '}
-            A working index of open-source projects and the packages behind them.
-          </p>
-          <a
-            class="hero-cv-cta"
-            href="https://rx.cv/atacanymc/001-ata-can-yaymaci-cv"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Download CV ↗
-          </a>
-        </div>
-      </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          {[0, 1].map(() => (
-            <span>
-              {clusters.map((cluster) => (<>{cluster.label}<i>✳</i></>))}
-            </span>
-          ))}
-        </div>
+        <a class="button button-primary" href={cvUrl} target="_blank" rel="noreferrer">View CV</a>
       </div>
+      <NetworkMap stations={stations} />
+    </section>
 
-      <section class="telemetry" aria-label="Synchronized project totals">
-        <div class="metric">
-          <span class="metric-value">{hasSnapshot ? visibleRepositories.length : 'Pending'}</span>
-          <span class="metric-label">public repositories</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">{hasSnapshot ? pypiCount : 'Pending'}</span>
-          <span class="metric-label">PyPI packages</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">{hasSnapshot ? npmCount : 'Pending'}</span>
-          <span class="metric-label">npm packages</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">{hasSnapshot ? homebrewCount : 'Pending'}</span>
-          <span class="metric-label">Homebrew formulas</span>
-        </div>
-      </section>
-      <p class="micro-label snapshot-note">
-        {syncedAt ? `Registry snapshot · ${syncedAt} UTC` : 'Registry snapshot · awaiting first sync'}
-      </p>
-
-
-      <section id="projects" class="projects-section" aria-labelledby="projects-title">
-        <div class="section-intro" data-reveal>
-          <h2 id="projects-title">The project<br />index.</h2>
-          <p>Four connected practices, from software agents to physical interfaces.</p>
-        </div>
-
-        <nav class="cluster-nav" aria-label="Project clusters">
-          {clusters.map((cluster) => (
-            <a href={`#${cluster.id}`}>
-              <span>{cluster.number}&nbsp; / &nbsp;{cluster.label}</span>
-            </a>
-          ))}
-        </nav>
-
-        {clusters.map((cluster) => {
-          const entries = clusterEntries(cluster.id);
-          return (
-            <section id={cluster.id} class="cluster" aria-labelledby={`${cluster.id}-title`}>
-              <div class="cluster-heading">
-                <span class="cluster-number">{cluster.number} / FIELD</span>
-                <h3 id={`${cluster.id}-title`}>{cluster.label}</h3>
-                <svg class="cluster-art" viewBox="0 0 140 140" aria-hidden="true" set:html={clusterArt[cluster.id]} />
-                <span class="cluster-count">{hasSnapshot ? `${entries.length} indexed` : 'Awaiting sync'}</span>
-              </div>
-              <div class="project-list">
-                {entries.length ? entries.map(({ kind, item }, index) => kind === 'repository' ? (
-                  <article class={`project-row${index >= visibleLimit ? ' is-extra' : ''}`} data-reveal data-preview={item.cover ?? undefined}>
-                    <a class="project-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
-                    <span class="project-meta">
-                      {repoOrg(item.fullName) && <span class="project-org">{repoOrg(item.fullName)}</span>}
-                      {item.language && <span>{item.language}</span>}
-                      {item.stars > 0 && <span>★ {item.stars.toLocaleString('en')}</span>}
-                      {item.latestRelease && <span>{releaseLabel(item.latestRelease)}</span>}
-                    </span>
-                    <span class="project-description">{item.description || 'Open-source project.'}</span>
-                    {(item.homepage || ownerCover(item.cover) || item.video) && (
-                    <span class="project-extras">
-                      {item.homepage && (
-                        <a class="project-preview-link" href={item.homepage} target="_blank" rel="noreferrer">
-                          Visit live project
-                        </a>
-                      )}
-                      {ownerCover(item.cover) && (
-                        <img
-                          class="project-cover"
-                          src={ownerCover(item.cover)}
-                          alt={`${item.name} project preview`}
-                          width="640"
-                          height="360"
-                          loading="lazy"
-                        />
-                      )}
-                      {item.video && (
-                        <video
-                          class="project-video"
-                          src={item.video}
-                          width="640"
-                          height="360"
-                          controls
-                          preload="none"
-                          aria-label={`${item.name} project video`}
-                        >
-                          Your browser does not support embedded video.
-                        </video>
-                      )}
-                    </span>
-                    )}
-                  </article>
-                ) : (
-                  <a
-                    class={`project-row${index >= visibleLimit ? ' is-extra' : ''}`}
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-reveal
-                  >
-                    <span class="project-name">{item.name}</span>
-                    <span class="project-description">{item.summary || 'Package registry entry.'}</span>
-                    <span class="project-meta">
-                      <span>{item.registry}</span>
-                      {item.version && <span>{item.version}</span>}
-                    </span>
-                  </a>
-                )) : (
-                  <p class="project-empty">Projects in this cluster will appear after the first successful sync.</p>
-                )}
-              </div>
-              {entries.length > visibleLimit && (
-                <button class="show-all" type="button" data-show-all aria-expanded="false">
-                  Show all {entries.length}
-                </button>
-              )}
-            </section>
-          );
-        })}
-
-        {uncategorizedRepositories.length > 0 && (
-          <details class="other-projects">
-            <summary>
-              <span>Other public repositories</span>
-              <span class="micro-label">{uncategorizedRepositories.length} not yet assigned to a cluster</span>
-            </summary>
-            <div class="project-list">
-              {uncategorizedRepositories.map((repository) => (
-                <article class="project-row">
-                  <a class="project-name" href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a>
-                  <span class="project-meta">
-                    {repoOrg(repository.fullName) && <span class="project-org">{repoOrg(repository.fullName)}</span>}
-                    {repository.language && <span>{repository.language}</span>}
-                    {repository.stars > 0 && <span>★ {repository.stars.toLocaleString('en')}</span>}
-                  </span>
-                  <span class="project-description">{repository.description || 'Open-source project.'}</span>
-                </article>
+    <section id="projects" class="shell" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      {clusters.map((cluster) => (
+        <section id={cluster.id} class="cluster" data-line={cluster.id} aria-labelledby={`${cluster.id}-title`}>
+          <header class="line-sign">
+            <h3 id={`${cluster.id}-title`}>{cluster.label}</h3>
+            <span>{hasSnapshot ? `${stations[cluster.id].length} projects` : 'Awaiting sync'}</span>
+          </header>
+          {stations[cluster.id].length ? (
+            <ol class="stations">
+              {stations[cluster.id].map((repository, index) => (
+                <Station repository={repository} extra={index >= visibleLimit} />
               ))}
-            </div>
-          </details>
-        )}
-      </section>
-
-      <section class="package-section" id="packages" aria-labelledby="packages-title">
-        <div class="section-intro" data-reveal>
-          <h2 id="packages-title">Registry<br /><em>dispatches.</em></h2>
-          <p>Version and download data are collected at build time. Install commands stay one keystroke away in the command palette.</p>
-        </div>
-
-        {packages.length ? (
-          <>
-          <div class="registry-tabs" role="group" aria-label="Filter by registry">
-            {['all', 'npm', 'pypi', 'homebrew'].filter((registry) => registryCounts[registry] > 0).map((registry) => (
-              <button
-                type="button"
-                data-registry-filter={registry}
-                data-registry-label={registryLabels[registry]}
-                data-registry-count={registryCounts[registry]}
-                aria-pressed={registry === 'all' ? 'true' : 'false'}
-              >
-                {registryLabels[registry]} <span class="filter-count">{registryCounts[registry]}</span>
-              </button>
-            ))}
-          </div>
-          <p class="visually-hidden" aria-live="polite" data-filter-status></p>
-          <table class="package-table">
-            <thead>
-              <tr>
-                <th scope="col">PACKAGE</th>
-                <th scope="col">REGISTRY</th>
-                <th scope="col">MONTHLY DOWNLOADS</th>
-                <th scope="col">INSTALL</th>
-              </tr>
-            </thead>
-            <tbody>
-              {packagesByDownloads.map((item, index) => (
-                <tr class={index >= visibleLimit ? 'is-extra' : undefined} data-registry={item.registry}>
-                  <td>
-                    <a class="package-name" href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
-                    <span class="package-command">{item.installCommand}</span>
-                  </td>
-                  <td class="package-version">{item.registry}{item.version ? ` · ${item.version}` : ''}</td>
-                  <td class="package-downloads">{formatDownloads(item.monthlyDownloads)}</td>
-                  <td>
-                    {item.installCommand && (
-                      <button type="button" data-copy-command={item.installCommand} aria-label={`Copy ${item.installCommand}`}>
-                        Copy
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {packages.length > visibleLimit && (
-            <button class="show-all" type="button" data-show-all aria-expanded="false">
-              Show all {packages.length}
+            </ol>
+          ) : (
+            <p class="empty">Projects on this line will appear after the first successful sync.</p>
+          )}
+          {stations[cluster.id].length > visibleLimit && (
+            <button class="button show-all" type="button" data-show-all aria-expanded="false">
+              Show all {stations[cluster.id].length}
             </button>
           )}
+        </section>
+      ))}
+
+      {otherRepositories.length > 0 && (
+        <details class="other-projects">
+          <summary>{otherRepositories.length} more public repositories</summary>
+          <ul>
+            {otherRepositories.map((repository) => (
+              <li>
+                <a href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a>
+                <p>{repository.description || 'Open-source project.'}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+
+    <section class="package-section" id="packages" aria-labelledby="packages-title">
+      <div class="shell">
+        <h2 id="packages-title">Packages</h2>
+        {packages.length ? (
+          <>
+            <div class="registry-tabs" role="group" aria-label="Filter by registry">
+              {registryFilters.map(({ id, label, count }) => (
+                <button
+                  type="button"
+                  data-registry-filter={id}
+                  data-registry-label={label}
+                  data-registry-count={count}
+                  aria-pressed={id === 'all' ? 'true' : 'false'}
+                >
+                  {label} <span>{count}</span>
+                </button>
+              ))}
+            </div>
+            <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Registry</th>
+                  <th scope="col" class="numeric">Downloads a month</th>
+                  <th scope="col">Install</th>
+                </tr>
+              </thead>
+              <tbody>
+                {packages.map((item, index) => (
+                  <tr class:list={{ 'is-extra': index >= visibleLimit }} data-registry={item.registry}>
+                    <td><a href={item.url} target="_blank" rel="noreferrer">{item.name}</a></td>
+                    <td>{registryLabels[item.registry]} {item.version}</td>
+                    <td class="numeric">
+                      {item.monthlyDownloads?.toLocaleString('en') ?? <span class="unavailable">Not reported</span>}
+                    </td>
+                    <td>
+                      {item.installCommand && (
+                        <span class="install">
+                          <code>{item.installCommand}</code>
+                          <button type="button" data-copy-command={item.installCommand} aria-label={`Copy ${item.installCommand}`}>Copy</button>
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {packages.length > visibleLimit && (
+              <button class="button show-all" type="button" data-show-all aria-expanded="false">
+                Show all {packages.length}
+              </button>
+            )}
           </>
         ) : (
-          <p class="package-empty">Registry packages will appear after the first successful sync.</p>
+          <p class="empty">Packages will appear after the first successful sync.</p>
         )}
-
         {portfolio.sourceErrors.length > 0 && (
-          <div class="source-warning" role="status">
-            Some optional download totals were unavailable in the latest snapshot. Package version and summary data are still shown.
-          </div>
+          <p class="empty" role="status">Some download totals were unavailable in the latest update.</p>
         )}
-      </section>
-      <section id="background" class="resume-section" aria-labelledby="background-title">
-        <div class="section-intro" data-reveal>
-          <h2 id="background-title">Experience &amp;<br /><em>education.</em></h2>
-          <p>
-            Synchronized weekly from{' '}
-            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">Reactive Resume ↗</a>
-            {resumeSyncedAt ? ` · ${resumeSyncedAt} UTC` : ''}.
-          </p>
-        </div>
+      </div>
+    </section>
 
-        {hasResumeSnapshot && (resume.experience.length > 0 || resume.education.length > 0) ? (
-          <div class="resume-columns">
-            {resume.experience.length > 0 && (
-              <div class="resume-group">
-                <div class="resume-group-head"><span class="cluster-number">01 / TRACK</span><h3>Experience</h3><span class="cluster-count">{plural(resume.experience.length, 'role', 'roles')}</span></div>
-                <div class="resume-list">
-                  {resume.experience.map((item, index) => (
-                    <article class="resume-row" data-reveal>
-                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                      <div class="resume-row-head">
-                        <span class="resume-role">{item.position}</span>
-                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
-                      </div>
-                      <div class="resume-org">
-                        {item.url ? (
-                          <a href={item.url} target="_blank" rel="noreferrer">{item.company}</a>
-                        ) : (
-                          <span>{item.company}</span>
-                        )}
-                        {item.location && <span class="resume-location"> · {item.location}</span>}
-                      </div>
-                      {item.summary.length > 0 && (
-                        <ul class="resume-bullets">
-                          {item.summary.map((line) => (
-                            <li>{line}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </article>
-                  ))}
-                </div>
+    <section id="background" class="shell" aria-labelledby="background-title">
+      <div class="background-intro">
+        <h2 id="background-title">Experience</h2>
+        <img
+          src="https://github.com/AtaCanYmc.png?size=240"
+          alt="Ata Can Yaymacı"
+          width="120"
+          height="120"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      {career.length ? (
+        <ol class="stations career">
+          {career.map((item) => (
+            <li class:list={['station', { 'is-current': /present/i.test(item.date ?? '') }]}>
+              <div class="station-body">
+                <h3>{item.title}</h3>
+                <p class="career-place">
+                  {item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.place}</a> : item.place}
+                  {item.detail && `, ${item.detail}`}
+                </p>
+                {item.summary.length > 0 && <ul>{item.summary.map((line) => <li>{line}</li>)}</ul>}
               </div>
-            )}
+              <p class="career-date">{item.date}</p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="empty">Experience will appear after the first sync. The <a href={cvUrl}>full CV</a> is available now.</p>
+      )}
+    </section>
+  </main>
 
-            {resume.education.length > 0 && (
-              <div class="resume-group">
-                <div class="resume-group-head"><span class="cluster-number">02 / TRACK</span><h3>Education</h3><span class="cluster-count">{plural(resume.education.length, 'entry', 'entries')}</span></div>
-                <div class="resume-list">
-                  {resume.education.map((item, index) => (
-                    <article class="resume-row" data-reveal>
-                      <span class="resume-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                      <div class="resume-row-head">
-                        <span class="resume-role">
-                          {[item.studyType, item.area].filter(Boolean).join(' · ') || item.institution}
-                        </span>
-                        {item.date && <span class:list={["resume-date", { "is-current": /present/i.test(item.date) }]}>{item.date}</span>}
-                      </div>
-                      <div class="resume-org">
-                        {item.url ? (
-                          <a href={item.url} target="_blank" rel="noreferrer">{item.institution}</a>
-                        ) : (
-                          <span>{item.institution}</span>
-                        )}
-                        {item.score && <span class="resume-location"> · {item.score}</span>}
-                      </div>
-                      {item.summary.length > 0 && (
-                        <ul class="resume-bullets">
-                          {item.summary.map((line) => (
-                            <li>{line}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <p class="project-empty">
-            Resume snapshot · awaiting first sync. View full CV on{' '}
-            <a href={resume.sourceUrl} target="_blank" rel="noreferrer">rx.cv ↗</a>.
-          </p>
-        )}
-      </section>
-    </main>
-
-    <a class="footer-mega" href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">
-      <span class="micro-label">Have a hard problem? →</span>
-      <span class="footer-mega-word">Let's build<em> it.</em></span>
-    </a>
-    <img class="hover-preview" alt="" aria-hidden="true" width="640" height="320" />
-    <footer class="site-footer">
-      <span>Built from source data. Served as static files.</span>
-      <nav aria-label="Profile links">
+  <footer class="site-footer">
+    <div class="shell">
+      <nav aria-label="Profiles">
         <a href="https://github.com/AtaCanYmc" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/ata-can-yaymac%C4%B1/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://www.youtube.com/@atcan_ymc" target="_blank" rel="noreferrer">YouTube</a>
         <a href="https://www.npmjs.com/~atacanymc" target="_blank" rel="noreferrer">npm</a>
         <a href="https://pypi.org/user/atacanymc" target="_blank" rel="noreferrer">PyPI</a>
       </nav>
-    </footer>
-  </div>
+      {hasSnapshot && (
+        <p>
+          Projects updated {formatDate(portfolio.generatedAt)}.
+          {resume.generatedAt && ` Experience updated ${formatDate(resume.generatedAt)}.`}
+        </p>
+      )}
+    </div>
+  </footer>
 </BaseLayout>

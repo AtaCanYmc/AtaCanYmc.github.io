@@ -11,7 +11,7 @@ The portfolio of Ata Can Yaymacı: a static Astro site whose project, package, a
 <a href="https://atacanymc.com.tr/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/site-dark.jpg">
-    <img src="docs/assets/site-light.jpg" alt="Portfolio home page with the headline Builds that cross boundaries and totals for repositories and packages" width="100%">
+    <img src="docs/assets/site-light.jpg" alt="Portfolio home page with the headline I build tools for cities, circuit boards and coding agents, above a transit map of projects" width="100%">
   </picture>
 </a>
 
@@ -117,7 +117,7 @@ Repository and domain settings are covered in the [data pipeline guide](docs/dat
 | [Architecture](docs/architecture.md) | File responsibilities, build outputs, and runtime requests |
 | [Data pipeline](docs/data-pipeline.md) | Snapshots, sync configuration, and publishing |
 | [Astro setup](docs/astro.md) | Configuration, styling, and the share card |
-| [Design](DESIGN.md) | Palette, typography, layout, and motion limits |
+| [Design](DESIGN.md) | The transit network idea, color, typography, and motion |
 | [Contributing](CONTRIBUTING.md) | Local checks, commits, and pull requests |
 | [Security](SECURITY.md) | Reporting a vulnerability |
 | [Roadmap](ROADMAP.md) | Shipped and planned work |
