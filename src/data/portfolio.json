@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:54:28.572Z",
+  "generatedAt": "2026-12-30T13:15:57.766Z",
   "repositories": [
     {
       "id": 678679747,
@@ -356,7 +356,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/cukur-var-web.png",
+      "cover": null,
       "video": null
     },
     {
@@ -417,7 +417,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/esp32-rf-sword.png",
+      "cover": null,
       "video": null
     },
     {
@@ -446,7 +446,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/forex-pytory.png",
+      "cover": null,
       "video": null
     },
     {
@@ -560,7 +560,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/gitradar.png",
+      "cover": null,
       "video": null
     },
     {
@@ -610,7 +610,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/hesapli-izin.png",
+      "cover": null,
       "video": null
     },
     {
@@ -637,7 +637,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/home-lite-llm.png",
+      "cover": null,
       "video": null
     },
     {
@@ -662,7 +662,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/homebrew-tap.png",
+      "cover": null,
       "video": null
     },
     {
@@ -815,7 +815,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/izko-gold-price-api.png",
+      "cover": null,
       "video": null
     },
     {
@@ -943,7 +943,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/izmir-open-data-js.png",
+      "cover": null,
       "video": null
     },
     {
@@ -976,7 +976,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/izmir-open-data-py.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1024,7 +1024,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/layer-cost.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1113,7 +1113,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/lumina.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1190,7 +1190,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/okey-solver-py.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1214,7 +1214,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/okey-solver-ts.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1250,7 +1250,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/one-wrap-to-rule-them-all.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1293,7 +1293,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/pixelsprint.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1360,7 +1360,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/pocket-werewolf.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1449,7 +1449,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/reactive-resume-api-client-js.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1502,7 +1502,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/reels-wiki.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1528,7 +1528,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/remotestation.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1557,7 +1557,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/resmi-gazete-cli.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1606,7 +1606,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/resumesh-llm.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1631,7 +1631,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/resumesh-scrapers.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1699,7 +1699,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/robo-market-search.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1750,7 +1750,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/rtfs.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1778,7 +1778,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/rubberdeck.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1807,7 +1807,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/rubberorca.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1833,7 +1833,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/rubberotter.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1885,7 +1885,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/sentinelcell-mas-immune-system.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1908,7 +1908,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/shelfmap.png",
+      "cover": null,
       "video": null
     },
     {
@@ -1989,7 +1989,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/smartcaleesp32.png",
+      "cover": null,
       "video": null
     },
     {
@@ -2020,7 +2020,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/stock-fetcher.png",
+      "cover": null,
       "video": null
     },
     {
@@ -2119,7 +2119,7 @@
       "category": "hardware",
       "featured": true,
       "hidden": false,
-      "cover": "/og/toneproject.png",
+      "cover": null,
       "video": null
     },
     {
@@ -2144,7 +2144,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/tr-app-hukuk.png",
+      "cover": null,
       "video": null
     },
     {
@@ -2192,7 +2192,7 @@
       "category": "serverless",
       "featured": true,
       "hidden": false,
-      "cover": "/og/vitralis.png",
+      "cover": null,
       "video": null
     },
     {
@@ -2220,7 +2220,7 @@
       "category": "agents",
       "featured": true,
       "hidden": false,
-      "cover": "/og/well-document.png",
+      "cover": null,
       "video": null
     },
     {
@@ -2328,7 +2328,7 @@
       "category": "ecosystem",
       "featured": true,
       "hidden": false,
-      "cover": "/og/yargitay-karar-scraper.png",
+      "cover": null,
       "video": null
     }
   ],

@@ -10,15 +10,13 @@ const organization = owner.toLowerCase() === 'atacanymc' ? null : owner;
 const release = repository.latestRelease?.match(/v?\d+(?:\.\d+)+.*$/)?.[0] ?? repository.latestRelease;
 const updated = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
   .format(new Date(repository.updatedAt));
-// Generated GitHub cards repeat the text beside them, so only owner media is shown.
-const cover = repository.cover?.startsWith('/og/') ? null : repository.cover;
 ---
 
 <li class:list={['row', { 'is-extra': extra }]}>
   <div class="row-body">
     <h4><a href={repository.url} target="_blank" rel="noreferrer">{repository.name}</a></h4>
     <p>{repository.description || 'Open-source project.'}</p>
-    {cover && <img src={cover} alt={`${repository.name} preview`} width="640" height="360" loading="lazy" />}
+    {repository.cover && <img src={repository.cover} alt={`${repository.name} preview`} width="640" height="360" loading="lazy" />}
     {repository.video && (
       <video src={repository.video} width="640" height="360" controls preload="none" aria-label={`${repository.name} video`} />
     )}
