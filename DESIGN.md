@@ -26,4 +26,4 @@ Color changes on hover are the only motion. They are disabled when reduced motio
 
 ## Media
 
-Project covers and videos must come from the owner. Missing media is omitted. GitHub's generated cards repeat the project text, so the page does not show them.
+Project covers and videos must come from the owner. Missing media is omitted.

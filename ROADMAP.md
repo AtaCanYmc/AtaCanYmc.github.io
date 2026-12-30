@@ -37,14 +37,14 @@ Milestones for the portfolio site and its registry and resume synchronization pi
 - New design direction: the page opens with hand-written sentences that say what each project does (`DESIGN.md`).
 - Projects sorted by stars, then by recent activity, with the last update shown on each row.
 - Fonts served from the site. GSAP and Lenis removed.
+- GitHub's generated Open Graph cards are no longer downloaded or published.
 
 ## v2.1 — Curation and Owner Media (Next)
 
 - Serve the profile photo from the site itself, so the page makes no third-party requests.
 - Screen-reader pass across the command palette, filters, and "Show all" toggles.
 - Assign the repositories still listed under "Other public repositories" to a cluster in `src/data/featured.json`, or hide them.
-- Owner-provided covers and short demo videos through the `media` key in `featured.json`, replacing the generated GitHub cards where available. `media` is empty today and no project has a video.
-- Stop downloading GitHub's generated cards into `public/og/`, since the page no longer shows them.
+- Owner-provided covers and short demo videos through the `media` key in `featured.json`. `media` is empty today and no project has a video.
 
 ## Later — Candidates
 

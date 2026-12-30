@@ -33,7 +33,7 @@ make sync
 
 Unavailable download statistics are listed in `sourceErrors`. They are never estimated.
 
-The sync also downloads GitHub's preview card for each categorized repository into `public/og/`. The page does not show these cards, because they repeat the project text. Covers and videos supplied by the owner through the `media` key are shown inside the project row.
+Covers and videos supplied by the owner through the `media` key are shown inside the project row.
 
 ## Resume snapshot
 
@@ -55,7 +55,7 @@ A live refresh uses these variables. The `resume` key in `featured.json` supplie
 
 | Workflow | Runs | Commits |
 | :--- | :--- | :--- |
-| `sync-and-deploy.yml` | Daily at 03:17 UTC, on a published release, or manually | `portfolio.json` and `public/og/` when changed |
+| `sync-and-deploy.yml` | Daily at 03:17 UTC, on a published release, or manually | `portfolio.json` when changed |
 | `sync-resume.yml` | Mondays at 04:00 UTC, or manually | `resume.json` when changed |
 
 npm and PyPI cannot trigger this repository, so new package versions appear after the next daily run or a manual run.
