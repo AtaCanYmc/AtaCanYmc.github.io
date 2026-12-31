@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T13:15:57.766Z",
+  "generatedAt": "2026-12-31T03:26:29.832Z",
   "repositories": [
     {
       "id": 678679747,
@@ -1347,7 +1347,7 @@
       "description": "Werewolf (Mafia) for a group of friends, played on everyone's phone.",
       "homepage": "https://about.pocketwerewolf.com.tr/",
       "language": "TypeScript",
-      "stars": 32,
+      "stars": 33,
       "topics": [
         "mafia-game",
         "progressive-web-app",
@@ -1355,7 +1355,7 @@
         "werewolf-game"
       ],
       "latestRelease": "pocket-werewolf-v2.25.0",
-      "updatedAt": "2026-12-30T06:20:45Z",
+      "updatedAt": "2026-12-30T18:50:27Z",
       "isFork": false,
       "category": "serverless",
       "featured": true,
@@ -1959,8 +1959,8 @@
         "terrain",
         "trimesh"
       ],
-      "latestRelease": "v0.1.5",
-      "updatedAt": "2026-12-30T09:32:53Z",
+      "latestRelease": "v0.1.6",
+      "updatedAt": "2026-12-30T13:28:13Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -2394,7 +2394,7 @@
       "url": "https://pypi.org/project/apex-restpy/",
       "version": "0.1.0",
       "summary": "A Python library for connecting to Oracle APEX RESTful APIs — Python adaptation of ApexBridge.",
-      "monthlyDownloads": 34,
+      "monthlyDownloads": 33,
       "installCommand": "pip install apex-restpy",
       "category": "ecosystem",
       "featured": true
@@ -2427,7 +2427,7 @@
       "url": "https://pypi.org/project/gitradar/",
       "version": "0.1.5",
       "summary": "CLI tool for GitHub market & gap analysis using LLM and GitHub REST API",
-      "monthlyDownloads": 30,
+      "monthlyDownloads": 28,
       "installCommand": "pip install gitradar",
       "category": "agents",
       "featured": true
@@ -2449,7 +2449,7 @@
       "url": "https://pypi.org/project/izko-gold-price-api/",
       "version": "0.2.1",
       "summary": "Flask REST API and Playwright scraper for live gold prices from Izmir Jewelers Chamber (IZKO).",
-      "monthlyDownloads": 154,
+      "monthlyDownloads": 156,
       "installCommand": "pip install izko-gold-price-api",
       "category": "ecosystem",
       "featured": true
@@ -2471,7 +2471,7 @@
       "url": "https://pypi.org/project/izmir-open-data-py/",
       "version": "0.5.0",
       "summary": "Izmir Open Data API Client and MCP Server",
-      "monthlyDownloads": 293,
+      "monthlyDownloads": 296,
       "installCommand": "pip install izmir-open-data-py",
       "category": "ecosystem",
       "featured": true
@@ -2482,7 +2482,7 @@
       "url": "https://pypi.org/project/lumina-tools/",
       "version": "1.3.0",
       "summary": "Lithophane & Spiral Betty Generator",
-      "monthlyDownloads": 114,
+      "monthlyDownloads": 116,
       "installCommand": "pip install lumina-tools",
       "category": "ecosystem",
       "featured": true
@@ -2493,7 +2493,7 @@
       "url": "https://pypi.org/project/okey-solver-py/",
       "version": "0.6.0",
       "summary": "Python port of okey-solver-ts and okey-vision-ts",
-      "monthlyDownloads": 69,
+      "monthlyDownloads": 70,
       "installCommand": "pip install okey-solver-py",
       "category": "ecosystem",
       "featured": true
@@ -2526,7 +2526,7 @@
       "url": "https://pypi.org/project/pyrtfs/",
       "version": "0.1.16",
       "summary": "Parse, convert, and compare screenplays with a typed AST, Python SDK, CLI, and MCP server",
-      "monthlyDownloads": 1511,
+      "monthlyDownloads": 1500,
       "installCommand": "pip install pyrtfs",
       "category": "ecosystem",
       "featured": true
@@ -2548,7 +2548,7 @@
       "url": "https://pypi.org/project/reels-wiki/",
       "version": "0.1.5",
       "summary": "Local-first pipeline: saved Instagram Reels -> atomic notes in an Obsidian LLM Wiki vault.",
-      "monthlyDownloads": 114,
+      "monthlyDownloads": 111,
       "installCommand": "pip install reels-wiki",
       "category": "agents",
       "featured": true
@@ -2559,7 +2559,7 @@
       "url": "https://pypi.org/project/resmi-gazete-cli/",
       "version": "0.1.5",
       "summary": "T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 183,
+      "monthlyDownloads": 182,
       "installCommand": "pip install resmi-gazete-cli",
       "category": "ecosystem",
       "featured": true
@@ -2570,7 +2570,7 @@
       "url": "https://pypi.org/project/resumesh-llm/",
       "version": "0.6.0",
       "summary": "LLM capabilities library for the ResuMesh portfolio and CV builder",
-      "monthlyDownloads": 188,
+      "monthlyDownloads": 195,
       "installCommand": "pip install resumesh-llm",
       "category": "agents",
       "featured": true
@@ -2581,7 +2581,7 @@
       "url": "https://pypi.org/project/resumesh-scrapers/",
       "version": "0.9.0",
       "summary": "Standalone, reusable web scraping services for GitHub, Dev.to, and Medium — extracted from the ResuMesh project.",
-      "monthlyDownloads": 141,
+      "monthlyDownloads": 143,
       "installCommand": "pip install resumesh-scrapers",
       "category": "agents",
       "featured": true
@@ -2592,7 +2592,7 @@
       "url": "https://pypi.org/project/robo-market-search/",
       "version": "1.16.0",
       "summary": "A unified Python library and AI Agent system to search Robolink, Robotistan, Robo90, Direncnet, Ozdisan, and Motorobit.",
-      "monthlyDownloads": 582,
+      "monthlyDownloads": 581,
       "installCommand": "pip install robo-market-search",
       "category": "ecosystem",
       "featured": true
@@ -2636,7 +2636,7 @@
       "url": "https://pypi.org/project/rxresume-python/",
       "version": "0.9.0",
       "summary": "Unofficial Python API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 295,
+      "monthlyDownloads": 297,
       "installCommand": "pip install rxresume-python",
       "category": "ecosystem",
       "featured": true
@@ -2647,7 +2647,7 @@
       "url": "https://pypi.org/project/stock-fetcher/",
       "version": "0.5.0",
       "summary": "A Python library for fetching stock and openly licensed images from Pexels, Pixabay, Unsplash, Flickr, Wikimedia Commons, and Openverse.",
-      "monthlyDownloads": 203,
+      "monthlyDownloads": 204,
       "installCommand": "pip install stock-fetcher",
       "category": "ecosystem",
       "featured": true
@@ -2669,7 +2669,7 @@
       "url": "https://pypi.org/project/yargitay-karar-scraper/",
       "version": "0.1.5",
       "summary": "Yargıtay Karar Arama Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 178,
+      "monthlyDownloads": 179,
       "installCommand": "pip install yargitay-karar-scraper",
       "category": "ecosystem",
       "featured": true
