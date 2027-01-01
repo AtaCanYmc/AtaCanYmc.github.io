@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T03:26:29.832Z",
+  "generatedAt": "2027-01-01T03:28:08.603Z",
   "repositories": [
     {
       "id": 678679747,
@@ -1095,20 +1095,33 @@
       "name": "lumina",
       "fullName": "AtaCanYmc/lumina",
       "url": "https://github.com/AtaCanYmc/lumina",
-      "description": "Turn a photo into a 3D-printable lithophane: a thin relief that shows the picture when lit from behind.",
+      "description": "Free lithophane generator: turn a photo into a 3D-printable STL panel, heart or lampshade. Desktop app, command line and Python library.",
       "homepage": "https://atacanymc.com.tr/lumina/",
       "language": "Python",
       "stars": 0,
       "topics": [
+        "3d-models",
+        "3d-printer",
         "3d-printing",
+        "cli",
+        "desktop-app",
+        "image-processing",
+        "image-to-stl",
+        "lampshade",
         "lithophane",
+        "lithophane-generator",
+        "lithophane-maker",
+        "pyside6",
+        "python",
         "python-package",
         "spiral-betty",
         "spiral-image",
-        "stl-model"
+        "stl",
+        "stl-model",
+        "threejs"
       ],
-      "latestRelease": "lumina-tools-v1.3.0",
-      "updatedAt": "2026-12-24T00:13:55Z",
+      "latestRelease": "lumina-tools-v1.4.0",
+      "updatedAt": "2026-12-31T11:46:41Z",
       "isFork": false,
       "category": "ecosystem",
       "featured": true,
@@ -1347,7 +1360,7 @@
       "description": "Werewolf (Mafia) for a group of friends, played on everyone's phone.",
       "homepage": "https://about.pocketwerewolf.com.tr/",
       "language": "TypeScript",
-      "stars": 33,
+      "stars": 34,
       "topics": [
         "mafia-game",
         "progressive-web-app",
@@ -1355,7 +1368,7 @@
         "werewolf-game"
       ],
       "latestRelease": "pocket-werewolf-v2.25.0",
-      "updatedAt": "2026-12-30T18:50:27Z",
+      "updatedAt": "2026-12-31T14:36:44Z",
       "isFork": false,
       "category": "serverless",
       "featured": true,
@@ -1935,8 +1948,8 @@
       "name": "skyline-3d",
       "fullName": "AtaCanYmc/skyline-3d",
       "url": "https://github.com/AtaCanYmc/skyline-3d",
-      "description": "Make 3D printable city models from OpenStreetMap: watertight STL and 3MF files with buildings, streets, water and terrain. Python CLI, library and MCP server.",
-      "homepage": "https://atacanymc.com.tr/skyline-3d/en/",
+      "description": "skyline-3d makes 3D printable city models from OpenStreetMap. Give it a place name or a coordinate, and this Python CLI and library builds a watertight STL or 3MF file of the buildings, with streets, water, parks and terrain if you like.",
+      "homepage": "http://atacanymc.com.tr/skyline-3d/",
       "language": "Python",
       "stars": 0,
       "topics": [
@@ -1959,8 +1972,8 @@
         "terrain",
         "trimesh"
       ],
-      "latestRelease": "v0.1.6",
-      "updatedAt": "2026-12-30T13:28:13Z",
+      "latestRelease": "v0.1.7",
+      "updatedAt": "2026-12-31T16:22:27Z",
       "isFork": false,
       "category": null,
       "featured": false,
@@ -2339,7 +2352,7 @@
       "url": "https://www.npmjs.com/package/%40pocket-werewolf%2Fcli",
       "version": "0.1.0-next.1",
       "summary": "Command-line toolkit for Pocket Werewolf (serve, doctor, play, AI runner, Arena, MCP config)",
-      "monthlyDownloads": 533,
+      "monthlyDownloads": 548,
       "installCommand": "npm i @pocket-werewolf/cli",
       "category": null,
       "featured": false
@@ -2350,7 +2363,7 @@
       "url": "https://www.npmjs.com/package/%40pocket-werewolf%2Fmcp",
       "version": "0.1.0-next.1",
       "summary": "Local stdio MCP server for Pocket Werewolf AI players",
-      "monthlyDownloads": 521,
+      "monthlyDownloads": 532,
       "installCommand": "npm i @pocket-werewolf/mcp",
       "category": null,
       "featured": false
@@ -2361,7 +2374,7 @@
       "url": "https://www.npmjs.com/package/%40pocket-werewolf%2Fsdk",
       "version": "0.1.0-next.1",
       "summary": "A typed Node.js player SDK for Pocket Werewolf",
-      "monthlyDownloads": 542,
+      "monthlyDownloads": 551,
       "installCommand": "npm i @pocket-werewolf/sdk",
       "category": null,
       "featured": false
@@ -2372,7 +2385,7 @@
       "url": "https://www.npmjs.com/package/%40robo-market-search%2Fsdk",
       "version": "0.1.2",
       "summary": "OpenAPI-generated TypeScript types and HTTP client for Robo Market Search",
-      "monthlyDownloads": 766,
+      "monthlyDownloads": 768,
       "installCommand": "npm i @robo-market-search/sdk",
       "category": null,
       "featured": false
@@ -2383,7 +2396,7 @@
       "url": "https://www.npmjs.com/package/ankara-open-data-js",
       "version": "0.2.0",
       "summary": "Ankara Open Data API wrapper - Ankara EGO, ASKİ ve ABB servisleri için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu",
-      "monthlyDownloads": 534,
+      "monthlyDownloads": 571,
       "installCommand": "npm i ankara-open-data-js",
       "category": null,
       "featured": false
@@ -2405,7 +2418,7 @@
       "url": "https://www.npmjs.com/package/bursa-open-data-js",
       "version": "0.2.0",
       "summary": "Bursa Open Data API wrapper - Bursa Büyükşehir Belediyesi Açık Yeşil Portalı ve API Gateway için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu",
-      "monthlyDownloads": 568,
+      "monthlyDownloads": 600,
       "installCommand": "npm i bursa-open-data-js",
       "category": null,
       "featured": false
@@ -2416,7 +2429,7 @@
       "url": "https://pypi.org/project/forex-pytory/",
       "version": "0.5.1",
       "summary": "A scraper for economic calendars (ForexFactory, CryptoCraft, EnergyExch, MetalsMine).",
-      "monthlyDownloads": 415,
+      "monthlyDownloads": 426,
       "installCommand": "pip install forex-pytory",
       "category": "ecosystem",
       "featured": true
@@ -2427,7 +2440,7 @@
       "url": "https://pypi.org/project/gitradar/",
       "version": "0.1.5",
       "summary": "CLI tool for GitHub market & gap analysis using LLM and GitHub REST API",
-      "monthlyDownloads": 28,
+      "monthlyDownloads": 26,
       "installCommand": "pip install gitradar",
       "category": "agents",
       "featured": true
@@ -2438,7 +2451,7 @@
       "url": "https://www.npmjs.com/package/istanbul-open-data-js",
       "version": "0.4.0",
       "summary": "Istanbul Open Data API wrapper - İstanbul Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
-      "monthlyDownloads": 943,
+      "monthlyDownloads": 983,
       "installCommand": "npm i istanbul-open-data-js",
       "category": null,
       "featured": false
@@ -2449,7 +2462,7 @@
       "url": "https://pypi.org/project/izko-gold-price-api/",
       "version": "0.2.1",
       "summary": "Flask REST API and Playwright scraper for live gold prices from Izmir Jewelers Chamber (IZKO).",
-      "monthlyDownloads": 156,
+      "monthlyDownloads": 157,
       "installCommand": "pip install izko-gold-price-api",
       "category": "ecosystem",
       "featured": true
@@ -2460,7 +2473,7 @@
       "url": "https://www.npmjs.com/package/izmir-open-data-js",
       "version": "2.6.1",
       "summary": "Izmir Open Data API wrapper - İzmir Büyükşehir Belediyesi Açık Veri API'leri için TypeScript/JavaScript kütüphanesi",
-      "monthlyDownloads": 1571,
+      "monthlyDownloads": 1466,
       "installCommand": "npm i izmir-open-data-js",
       "category": "ecosystem",
       "featured": true
@@ -2471,7 +2484,7 @@
       "url": "https://pypi.org/project/izmir-open-data-py/",
       "version": "0.5.0",
       "summary": "Izmir Open Data API Client and MCP Server",
-      "monthlyDownloads": 296,
+      "monthlyDownloads": 291,
       "installCommand": "pip install izmir-open-data-py",
       "category": "ecosystem",
       "featured": true
@@ -2480,9 +2493,9 @@
       "name": "lumina-tools",
       "registry": "pypi",
       "url": "https://pypi.org/project/lumina-tools/",
-      "version": "1.3.0",
-      "summary": "Lithophane & Spiral Betty Generator",
-      "monthlyDownloads": 116,
+      "version": "1.4.0",
+      "summary": "Lithophane generator: turn a photo into a 3D-printable STL with a desktop app, a command line or Python",
+      "monthlyDownloads": 217,
       "installCommand": "pip install lumina-tools",
       "category": "ecosystem",
       "featured": true
@@ -2493,7 +2506,7 @@
       "url": "https://pypi.org/project/okey-solver-py/",
       "version": "0.6.0",
       "summary": "Python port of okey-solver-ts and okey-vision-ts",
-      "monthlyDownloads": 70,
+      "monthlyDownloads": 62,
       "installCommand": "pip install okey-solver-py",
       "category": "ecosystem",
       "featured": true
@@ -2504,7 +2517,7 @@
       "url": "https://www.npmjs.com/package/okey-solver-ts",
       "version": "0.3.0",
       "summary": "A TypeScript library for evaluating and finding the best arrangement of tiles for games like Rummikub and Okey 101.",
-      "monthlyDownloads": 174,
+      "monthlyDownloads": 178,
       "installCommand": "npm i okey-solver-ts",
       "category": "ecosystem",
       "featured": true
@@ -2526,7 +2539,7 @@
       "url": "https://pypi.org/project/pyrtfs/",
       "version": "0.1.16",
       "summary": "Parse, convert, and compare screenplays with a typed AST, Python SDK, CLI, and MCP server",
-      "monthlyDownloads": 1500,
+      "monthlyDownloads": 1493,
       "installCommand": "pip install pyrtfs",
       "category": "ecosystem",
       "featured": true
@@ -2537,7 +2550,7 @@
       "url": "https://www.npmjs.com/package/reactive-resume-api-client-js",
       "version": "1.4.1",
       "summary": "Unofficial TypeScript/JavaScript API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 1126,
+      "monthlyDownloads": 1141,
       "installCommand": "npm i reactive-resume-api-client-js",
       "category": "ecosystem",
       "featured": true
@@ -2548,7 +2561,7 @@
       "url": "https://pypi.org/project/reels-wiki/",
       "version": "0.1.5",
       "summary": "Local-first pipeline: saved Instagram Reels -> atomic notes in an Obsidian LLM Wiki vault.",
-      "monthlyDownloads": 111,
+      "monthlyDownloads": 99,
       "installCommand": "pip install reels-wiki",
       "category": "agents",
       "featured": true
@@ -2559,7 +2572,7 @@
       "url": "https://pypi.org/project/resmi-gazete-cli/",
       "version": "0.1.5",
       "summary": "T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve MCP Sunucusu",
-      "monthlyDownloads": 182,
+      "monthlyDownloads": 179,
       "installCommand": "pip install resmi-gazete-cli",
       "category": "ecosystem",
       "featured": true
@@ -2570,7 +2583,7 @@
       "url": "https://pypi.org/project/resumesh-llm/",
       "version": "0.6.0",
       "summary": "LLM capabilities library for the ResuMesh portfolio and CV builder",
-      "monthlyDownloads": 195,
+      "monthlyDownloads": 198,
       "installCommand": "pip install resumesh-llm",
       "category": "agents",
       "featured": true
@@ -2592,7 +2605,7 @@
       "url": "https://pypi.org/project/robo-market-search/",
       "version": "1.16.0",
       "summary": "A unified Python library and AI Agent system to search Robolink, Robotistan, Robo90, Direncnet, Ozdisan, and Motorobit.",
-      "monthlyDownloads": 581,
+      "monthlyDownloads": 583,
       "installCommand": "pip install robo-market-search",
       "category": "ecosystem",
       "featured": true
@@ -2603,7 +2616,7 @@
       "url": "https://www.npmjs.com/package/rtfs-parser-wasm",
       "version": "0.1.16",
       "summary": "Zero-backend WebAssembly (Pyodide) screenplay parser for Fountain, Final Draft (.fdx), and transcripts.",
-      "monthlyDownloads": 1851,
+      "monthlyDownloads": 1860,
       "installCommand": "npm i rtfs-parser-wasm",
       "category": null,
       "featured": false
@@ -2614,7 +2627,7 @@
       "url": "https://pypi.org/project/rubberorca/",
       "version": "0.1.4",
       "summary": "Python SDK, CLI, and stdio MCP server for RubberOrca ESP32-S3 USB HID over BLE 5.0 GATT and USB CDC Serial.",
-      "monthlyDownloads": 68,
+      "monthlyDownloads": 65,
       "installCommand": "pip install rubberorca",
       "category": "hardware",
       "featured": true
@@ -2625,7 +2638,7 @@
       "url": "https://pypi.org/project/rubberotter/",
       "version": "1.9.0",
       "summary": "Comprehensive Python SDK, CLI, and Web App to discover, control, and manage Rubber Otter ATmega32U4 microcontrollers over USB CDC Serial and Bluetooth LE (BLE).",
-      "monthlyDownloads": 522,
+      "monthlyDownloads": 528,
       "installCommand": "pip install rubberotter",
       "category": "hardware",
       "featured": true
@@ -2636,7 +2649,7 @@
       "url": "https://pypi.org/project/rxresume-python/",
       "version": "0.9.0",
       "summary": "Unofficial Python API client (SDK) for Reactive Resume v6.1.1",
-      "monthlyDownloads": 297,
+      "monthlyDownloads": 273,
       "installCommand": "pip install rxresume-python",
       "category": "ecosystem",
       "featured": true
@@ -2658,7 +2671,7 @@
       "url": "https://www.npmjs.com/package/well-document",
       "version": "1.0.0",
       "summary": "Anti-AI-slop repository governance and documentation skill for AI coding assistants.",
-      "monthlyDownloads": 36,
+      "monthlyDownloads": 33,
       "installCommand": "npm i well-document",
       "category": "agents",
       "featured": true
